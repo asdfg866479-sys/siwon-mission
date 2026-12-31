@@ -65,6 +65,10 @@
 
     --sun: #C92A2A;
     --sat: #1864AB;
+    --holiday: #D6202A;
+    --holiday-soft: #FFE9E9;
+    --holiday-ink: #A61E24;
+    --holiday-line: rgba(214, 32, 42, .26);
 
     --focus: #1971C2;
     --shadow: 0 8px 22px rgba(120, 90, 30, .10);
@@ -126,6 +130,10 @@
 
       --sun: #FF8787;
       --sat: #74C0FC;
+      --holiday: #FF8A8A;
+      --holiday-soft: #44211F;
+      --holiday-ink: #FFC9C9;
+      --holiday-line: rgba(255, 138, 138, .34);
 
       --focus: #74C0FC;
       --shadow: 0 8px 22px rgba(0, 0, 0, .35);
@@ -265,6 +273,7 @@
   }
   .stat .star-glyph{ color: #B36B00; }
   .stat-value .stat-unit{ font-size: 12.5px; margin-left: 1px; }
+  .stat-month{ font-size: 10.5px; font-weight: 700; opacity: .9; white-space: nowrap; }
   .level-row{ display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
   .level-name{ font-family: var(--f-title); font-size: 14px; line-height: 1.2; }
   .level-next{ font-size: 10.5px; font-weight: 700; opacity: .88; white-space: nowrap; }
@@ -375,6 +384,30 @@
     cursor: pointer;
   }
   .date-earned{ font-weight: 700; color: var(--star-ink); font-size: 11.5px; }
+  .date-main.holiday, .date-main.sun{ color: var(--holiday); }
+  .date-main.sat{ color: var(--sat); }
+  .date-holiday{
+    display: inline-flex; align-items: center; gap: 4px;
+    margin: 3px 0 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--holiday-soft);
+    color: var(--holiday-ink);
+    border: 1px solid var(--holiday-line);
+    font-size: 11.5px; font-weight: 800; line-height: 1.35;
+    white-space: nowrap;
+  }
+  .holiday-note{
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--holiday-soft);
+    color: var(--holiday-ink);
+    border: 1px dashed var(--holiday-line);
+    font-size: 12.5px; font-weight: 800; line-height: 1.45;
+    text-align: center;
+    word-break: keep-all;
+  }
 
   /* ---------- Home: progress card ---------- */
   .progress-card{ position: relative; padding: 12px; }
@@ -430,6 +463,26 @@
     display: flex; align-items: center; gap: 6px;
   }
   .progress-legend{ margin: 7px 0 0; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+  .week-box{ margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .week-box-head{ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .week-summary{ font-size: 12px; font-weight: 800; color: var(--sky-deep); line-height: 1.35; }
+  .week-bonus{ font-size: 11px; font-weight: 800; color: var(--star-ink); background: var(--yellow-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .week-dots{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+  .week-dot{ display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  .week-dot .wd-name{ font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.1; }
+  .week-dot.holiday .wd-name{ color: var(--holiday); }
+  .week-dot.sat .wd-name{ color: var(--sat); }
+  .week-dot .wd-mark{
+    width: 100%; max-width: 30px; height: 20px;
+    border-radius: 999px;
+    background: var(--card-soft);
+    border: 1.5px solid var(--line);
+    color: var(--faint);
+    display: grid; place-items: center;
+    font-size: 10.5px; font-weight: 800; line-height: 1;
+  }
+  .week-dot.done .wd-mark{ background: linear-gradient(160deg, #FFE27A, #FFC41E); border-color: #F0AE00; color: #6A4500; }
+  .week-dot.today .wd-mark{ box-shadow: 0 0 0 2px var(--sky); }
 
   /* ---------- Home: mission cards ---------- */
   .mission-list{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -596,7 +649,15 @@
   }
   .cal-day:focus-visible{ outline: 3px solid var(--focus); outline-offset: 1px; }
   .cal-day .cal-num{ font-size: 12.5px; font-weight: 800; line-height: 1.25; }
-  .cal-day.future .cal-num{ color: var(--faint); }
+  .cal-day.future:not(.holiday):not(.sun):not(.sat) .cal-num{ color: var(--faint); }
+  .cal-day.sun .cal-num{ color: var(--holiday); }
+  .cal-day.sat .cal-num{ color: var(--sat); }
+  .cal-day.holiday{ padding-top: 2px; padding-bottom: 1px; gap: 0; }
+  .cal-day.holiday .cal-num{ color: var(--holiday); line-height: 1.1; }
+  .cal-hol{ max-width: 100%; padding: 0 1px; font-size: 8px; font-weight: 800; line-height: 1.05; letter-spacing: -.04em; color: var(--holiday); white-space: nowrap; overflow: hidden; }
+  .cal-day.holiday .cal-stamp{ width: 16px; height: 16px; font-size: 10px; margin-top: 0; }
+  .cal-day.holiday .cal-pct{ font-size: 9px; line-height: 1; }
+  .cal-hol-tag{ display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--holiday-soft); color: var(--holiday-ink); border: 1px solid var(--holiday-line); font: 800 11px var(--f-body); vertical-align: middle; }
   .cal-day.today{ border-color: var(--sky); background: var(--sky-soft); }
   .cal-day.selected{ border-color: var(--yellow-deep); box-shadow: 0 0 0 3px rgba(255, 212, 59, .38); }
   .cal-day.allclear{ background: var(--yellow-soft); }
@@ -616,6 +677,7 @@
   .cal-legend span{ display: inline-flex; align-items: center; gap: 4px; }
   .lg-star{ width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(160deg, #FFE27A, #FFC41E); color: #6A4500; font-size: 9px; display: grid; place-items: center; }
   .lg-dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--sky); display: inline-block; }
+  .lg-hol{ width: 8px; height: 8px; border-radius: 50%; background: var(--holiday); display: inline-block; }
 
   .cal-summary{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sum-box{
@@ -1284,8 +1346,9 @@
         </div>
       </div>
       <div class="stat streak">
-        <span class="stat-label">연속 달성</span>
-        <strong class="stat-value"><span aria-hidden="true">🔥</span><span id="streakCount">0</span><span class="stat-unit">일</span></strong>
+        <span class="stat-label">주간 달성</span>
+        <strong class="stat-value"><span aria-hidden="true">🔥</span><span id="weekStatDays">0</span><span class="stat-unit">/5일</span></strong>
+        <span class="stat-month" id="monthStat">월간 0/20일</span>
       </div>
     </div>
 
@@ -1322,6 +1385,7 @@
           <button type="button" class="day-arrow" id="prevDay" aria-label="이전 날짜">‹</button>
           <div class="date-center">
             <p class="date-main" id="dateMain">날짜</p>
+            <p class="date-holiday" id="dateHoliday" hidden></p>
             <p class="date-sub" id="dateSub"></p>
           </div>
           <button type="button" class="day-arrow" id="nextDay" aria-label="다음 날짜">›</button>
@@ -1339,11 +1403,13 @@
           <div class="progress-track" role="presentation"><div class="progress-fill" id="progressFill"></div></div>
           <div class="allclear-banner" id="allclearBanner" hidden></div>
           <p class="progress-legend" id="progressLegend">필수 미션을 모두 하면 올클리어! 보너스 별 ★5개를 더 받아요.</p>
+          <div class="week-box" id="weekBox"></div>
         </div>
       </div>
 
+      <p class="holiday-note" id="holidayNote" hidden></p>
       <div class="mission-list" id="missionList"></div>
-      <p class="home-hint">🔥 3일 연속 올클리어하면 ★5개, 7일 연속이면 ★10개 보너스를 더 받아요!</p>
+      <p class="home-hint">🔥 주 5일 완료 시 주간 보너스 ★3, 한 달 20일 완료 시 월간 보너스 ★5!</p>
     </section>
 
     <!-- ================= CALENDAR ================= -->
@@ -1362,6 +1428,7 @@
           <div class="cal-legend">
             <span><i class="lg-star" aria-hidden="true">★</i> 올클리어 도장</span>
             <span><i class="lg-dot" aria-hidden="true"></i> 일부 완료</span>
+            <span><i class="lg-hol" aria-hidden="true"></i> 빨간날 (자유 독서만)</span>
           </div>
         </div>
         <div class="cal-summary">
@@ -1544,7 +1611,6 @@
     rewards: 'rewards_list',
     bonus: 'bonus_log',
     redeem: 'redeem_log',
-    streak: 'streak_claimed',
     sound: 'sound_enabled',
     pinHash: 'mom_pin_hash',
     pinLegacy: 'mom_pin'
@@ -1558,8 +1624,67 @@
   var CAT_KEY = { '학습':'study', '영어':'english', '운동':'sport', '독서':'read', '생활':'life' };
   var ALL_DAYS = [0,1,2,3,4,5,6];
   var START_DATE = '2027-01-01';
-  var ALLCLEAR_BONUS = 5;
-  var STREAK_BONUS = { 3: 5, 7: 10 };
+  /* 별 적립: 올클리어한 날 하루당 ★1, 한 주(월~일) 최대 ★5 */
+  var WEEK_CAP = 5;
+  var WEEK_TARGET = 5;
+  var WEEK_BONUS = 3;   /* 주 5일 완료 시 주간 달성 보너스 */
+  var MONTH_TARGET = 20;
+  var MONTH_BONUS = 5;  /* 한 달 20일 완료 시 월간 달성 보너스 */
+
+  /* 빨간날: 2027년 대한민국 공휴일과 대체공휴일 24일. 이 날은 자유 독서만 하고, 독서를 마치면 그날 도장이 찍혀 주간 완료일수에 들어간다. */
+  var HOLIDAYS_2027 = {
+    '2027-01-01': '신정',
+    '2027-02-06': '설날 연휴',
+    '2027-02-07': '설날',
+    '2027-02-08': '설날 연휴',
+    '2027-02-09': '대체공휴일',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절',
+    '2027-05-03': '대체공휴일',
+    '2027-05-05': '어린이날',
+    '2027-05-13': '부처님오신날',
+    '2027-06-06': '현충일',
+    '2027-07-17': '제헌절',
+    '2027-07-19': '대체공휴일',
+    '2027-08-15': '광복절',
+    '2027-08-16': '대체공휴일',
+    '2027-09-14': '추석 연휴',
+    '2027-09-15': '추석',
+    '2027-09-16': '추석 연휴',
+    '2027-10-03': '개천절',
+    '2027-10-04': '대체공휴일',
+    '2027-10-09': '한글날',
+    '2027-10-11': '대체공휴일',
+    '2027-12-25': '성탄절',
+    '2027-12-27': '대체공휴일'
+  };
+  /* 달력 칸에 작게 넣는 공휴일 약칭 */
+  var HOLIDAY_SHORT = {
+    '2027-01-01': '신정',
+    '2027-02-06': '설연휴',
+    '2027-02-07': '설날',
+    '2027-02-08': '설연휴',
+    '2027-02-09': '대체',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절',
+    '2027-05-03': '대체',
+    '2027-05-05': '어린이날',
+    '2027-05-13': '석가탄신',
+    '2027-06-06': '현충일',
+    '2027-07-17': '제헌절',
+    '2027-07-19': '대체',
+    '2027-08-15': '광복절',
+    '2027-08-16': '대체',
+    '2027-09-14': '추석연휴',
+    '2027-09-15': '추석',
+    '2027-09-16': '추석연휴',
+    '2027-10-03': '개천절',
+    '2027-10-04': '대체',
+    '2027-10-09': '한글날',
+    '2027-10-11': '대체',
+    '2027-12-25': '성탄절',
+    '2027-12-27': '대체'
+  };
 
   var LEVELS = [
     { lv: 1, name: '새싹 탐험가', min: 0 },
@@ -1636,6 +1761,16 @@
   function todayStr(){ return fmtDate(new Date()); }
   function anchorToday(){ var t = todayStr(); return t < START_DATE ? START_DATE : t; }
   function weekdayOf(s){ return parseDate(s).getDay(); }
+  function weekStartOf(s){
+    var d = parseDate(s);
+    var wd = d.getDay();
+    d.setDate(d.getDate() + (wd === 0 ? -6 : 1 - wd));
+    return fmtDate(d);
+  }
+  function monthKeyOf(s){ return String(s).slice(0, 7); }
+  function isHoliday(ds){ return has(HOLIDAYS_2027, ds); }
+  function holidayName(ds){ return has(HOLIDAYS_2027, ds) ? HOLIDAYS_2027[ds] : ''; }
+  function holidayShort(ds){ return has(HOLIDAY_SHORT, ds) ? HOLIDAY_SHORT[ds] : holidayName(ds); }
   function startOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1, 12, 0, 0, 0); }
   function fmtPrettyDate(s){
     if (!s || typeof s !== 'string') return '';
@@ -1806,6 +1941,10 @@
   }
 
   function scheduledDefs(dateStr){
+    /* 빨간날(공휴일)에는 독서 카테고리 필수 미션만 남기고 학습, 운동, 보너스 미션은 자동 휴무 */
+    if (isHoliday(dateStr)){
+      return defs.filter(function(d){ return d.cat === '독서' && d.type !== 'bonus'; });
+    }
     var wd = weekdayOf(dateStr);
     return defs.filter(function(d){ return Array.isArray(d.days) && d.days.indexOf(wd) >= 0; });
   }
@@ -1813,30 +1952,21 @@
     return scheduledDefs(dateStr).filter(function(d){ return d.type !== 'bonus'; });
   }
 
-  function computeStreakClaims(acSet){
-    var claims = {};
+  /* 한 주(월~일)와 한 달의 올클리어 도장 수. 주간 별은 완료일수 비례(1일 ★1 ... 5일 ★5)로 소급 계산한다. */
+  function computePeriods(acSet){
+    var weeks = {}, months = {}, weekSeq = {}, weekBonusAt = {}, monthBonusAt = {};
     var dates = Object.keys(acSet).sort();
     for (var i = 0; i < dates.length; i++){
-      var d = dates[i];
-      var len = 1;
-      var p = addDays(d, -1);
-      while (acSet[p]){ len++; p = addDays(p, -1); }
-      if (len === 3) claims[d] = { milestone: 3, stars: STREAK_BONUS[3] };
-      else if (len === 7) claims[d] = { milestone: 7, stars: STREAK_BONUS[7] };
+      var ds = dates[i];
+      var wk = weekStartOf(ds);
+      var mo = monthKeyOf(ds);
+      weeks[wk] = (weeks[wk] || 0) + 1;
+      months[mo] = (months[mo] || 0) + 1;
+      weekSeq[ds] = weeks[wk];
+      if (weeks[wk] === WEEK_TARGET) weekBonusAt[ds] = true;
+      if (months[mo] === MONTH_TARGET) monthBonusAt[ds] = true;
     }
-    return claims;
-  }
-  function saveStreakClaims(claims){
-    if (Object.keys(claims).length) lsSet(K.streak, JSON.stringify(claims));
-    else lsDel(K.streak);
-  }
-  function computeCurrentStreak(acSet){
-    var today = anchorToday();
-    var cur = acSet[today] ? today : addDays(today, -1);
-    if (!acSet[cur]) return 0;
-    var n = 0;
-    while (acSet[cur]){ n++; cur = addDays(cur, -1); }
-    return n;
+    return { weeks: weeks, months: months, weekSeq: weekSeq, weekBonusAt: weekBonusAt, monthBonusAt: monthBonusAt };
   }
 
   function computeTotals(){
@@ -1862,9 +1992,6 @@
         acSet[k.slice(AC_P.length)] = true;
       }
     }
-    var claims = computeStreakClaims(acSet);
-    var claimStars = 0;
-    for (var d in claims){ if (has(claims, d)) claimStars += claims[d].stars; }
     var bonusLog = getBonusLog();
     var bonusSum = 0;
     var bonusByDate = {};
@@ -1877,20 +2004,40 @@
     var spent = 0;
     for (i = 0; i < redeemLog.length; i++) spent += Number(redeemLog[i].stars) || 0;
     var acCount = Object.keys(acSet).length;
-    var allclearBonus = acCount * ALLCLEAR_BONUS;
-    var earned = missionStars + allclearBonus + claimStars + bonusSum;
+    var periods = computePeriods(acSet);
+    var weekStarSum = 0, weekBonusSum = 0;
+    for (var wk in periods.weeks){
+      if (!has(periods.weeks, wk)) continue;
+      var wc = periods.weeks[wk];
+      weekStarSum += Math.min(wc, WEEK_CAP);
+      if (wc >= WEEK_TARGET) weekBonusSum += WEEK_BONUS;
+    }
+    var monthBonusSum = 0;
+    for (var mo in periods.months){
+      if (!has(periods.months, mo)) continue;
+      if (periods.months[mo] >= MONTH_TARGET) monthBonusSum += MONTH_BONUS;
+    }
+    var earned = missionStars + weekStarSum + weekBonusSum + monthBonusSum + bonusSum;
     var balance = Math.max(0, earned - spent);
     return {
       perDate: perDate, missionStars: missionStars,
-      acSet: acSet, acCount: acCount, allclearBonus: allclearBonus,
-      claims: claims, claimStars: claimStars,
+      acSet: acSet, acCount: acCount,
+      weeks: periods.weeks, months: periods.months, weekSeq: periods.weekSeq,
+      weekBonusAt: periods.weekBonusAt, monthBonusAt: periods.monthBonusAt,
+      weekStarSum: weekStarSum, weekBonusSum: weekBonusSum, monthBonusSum: monthBonusSum,
       bonusLog: bonusLog, bonusSum: bonusSum, bonusByDate: bonusByDate,
       redeemLog: redeemLog, spent: spent,
       earned: earned, balance: balance
     };
   }
   function starsEarnedOn(dateStr, t){
-    var s = (t.perDate[dateStr] || 0) + (t.acSet[dateStr] ? ALLCLEAR_BONUS : 0) + (t.claims[dateStr] ? t.claims[dateStr].stars : 0) + (t.bonusByDate[dateStr] || 0);
+    var s = (t.perDate[dateStr] || 0);
+    if (t.acSet[dateStr]){
+      if (t.weekSeq[dateStr] && t.weekSeq[dateStr] <= WEEK_CAP) s += 1;
+      if (t.weekBonusAt[dateStr]) s += WEEK_BONUS;
+      if (t.monthBonusAt[dateStr]) s += MONTH_BONUS;
+    }
+    s += (t.bonusByDate[dateStr] || 0);
     return Math.max(0, s);
   }
   function levelInfo(earned){
@@ -1911,7 +2058,7 @@
   }
 
   /* ================= family realtime sync (Firebase Realtime Database) ================= */
-  var SYNC_FIXED = [K.defs, K.rewards, K.bonus, K.redeem, K.streak, K.pinHash];
+  var SYNC_FIXED = [K.defs, K.rewards, K.bonus, K.redeem, K.pinHash];
   function isSyncKey(k){
     if (!k) return false;
     if (SYNC_FIXED.indexOf(k) >= 0) return true;
@@ -2445,7 +2592,9 @@
     $('levelFill').style.width = pct + '%';
     $('levelTrack').setAttribute('aria-valuenow', String(pct));
     $('levelTrack').setAttribute('aria-label', '별 등급 ' + lv.name + ' 진행률 ' + pct + '퍼센트');
-    $('streakCount').textContent = computeCurrentStreak(t.acSet);
+    var anchor = anchorToday();
+    $('weekStatDays').textContent = Math.min(t.weeks[weekStartOf(anchor)] || 0, WEEK_TARGET);
+    $('monthStat').textContent = '월간 ' + Math.min(t.months[monthKeyOf(anchor)] || 0, MONTH_TARGET) + '/' + MONTH_TARGET + '일';
     updateSoundBtn();
   }
   function updateSoundBtn(){
@@ -2487,7 +2636,20 @@
     var anchor = anchorToday();
     var d = parseDate(date);
     var wd = d.getDay();
-    $('dateMain').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[wd] + '요일';
+    var hol = holidayName(date);
+    var dateMain = $('dateMain');
+    dateMain.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[wd] + '요일';
+    dateMain.classList.toggle('holiday', !!hol);
+    dateMain.classList.toggle('sun', !hol && wd === 0);
+    dateMain.classList.toggle('sat', !hol && wd === 6);
+    var holTag = $('dateHoliday');
+    if (hol){
+      holTag.hidden = false;
+      holTag.innerHTML = '<span aria-hidden="true">🎉</span> ' + esc(hol);
+    } else {
+      holTag.hidden = true;
+      holTag.textContent = '';
+    }
     var sub = $('dateSub');
     if (date === today){
       sub.innerHTML = '<span class="today-tag">오늘</span>'
@@ -2520,17 +2682,58 @@
     }
     $('constellation').innerHTML = constellation;
 
+    var wkKey = weekStartOf(date);
+    var wkCount = t.weeks[wkKey] || 0;
+    var wkShown = Math.min(wkCount, WEEK_TARGET);
+    var wkStars = Math.min(wkCount, WEEK_CAP);
+    var wkLabel = (wkKey === weekStartOf(anchor)) ? '이번 주' : fmtPrettyDate(wkKey) + ' 주';
+
     var banner = $('allclearBanner');
     if (allclear){
       banner.hidden = false;
-      banner.innerHTML = '<span aria-hidden="true">🌟</span><span>' + (date === today ? '오늘 ' : fmtPrettyDate(date) + ' ') + '올클리어 도장! 보너스 별 +' + ALLCLEAR_BONUS + '개를 받았어요</span>';
+      if (hol){
+        banner.innerHTML = '<span aria-hidden="true">🎉</span><span>' + esc(hol) + ' 빨간날 독서 도장! ' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>';
+      } else {
+        banner.innerHTML = '<span aria-hidden="true">🌟</span><span>' + (date === today ? '오늘 ' : fmtPrettyDate(date) + ' ') + '올클리어 도장! ' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>';
+      }
     } else {
       banner.hidden = true;
       banner.innerHTML = '';
     }
     $('progressLegend').textContent = req.length
-      ? '필수 미션 ' + req.length + '개를 모두 하면 올클리어! 보너스 별 ★' + ALLCLEAR_BONUS + '개를 더 받아요.'
+      ? (hol
+        ? '빨간날은 자유 독서만 해요. 다 읽으면 그날 도장이 찍히고 이번 주 완료일수에 들어가요.'
+        : '필수 미션을 모두 하면 올클리어 도장! 한 주에 하루 완료할 때마다 ★1씩, 5일까지 모아요.')
       : '이 날은 예정된 필수 미션이 없어요.';
+
+    var hnote = $('holidayNote');
+    if (hol){
+      hnote.hidden = false;
+      hnote.textContent = '🎉 ' + hol + '! 빨간날엔 자유 독서만 해요';
+    } else {
+      hnote.hidden = true;
+      hnote.textContent = '';
+    }
+
+    var wb = '<div class="week-box-head">'
+      + '<span class="week-summary" id="weekSummary">' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>'
+      + (wkCount >= WEEK_TARGET ? '<span class="week-bonus">주간 보너스 ★' + WEEK_BONUS + ' 달성!</span>' : '')
+      + '</div><div class="week-dots" role="list" aria-label="한 주 월요일부터 일요일까지">';
+    for (var wi = 0; wi < 7; wi++){
+      var wds = addDays(wkKey, wi);
+      var wdone = !!t.acSet[wds];
+      var wwd = weekdayOf(wds);
+      var wcls = 'week-dot';
+      if (isHoliday(wds)) wcls += ' holiday';
+      else if (wwd === 6) wcls += ' sat';
+      if (wdone) wcls += ' done';
+      if (wds === anchor) wcls += ' today';
+      var wdate = parseDate(wds);
+      var wtip = (wdate.getMonth() + 1) + '월 ' + wdate.getDate() + '일 ' + DAY_NAMES[wwd] + '요일' + (isHoliday(wds) ? ' ' + holidayName(wds) : '') + (wdone ? ', 완료' : '');
+      wb += '<span class="' + wcls + '" role="listitem" aria-label="' + esc(wtip) + '"><span class="wd-name">' + DAY_NAMES[wwd] + '</span><span class="wd-mark">' + (wdone ? '★' : wdate.getDate()) + '</span></span>';
+    }
+    wb += '</div>';
+    $('weekBox').innerHTML = wb;
 
     var html = '';
     if (!sched.length){
@@ -2567,6 +2770,8 @@
     var monthStars = 0;
     for (var day = 1; day <= daysIn; day++){
       var ds = fmtDate(new Date(y, m, day, 12));
+      var hol = holidayName(ds);
+      var cellWd = weekdayOf(ds);
       var checks = getChecks(ds);
       var req = requiredFor(ds);
       var doneReq = 0;
@@ -2579,6 +2784,9 @@
       var cls = 'cal-day';
       if (ac) cls += ' allclear';
       if (partial) cls += ' partial';
+      if (hol) cls += ' holiday';
+      else if (cellWd === 0) cls += ' sun';
+      else if (cellWd === 6) cls += ' sat';
       if (isToday) cls += ' today';
       if (isSel) cls += ' selected';
       if (ds < START_DATE) cls += ' future';
@@ -2586,12 +2794,14 @@
       var status = '';
       if (ac) status = '<span class="cal-stamp" aria-hidden="true">★</span>';
       else if (partial) status = '<span class="cal-pct">' + pct + '%</span><span class="cal-dot" aria-hidden="true"></span>';
-      var label = (m + 1) + '월 ' + day + '일';
-      if (ac) label += ', 올클리어';
+      var label = (m + 1) + '월 ' + day + '일' + (hol ? ', ' + hol : '');
+      if (ac) label += hol ? ', 빨간날 독서 도장' : ', 올클리어';
       else if (partial) label += ', ' + pct + '퍼센트 완료';
       if (isToday) label += ', 오늘';
       html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" aria-label="' + esc(label) + '">'
-        + '<span class="cal-num">' + day + '</span>' + status + '</button>';
+        + '<span class="cal-num">' + day + '</span>'
+        + (hol ? '<span class="cal-hol" aria-hidden="true">' + esc(holidayShort(ds)) + '</span>' : '')
+        + status + '</button>';
       monthStars += starsEarnedOn(ds, t);
       if (ac) monthAll++;
     }
@@ -2607,7 +2817,9 @@
     var d = parseDate(ds);
     var isToday = ds === todayStr();
     $('calStartNote').hidden = !(ds < START_DATE);
-    $('calDetailTitle').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[d.getDay()] + '요일' + (isToday ? ' (오늘)' : '');
+    var hol = holidayName(ds);
+    $('calDetailTitle').innerHTML = esc((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[d.getDay()] + '요일' + (isToday ? ' (오늘)' : ''))
+      + (hol ? '<span class="cal-hol-tag">🎉 ' + esc(hol) + '</span>' : '');
     var sched = scheduledDefs(ds);
     var checks = getChecks(ds);
     var html = '';
@@ -2628,7 +2840,7 @@
     }
     $('calDetailList').innerHTML = html;
     var earned = starsEarnedOn(ds, t);
-    var acText = hasAllclear(ds) ? ' 올클리어 도장을 받았어요.' : '';
+    var acText = hasAllclear(ds) ? (hol ? ' 빨간날 독서 도장을 받았어요.' : ' 올클리어 도장을 받았어요.') : '';
     $('calDaySummary').textContent = '이 날 모은 별 ★' + earned + '개.' + acText;
   }
 
@@ -2798,17 +3010,7 @@
     if (!allReqDone && wasAllclear) lsDel(AC_P + dateStr);
 
     var acSet = getAllclearSet();
-    var claims = computeStreakClaims(acSet);
-    saveStreakClaims(claims);
-
     var after = computeTotals();
-    var newMilestone = null;
-    if (allReqDone && claims[dateStr]){
-      var prevClaim = before.claims[dateStr];
-      if (!prevClaim || prevClaim.milestone !== claims[dateStr].milestone){
-        newMilestone = claims[dateStr];
-      }
-    }
 
     if (!wasOn){
       justToggled = { date: dateStr, id: id };
@@ -2824,7 +3026,7 @@
       if (allReqDone && !wasAllclear){
         playFanfare();
         fireConfetti(170);
-        openCelebration(dateStr, newMilestone, after.earned - before.earned);
+        openCelebration(dateStr, after.earned - before.earned);
       } else if (def.stars > 0){
         playDing();
         showToast('+' + def.stars + ' ★ ' + (def.type === 'bonus' ? '보너스 미션 획득!' : '획득!'), 'star');
@@ -2838,7 +3040,7 @@
       var dropped = before.earned - after.earned;
       if (wasAllclear && !allReqDone){
         playUntick();
-        showToast('올클리어가 풀렸어요. 보너스를 포함해 별 ' + dropped + '개가 줄었어요', 'muted');
+        showToast(dropped > 0 ? ('올클리어가 풀렸어요. 별 ' + dropped + '개가 줄었어요') : '올클리어가 풀렸어요', 'muted');
       } else if (dropped > 0){
         playUntick();
         showToast('별 ' + dropped + '개가 줄었어요', 'muted');
@@ -2854,28 +3056,43 @@
   }
 
   /* ================= celebration modal ================= */
-  function openCelebration(dateStr, milestone, totalDelta){
-    var acSet = getAllclearSet();
-    var streak = computeCurrentStreak(acSet);
-    var title = (dateStr === todayStr()) ? '오늘 올클리어 도장!' : fmtPrettyDate(dateStr) + ' 올클리어 도장!';
-    var list = '<li><span>올클리어 보너스</span><strong>★ +' + ALLCLEAR_BONUS + '</strong></li>';
-    if (milestone){
-      list += '<li class="milestone"><span>🔥 ' + milestone.milestone + '일 연속 달성 보너스</span><strong>★ +' + milestone.stars + '</strong></li>';
+  function openCelebration(dateStr, totalDelta){
+    var t = computeTotals();
+    var hol = holidayName(dateStr);
+    var seq = t.weekSeq[dateStr] || 0;
+    var wkKey = weekStartOf(dateStr);
+    var wkCount = t.weeks[wkKey] || 0;
+    var wkShown = Math.min(wkCount, WEEK_TARGET);
+    var wkStars = Math.min(wkCount, WEEK_CAP);
+    var moKey = monthKeyOf(dateStr);
+    var moCount = t.months[moKey] || 0;
+    var moShown = Math.min(moCount, MONTH_TARGET);
+    var title = hol
+      ? ((dateStr === todayStr()) ? '오늘 ' : fmtPrettyDate(dateStr) + ' ') + hol + '! 독서 도장!'
+      : ((dateStr === todayStr()) ? '오늘 올클리어 도장!' : fmtPrettyDate(dateStr) + ' 올클리어 도장!');
+    var badge = hol ? '빨간날 독서 도장' : '올클리어 도장';
+    var sub = hol ? '빨간날엔 자유 독서만 해요. 오늘 몫 끝!' : '필수 미션을 모두 해냈어요!';
+    var list = '';
+    if (seq && seq <= WEEK_CAP){
+      list += '<li><span>' + (hol ? '빨간날 독서 완료' : '오늘 미션 완료') + '</span><strong>★ +1</strong></li>';
+    } else {
+      list += '<li><span>' + (hol ? '빨간날 독서 완료' : '오늘 미션 완료') + '</span><strong>도장!</strong></li>';
     }
-    list += '<li class="total"><span>이번에 받은 별</span><strong>★ +' + Math.max(0, totalDelta) + '</strong></li>';
+    if (t.weekBonusAt[dateStr]) list += '<li class="milestone"><span>🔥 주간 달성 보너스 (' + WEEK_TARGET + '일 완료)</span><strong>★ +' + WEEK_BONUS + '</strong></li>';
+    if (t.monthBonusAt[dateStr]) list += '<li class="milestone"><span>📅 월간 달성 보너스 (' + MONTH_TARGET + '일 완료)</span><strong>★ +' + MONTH_BONUS + '</strong></li>';
+    if (totalDelta > 0) list += '<li class="total"><span>이번에 받은 별</span><strong>★ +' + Math.max(0, totalDelta) + '</strong></li>';
     var hint = '';
-    if (streak > 0){
-      if (!milestone && streak < 3) hint = (3 - streak) + '일 더 하면 연속 보너스 ★' + STREAK_BONUS[3] + '!';
-      else if (streak >= 3 && streak < 7) hint = (7 - streak) + '일 더 채우면 연속 보너스 ★' + STREAK_BONUS[7] + '!';
-      else if (streak === 7) hint = '7일 연속 완주! 최고의 별자리예요!';
-    }
+    if (wkCount < WEEK_TARGET) hint = '이번 주 ' + wkShown + '/' + WEEK_TARGET + '일 완료. ' + (WEEK_TARGET - wkCount) + '일 더 하면 주간 보너스 ★' + WEEK_BONUS + '!';
+    else if (seq > WEEK_CAP) hint = '이번 주 ★' + WEEK_CAP + '/5로 가득 찼어요! 이 달 ' + moShown + '/' + MONTH_TARGET + '일째 모으는 중!';
+    else hint = '주간 보너스 ★' + WEEK_BONUS + ' 받았어요! 이 달 ' + moShown + '/' + MONTH_TARGET + '일째 모으는 중!';
     var html = '<div class="celebrate">'
-      + '<span class="celebrate-badge">올클리어 도장</span>'
-      + '<div class="celebrate-star" aria-hidden="true">🌟</div>'
+      + '<span class="celebrate-badge">' + esc(badge) + '</span>'
+      + '<div class="celebrate-star" aria-hidden="true">' + (hol ? '🎉' : '🌟') + '</div>'
       + '<h2>' + esc(title) + '</h2>'
-      + '<p class="celebrate-sub">필수 미션을 모두 해냈어요!</p>'
+      + '<p class="celebrate-sub">' + esc(sub) + '</p>'
       + '<ul class="celebrate-rewards">' + list + '</ul>'
-      + (streak > 0 ? '<p class="celebrate-streak">🔥 ' + streak + '일 연속 올클리어!</p>' : '')
+      + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</p>'
+      + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + MONTH_TARGET + '일 완료</p>'
       + (hint ? '<p class="celebrate-hint">' + esc(hint) + '</p>' : '')
       + '<button type="button" class="btn btn-yellow celebrate-ok" data-close>신나요! 확인</button>'
       + '</div>';
@@ -3326,7 +3543,7 @@
   }
 
   /* ================= backup / restore ================= */
-  var FIXED_KEYS = [K.defs, K.rewards, K.bonus, K.redeem, K.streak, K.sound, K.pinHash];
+  var FIXED_KEYS = [K.defs, K.rewards, K.bonus, K.redeem, K.sound, K.pinHash];
   function isAppKey(k){
     return FIXED_KEYS.indexOf(k) >= 0 || k.indexOf(CHECK_P) === 0 || k.indexOf(AC_P) === 0;
   }
@@ -3410,7 +3627,6 @@
       rewards = loadRewards();
       soundOn = loadSound();
       momPinHash = loadPinHash();
-      saveStreakClaims(computeStreakClaims(getAllclearSet()));
       renderAll();
       updatePraiseSel();
       renderPinStatus();

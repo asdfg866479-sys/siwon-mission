@@ -2779,31 +2779,16 @@
   }
   function copyText(text){
     return new Promise(function(resolve){
-      var done = false;
-      function finish(v){ if (!done){ done = true; resolve(v); } }
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ fallback(); });
-          setTimeout(function(){ finish(false); }, 900);
-          return;
-        }
-      } catch(e){}
-      fallback();
-      function fallback(){
-        try {
-          var ta = $('backupArea');
-          ta.focus();
-          ta.select();
-          ta.setSelectionRange(0, ta.value.length);
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch(e){}
-          fallbackWin();
-          finish(!!ok);
-        } catch(e){ finish(false); }
-      }
-      function fallbackWin(){
+        var ta = $('backupArea');
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch(e){}
         try { if (window.getSelection){ window.getSelection().removeAllRanges(); } } catch(e){}
-      }
+        resolve(!!ok);
+      } catch(e){ resolve(false); }
     });
   }
   function exportBackup(){
@@ -2813,7 +2798,7 @@
     ta.value = text;
     copyText(text).then(function(ok){
       if (ok) showToast('백업 코드를 복사했어요! 다른 기기에 붙여넣어 복원해요', 'star');
-      else showToast('백업 코드를 만들었어요. 복사 버튼을 눌러 주세요');
+      else showToast('백업 코드를 만들었어요. 코드를 길게 눌러 직접 복사해 주세요');
     });
   }
   function copyBackup(){

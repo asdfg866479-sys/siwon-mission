@@ -70,6 +70,11 @@
     --holiday-ink: #A61E24;
     --holiday-line: rgba(214, 32, 42, .26);
 
+    --off: #6B46C1;
+    --off-soft: #F0E8FF;
+    --off-ink: #4B2A8A;
+    --off-line: rgba(107, 70, 193, .3);
+
     --focus: #1971C2;
     --shadow: 0 8px 22px rgba(120, 90, 30, .10);
     --shadow-lg: 0 16px 40px rgba(80, 55, 10, .22);
@@ -134,6 +139,11 @@
       --holiday-soft: #44211F;
       --holiday-ink: #FFC9C9;
       --holiday-line: rgba(255, 138, 138, .34);
+
+      --off: #D0BFFF;
+      --off-soft: #2E2445;
+      --off-ink: #E5DBFF;
+      --off-line: rgba(208, 191, 255, .35);
 
       --focus: #74C0FC;
       --shadow: 0 8px 22px rgba(0, 0, 0, .35);
@@ -385,6 +395,7 @@
   }
   .date-earned{ font-weight: 700; color: var(--star-ink); font-size: 11.5px; }
   .date-main.holiday, .date-main.sun{ color: var(--holiday); }
+  .date-main.off{ color: var(--off); }
   .date-main.sat{ color: var(--sat); }
   .date-holiday{
     display: inline-flex; align-items: center; gap: 4px;
@@ -467,6 +478,7 @@
   .week-box-head{ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .week-summary{ font-size: 12px; font-weight: 800; color: var(--sky-deep); line-height: 1.35; }
   .week-bonus{ font-size: 11px; font-weight: 800; color: var(--star-ink); background: var(--yellow-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .week-bonus.pending{ background: var(--sky-soft); color: var(--sky-deep); white-space: normal; text-align: left; line-height: 1.35; }
   .week-dots{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
   .week-dot{ display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
   .week-dot .wd-name{ font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.1; }
@@ -553,6 +565,9 @@
   .cat-read{ background: var(--cat-read-bg); color: var(--cat-read-fg); }
   .cat-life{ background: var(--cat-life-bg); color: var(--cat-life-fg); }
   .cat-bonus{ background: var(--cat-bonus-bg); color: var(--cat-bonus-fg); }
+  .cat-weekend{ background: var(--purple-soft); color: var(--purple-ink); }
+  .cat-extra{ background: var(--mint-soft); color: var(--mint-ink); }
+  .cat-weekend-done{ background: var(--mint-soft); color: var(--mint-ink); border: 1px solid var(--mint-deep); }
   .m-stars{ font-size: 12.5px; font-weight: 800; color: var(--star-ink); white-space: nowrap; }
 
   .mission-card.bonus{ border-style: dashed; border-color: var(--coral); background: var(--bonus-bg); }
@@ -673,6 +688,84 @@
   }
   .cal-pct{ font-size: 10px; font-weight: 800; color: var(--sky-deep); line-height: 1.1; }
   .cal-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+  .cal-tools{ display: flex; justify-content: flex-end; margin: -2px 0 4px; }
+  .evt-add-btn{
+    min-height: 34px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px dashed var(--line-strong); background: var(--card-soft); color: var(--ink-soft);
+    font: 800 11.5px var(--f-body); cursor: pointer; white-space: nowrap;
+  }
+  .evt-add-btn:active{ transform: scale(.97); }
+  .evt-add-btn:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+  .cal-detail-actions{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cal-evt{
+    --evt-bg: #DDF0FF; --evt-fg: #0B4A7A; --evt-dot: #1C7ED6;
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    max-width: 100%; padding: 0 3px; border-radius: 5px;
+    background: var(--evt-bg); color: var(--evt-fg);
+    font-size: 7.5px; font-weight: 800; line-height: 1.3;
+    white-space: nowrap; overflow: hidden;
+  }
+  .cal-evt.off{ --evt-bg: var(--off-soft); --evt-fg: var(--off-ink); --evt-dot: var(--off); }
+  .cal-evt i{ flex: 0 0 auto; width: 4px; height: 4px; border-radius: 50%; background: var(--evt-dot); display: inline-block; }
+  .cal-evt-more{ font-size: 7.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.1; }
+  .cal-day.has-evt{ padding-top: 2px; gap: 0; }
+  .cal-day.has-evt .cal-num{ line-height: 1.1; }
+  .cal-day.off .cal-num{ color: var(--off); }
+  .week-dot.off .wd-name{ color: var(--off); }
+  .week-dot.off .wd-mark{ background: var(--off-soft); border-color: var(--off-line); color: var(--off-ink); }
+  .date-events{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 3px 0 0; }
+  .evt-badge{
+    display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--sky-soft); color: var(--sky-deep); border: 1px solid var(--sky);
+    font-size: 11px; font-weight: 800; line-height: 1.35; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .evt-badge.off{ background: var(--off-soft); color: var(--off-ink); border-color: var(--off-line); }
+  .evt-badge em{ font-style: normal; font-size: 10px; opacity: .85; }
+  .cal-evt-tag{ background: var(--sky-soft); color: var(--sky-deep); border-color: var(--sky); }
+  .cal-evt-tag.off{ background: var(--off-soft); color: var(--off-ink); border-color: var(--off-line); }
+  .cal-event-list{ display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+  .cal-evt-row{
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 5px 8px; border-radius: 10px;
+    background: var(--sky-soft); color: var(--sky-deep);
+    font-size: 11.5px; font-weight: 800;
+  }
+  .cal-evt-row.off{ background: var(--off-soft); color: var(--off-ink); }
+  .cal-evt-row .evt-dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--sky-deep); flex: 0 0 auto; }
+  .cal-evt-row.off .evt-dot{ background: var(--off); }
+  .cal-evt-row .cal-evt-meta{ font-weight: 700; font-size: 10.5px; opacity: .92; flex: 1 1 110px; min-width: 0; word-break: keep-all; }
+  .cal-evt-row .mini-btn{ min-height: 32px; padding: 0 8px; font-size: 11px; }
+  .offday-note{
+    margin: 0; padding: 14px 12px; border-radius: 14px;
+    background: var(--off-soft); color: var(--off-ink); border: 1.5px dashed var(--off-line);
+    font-family: var(--f-title); font-size: 15px; line-height: 1.45; text-align: center; word-break: keep-all;
+  }
+  .evt-check-list{ display: flex; flex-direction: column; gap: 4px; max-height: 210px; overflow-y: auto; padding: 2px 0; }
+  .evt-check{
+    display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 9px;
+    border-radius: 10px; background: var(--card-soft); border: 1.5px solid var(--line);
+    font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+  }
+  .evt-check input{ width: 18px; height: 18px; accent-color: var(--sky-btn); flex: 0 0 auto; }
+  .evt-check em{ font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .evt-extras{ display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .evt-extra-item{ display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; border-radius: 999px; background: var(--mint-soft); color: var(--mint-ink); font-size: 12px; font-weight: 800; }
+  .evt-extra-item button{ width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .06); color: inherit; font: 800 12px var(--f-body); cursor: pointer; line-height: 1; }
+  .evt-extra-add{ display: flex; gap: 5px; align-items: center; }
+  .evt-extra-add input{
+    flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 11px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--card-soft); color: var(--ink); font: 500 13.5px var(--f-body);
+  }
+  .evt-extra-add .btn{ flex: 0 0 auto; }
+  .day-quick button.on{ background: var(--sky-btn); border-color: var(--sky-btn); border-style: solid; color: #FFFFFF; }
+  .day-quick button:disabled{ opacity: .5; cursor: not-allowed; }
+  .wo-badge{ display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--purple-soft); color: var(--purple-ink); font-size: 10px; font-weight: 800; vertical-align: middle; }
+  .evt-mini-tag{ display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--off-soft); color: var(--off-ink); font-size: 10px; font-weight: 800; vertical-align: middle; }
+  .admin-evt-dot{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sky-deep); margin-right: 5px; vertical-align: middle; }
+  .admin-evt-dot.off{ background: var(--off); }
+  .lg-evt{ width: 8px; height: 8px; border-radius: 3px; background: var(--sky); display: inline-block; }
   .cal-legend{ display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 2px 0; font-size: 11px; color: var(--muted); }
   .cal-legend span{ display: inline-flex; align-items: center; gap: 4px; }
   .lg-star{ width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(160deg, #FFE27A, #FFC41E); color: #6A4500; font-size: 9px; display: grid; place-items: center; }
@@ -1347,7 +1440,7 @@
       </div>
       <div class="stat streak">
         <span class="stat-label">주간 달성</span>
-        <strong class="stat-value"><span aria-hidden="true">🔥</span><span id="weekStatDays">0</span><span class="stat-unit">/5일</span></strong>
+        <strong class="stat-value"><span aria-hidden="true">🔥</span><span id="weekStatDays">0</span><span class="stat-unit" id="weekStatUnit">/5일</span></strong>
         <span class="stat-month" id="monthStat">월간 0/20일</span>
       </div>
     </div>
@@ -1386,6 +1479,7 @@
           <div class="date-center">
             <p class="date-main" id="dateMain">날짜</p>
             <p class="date-holiday" id="dateHoliday" hidden></p>
+            <p class="date-events" id="dateEvents" hidden></p>
             <p class="date-sub" id="dateSub"></p>
           </div>
           <button type="button" class="day-arrow" id="nextDay" aria-label="다음 날짜">›</button>
@@ -1409,7 +1503,7 @@
 
       <p class="holiday-note" id="holidayNote" hidden></p>
       <div class="mission-list" id="missionList"></div>
-      <p class="home-hint">🔥 주 5일 완료 시 주간 보너스 ★3, 한 달 20일 완료 시 월간 보너스 ★5!</p>
+      <p class="home-hint">🔥 주 5일 + 주말 미션 완료 시 주간 보너스 ★3, 한 달 20일 완료 시 월간 보너스 ★5!</p>
     </section>
 
     <!-- ================= CALENDAR ================= -->
@@ -1421,6 +1515,9 @@
             <h2 class="cal-title" id="calTitle">달력</h2>
             <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
           </div>
+          <div class="cal-tools">
+            <button type="button" class="evt-add-btn" id="calAddEventTop">＋ 이 날/기간 공부 추가</button>
+          </div>
           <div class="cal-weekdays" aria-hidden="true">
             <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
           </div>
@@ -1429,6 +1526,7 @@
             <span><i class="lg-star" aria-hidden="true">★</i> 올클리어 도장</span>
             <span><i class="lg-dot" aria-hidden="true"></i> 일부 완료</span>
             <span><i class="lg-hol" aria-hidden="true"></i> 빨간날 (자유 독서만)</span>
+            <span><i class="lg-evt" aria-hidden="true"></i> 기간 공부, 지정 휴일</span>
           </div>
         </div>
         <div class="cal-summary">
@@ -1440,9 +1538,13 @@
       <div class="cal-detail card">
         <div class="cal-detail-head">
           <h3 id="calDetailTitle">날짜</h3>
-          <button type="button" class="today-btn" id="calGoToday">오늘로 이동</button>
+          <div class="cal-detail-actions">
+            <button type="button" class="evt-add-btn" id="calAddEvent">＋ 이 날/기간 공부 추가</button>
+            <button type="button" class="today-btn" id="calGoToday">오늘로 이동</button>
+          </div>
         </div>
         <p class="start-banner" id="calStartNote" hidden><span aria-hidden="true">🌱</span><span>1월 1일부터 시작해요!</span></p>
+        <div class="cal-event-list" id="calEventList" hidden></div>
         <div class="cal-detail-list" id="calDetailList"></div>
         <p class="cal-day-summary" id="calDaySummary"></p>
       </div>
@@ -1478,6 +1580,15 @@
           <button type="button" class="btn btn-primary btn-sm" id="btnAddReward">＋ 보상 추가</button>
         </div>
         <div class="admin-list" id="rewardAdmin"></div>
+      </div>
+
+      <div class="mom-card card">
+        <div class="mom-head">
+          <h3>일정과 휴일 관리</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddEvent">＋ 기간 공부 추가</button>
+        </div>
+        <p class="muted small">방학, 여행처럼 기간을 정해 그동안 할 공부 목록을 정해요. 완전 휴일로 지정하면 그 날은 미션이 없어요.</p>
+        <div class="admin-list" id="eventAdmin"></div>
       </div>
 
       <div class="mom-card card">
@@ -1608,6 +1719,7 @@
   var APP_ID = 'siwon-mission';
   var K = {
     defs: 'mission_defs',
+    events: 'custom_events',
     rewards: 'rewards_list',
     bonus: 'bonus_log',
     redeem: 'redeem_log',
@@ -1701,8 +1813,12 @@
     { id: 'm7', title: '자유 독서 20분', sub: '좋아하는 책 아무거나', cat: '독서', stars: 0, type: 'required', days: [0,1,2,3,4,5,6] },
     { id: 'm_wj', title: '웅진북클럽', sub: '', cat: '학습', stars: 0, type: 'required', days: [0,1,2,3,4,5,6] },
     { id: 'm_dict', title: '기적의 받아쓰기', sub: '2쪽', cat: '학습', stars: 0, type: 'required', days: [2,4] },
-    { id: 'm8', title: '준비물 스스로 챙기기', sub: '내일 가방 미리 싸 두기', cat: '생활', stars: 2, type: 'bonus', days: [0,1,2,3,4,5,6] }
+    { id: 'm8', title: '준비물 스스로 챙기기', sub: '내일 가방 미리 싸 두기', cat: '생활', stars: 2, type: 'bonus', days: [0,1,2,3,4,5,6] },
+    { id: 'm_diary', title: '일기쓰기', sub: '주말 중 하루만', cat: '생활', stars: 0, type: 'required', days: [0,6], weekendOnce: true },
+    { id: 'm_booklog', title: '독서장쓰기', sub: '주말 중 하루만', cat: '독서', stars: 0, type: 'required', days: [0,6], weekendOnce: true }
   ];
+
+  var EVENT_COLORS = ['mint','sky','pink','orange','purple'];
 
   var DEFAULT_REWARDS = [
     { id: 'r1', icon: '🎮', name: '게임 30분 추가권', stars: 15 },
@@ -1783,6 +1899,45 @@
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[d.getDay()] + '요일';
   }
 
+  /* ================= weekend-once / custom period helpers ================= */
+  function isWeekendOnce(m){ return !!(m && m.weekendOnce); }
+  function eventsOn(ds){
+    var out = [];
+    var list = (typeof events !== 'undefined' && Array.isArray(events)) ? events : [];
+    for (var i = 0; i < list.length; i++){
+      var e = list[i];
+      if (e && e.start <= ds && ds <= e.end) out.push(e);
+    }
+    return out;
+  }
+  function eventOn(ds){
+    var l = eventsOn(ds);
+    return l.length ? l[0] : null;
+  }
+  function isOffDay(ds){
+    var ev = eventOn(ds);
+    return !!(ev && ev.offDay);
+  }
+  function extraMission(ex){
+    return { id: ex.id, title: ex.title, sub: '기간 공부', cat: '생활', stars: 0, type: 'required', days: ALL_DAYS.slice(), extra: true };
+  }
+  function evtRangeLabel(ev){
+    if (!ev) return '';
+    return ev.start === ev.end ? fmtPrettyDate(ev.start) : fmtPrettyDate(ev.start) + ' ~ ' + fmtPrettyDate(ev.end);
+  }
+  function evtSummary(ev){
+    if (ev.offDay) return '완전 휴일 (미션 없음)';
+    var names = [];
+    for (var i = 0; i < ev.keepIds.length; i++){
+      var found = null;
+      for (var j = 0; j < defs.length; j++){ if (defs[j].id === ev.keepIds[i]){ found = defs[j]; break; } }
+      if (found) names.push(found.title);
+    }
+    for (var k = 0; k < ev.extras.length; k++) names.push(ev.extras[k].title);
+    if (!names.length) return '정한 공부 없음';
+    return names.join(', ');
+  }
+
   /* ================= normalization / load state ================= */
   function normalizeDef(raw, i){
     if (!raw || typeof raw !== 'object') return null;
@@ -1795,7 +1950,7 @@
     if (!isFinite(stars) || stars < 0) stars = 0;
     if (stars > 99) stars = 99;
     stars = Math.round(stars);
-    return {
+    var def = {
       id: String(raw.id || ('m' + i + '_' + Math.random().toString(36).slice(2, 6))),
       title: title,
       sub: String(raw.sub || ''),
@@ -1804,6 +1959,8 @@
       type: raw.type === 'bonus' ? 'bonus' : 'required',
       days: days
     };
+    if (raw.weekendOnce) def.weekendOnce = true;
+    return def;
   }
   function normalizeReward(raw, i){
     if (!raw || typeof raw !== 'object') return null;
@@ -1821,12 +1978,47 @@
     };
   }
 
+  function normalizeEvent(raw, i){
+    if (!raw || typeof raw !== 'object') return null;
+    var title = String(raw.title || '').trim().slice(0, 40);
+    var start = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.start || '')) ? String(raw.start) : '';
+    if (!start) return null;
+    var end = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.end || '')) ? String(raw.end) : start;
+    if (end < start) end = start;
+    var keepIds = Array.isArray(raw.keepIds) ? raw.keepIds.map(String).filter(Boolean) : [];
+    keepIds = keepIds.filter(function(v, idx, arr){ return arr.indexOf(v) === idx; });
+    var extras = [];
+    if (Array.isArray(raw.extras)){
+      for (var j = 0; j < raw.extras.length; j++){
+        var ex = raw.extras[j];
+        if (!ex || typeof ex !== 'object') continue;
+        var et = String(ex.title || '').trim();
+        if (!et) continue;
+        extras.push({ id: String(ex.id || ('ex' + i + '_' + j + '_' + Math.random().toString(36).slice(2, 6))), title: et.slice(0, 40) });
+      }
+    }
+    return {
+      id: String(raw.id || ('e' + i + '_' + Math.random().toString(36).slice(2, 6))),
+      title: title,
+      start: start,
+      end: end,
+      offDay: !!raw.offDay,
+      keepIds: keepIds,
+      extras: extras
+    };
+  }
+
   function loadDefs(){
     var raw = loadJSON(K.defs, null);
     if (Array.isArray(raw)){
       return raw.map(normalizeDef).filter(Boolean);
     }
     return clone(DEFAULT_DEFS);
+  }
+  function loadEvents(){
+    var raw = loadJSON(K.events, null);
+    if (Array.isArray(raw)) return raw.map(normalizeEvent).filter(Boolean);
+    return [];
   }
   function loadRewards(){
     var raw = loadJSON(K.rewards, null);
@@ -1941,32 +2133,146 @@
   }
 
   function scheduledDefs(dateStr){
-    /* 빨간날(공휴일)에는 독서 카테고리 필수 미션만 남기고 학습, 운동, 보너스 미션은 자동 휴무 */
+    /* 기간 공부(custom_events)가 걸린 날은 그 기간에 정한 목록을 쓴다. 완전 휴일이면 미션이 없다. */
+    var ev = eventOn(dateStr);
+    if (ev){
+      if (ev.offDay) return [];
+      var out = [];
+      for (var i = 0; i < defs.length; i++){
+        if (ev.keepIds.indexOf(defs[i].id) >= 0) out.push(defs[i]);
+      }
+      for (var j = 0; j < ev.extras.length; j++) out.push(extraMission(ev.extras[j]));
+      return out;
+    }
+    /* 빨간날(공휴일)에는 독서 카테고리 필수 미션만 남기고 학습, 운동, 보너스, 주말 중 1회 미션은 자동 휴무 */
     if (isHoliday(dateStr)){
-      return defs.filter(function(d){ return d.cat === '독서' && d.type !== 'bonus'; });
+      return defs.filter(function(d){ return d.cat === '독서' && d.type !== 'bonus' && !d.weekendOnce; });
     }
     var wd = weekdayOf(dateStr);
     return defs.filter(function(d){ return Array.isArray(d.days) && d.days.indexOf(wd) >= 0; });
   }
   function requiredFor(dateStr){
-    return scheduledDefs(dateStr).filter(function(d){ return d.type !== 'bonus'; });
+    var wd = weekdayOf(dateStr);
+    return scheduledDefs(dateStr).filter(function(d){
+      if (d.type === 'bonus') return false;
+      /* 주말 중 1회 미션은 토요일에는 안 해도 올클리어가 된다. 일요일에는 필수(토요일에 했으면 자동 완료) */
+      if (d.weekendOnce && wd === 6) return false;
+      return true;
+    });
+  }
+  function missionDoneForDate(ds, m, checks){
+    if (has(checks, m.id)) return true;
+    if (m.weekendOnce && weekdayOf(ds) === 0){
+      var sat = addDays(ds, -1);
+      var satList = scheduledDefs(sat);
+      for (var i = 0; i < satList.length; i++){
+        if (satList[i].id === m.id) return has(getChecks(sat), m.id);
+      }
+    }
+    return false;
+  }
+  function findMissionForDate(ds, id){
+    var list = scheduledDefs(ds);
+    for (var i = 0; i < list.length; i++){ if (list[i].id === id) return list[i]; }
+    for (var j = 0; j < defs.length; j++){ if (defs[j].id === id) return defs[j]; }
+    return null;
+  }
+  function recomputeAllclear(ds){
+    var checks = getChecks(ds);
+    var req = requiredFor(ds);
+    var allReqDone = req.length > 0 && req.every(function(m){ return missionDoneForDate(ds, m, checks); });
+    if (allReqDone){ if (!hasAllclear(ds)) lsSet(AC_P + ds, '1'); }
+    else if (hasAllclear(ds)) lsDel(AC_P + ds);
+  }
+  function revalidateAllclearAll(){
+    var seen = {};
+    var keys = lsKeys();
+    for (var i = 0; i < keys.length; i++){
+      var k = keys[i];
+      if (k.indexOf(CHECK_P) === 0) seen[k.slice(CHECK_P.length)] = true;
+      else if (k.indexOf(AC_P) === 0) seen[k.slice(AC_P.length)] = true;
+    }
+    for (var ds in seen){ if (has(seen, ds)) recomputeAllclear(ds); }
+  }
+  function weekOffCount(wkKey){
+    var n = 0;
+    for (var i = 0; i < 7; i++){ if (isOffDay(addDays(wkKey, i))) n++; }
+    return n;
+  }
+  function weekNeedFor(wkKey){ return Math.max(0, WEEK_TARGET - weekOffCount(wkKey)); }
+  function monthNeedFor(moKey){
+    var y = Number(String(moKey).slice(0, 4)), m = Number(String(moKey).slice(5, 7));
+    if (!y || !m) return MONTH_TARGET;
+    var daysIn = new Date(y, m, 0).getDate();
+    var off = 0;
+    for (var d = 1; d <= daysIn; d++){ if (isOffDay(fmtDate(new Date(y, m - 1, d, 12)))) off++; }
+    return Math.max(0, MONTH_TARGET - off);
   }
 
-  /* 한 주(월~일)와 한 달의 올클리어 도장 수. 주간 별은 완료일수 비례(1일 ★1 ... 5일 ★5)로 소급 계산한다. */
+  /* 그 주 주말(토, 일)에 실제로 편성된 주말 중 1회 미션이 토요일 또는 일요일 중 하루라도 체크됐는지 본다.
+     공휴일이나 완전 휴일, 기간 공부에서 빠진 날은 편성되지 않아 자동으로 면제된다. */
+  function weekendOnceStatus(wkKey){
+    var sat = addDays(wkKey, 5);
+    var sun = addDays(wkKey, 6);
+    var satList = scheduledDefs(sat);
+    var sunList = scheduledDefs(sun);
+    var satChecks = isOffDay(sat) ? {} : getChecks(sat);
+    var sunChecks = isOffDay(sun) ? {} : getChecks(sun);
+    var items = [], done = [], missing = [];
+    for (var i = 0; i < defs.length; i++){
+      var d = defs[i];
+      if (!d.weekendOnce || d.type === 'bonus') continue;
+      var satAvail = false, sunAvail = false, p;
+      for (p = 0; p < satList.length; p++){ if (satList[p].id === d.id){ satAvail = true; break; } }
+      for (p = 0; p < sunList.length; p++){ if (sunList[p].id === d.id){ sunAvail = true; break; } }
+      if (!satAvail && !sunAvail) continue;
+      items.push(d);
+      var satDone = satAvail && has(satChecks, d.id);
+      var sunDone = sunAvail && has(sunChecks, d.id);
+      if (satDone) done.push({ def: d, date: sat });
+      else if (sunDone) done.push({ def: d, date: sun });
+      else missing.push(d);
+    }
+    return { sat: sat, sun: sun, items: items, done: done, missing: missing };
+  }
+
+  /* 한 주(월~일)와 한 달의 올클리어 도장 수. 주간 별은 완료일수 비례(1일 ★1 ... 5일 ★5)로 소급 계산하고,
+     주간 보너스 ★3은 주 5일 완료에 그 주 주말 중 1회 미션까지 모두 해야 준다. 완전 휴일은 그만큼 목표에서 빠진다. */
   function computePeriods(acSet){
     var weeks = {}, months = {}, weekSeq = {}, weekBonusAt = {}, monthBonusAt = {};
+    var weekNeed = {}, weekCap = {}, weekFifth = {}, monthNeed = {};
     var dates = Object.keys(acSet).sort();
     for (var i = 0; i < dates.length; i++){
       var ds = dates[i];
       var wk = weekStartOf(ds);
       var mo = monthKeyOf(ds);
+      if (!has(weekNeed, wk)){ weekNeed[wk] = weekNeedFor(wk); weekCap[wk] = Math.min(WEEK_CAP, weekNeed[wk]); }
+      if (!has(monthNeed, mo)){ monthNeed[mo] = monthNeedFor(mo); }
       weeks[wk] = (weeks[wk] || 0) + 1;
       months[mo] = (months[mo] || 0) + 1;
       weekSeq[ds] = weeks[wk];
-      if (weeks[wk] === WEEK_TARGET) weekBonusAt[ds] = true;
-      if (months[mo] === MONTH_TARGET) monthBonusAt[ds] = true;
+      if (weekNeed[wk] > 0 && weeks[wk] === weekNeed[wk]) weekFifth[wk] = ds;
+      if (monthNeed[mo] > 0 && months[mo] === monthNeed[mo]) monthBonusAt[ds] = true;
     }
-    return { weeks: weeks, months: months, weekSeq: weekSeq, weekBonusAt: weekBonusAt, monthBonusAt: monthBonusAt };
+    var weekBonusWeeks = {}, weekMissing = {};
+    for (var wk2 in weeks){
+      if (!has(weeks, wk2)) continue;
+      var need = weekNeed[wk2];
+      if (need <= 0 || weeks[wk2] < need) continue;
+      var ws = weekendOnceStatus(wk2);
+      if (ws.missing.length){
+        weekMissing[wk2] = ws.missing.map(function(d){ return d.title; });
+        continue;
+      }
+      weekBonusWeeks[wk2] = true;
+      var bonusDate = weekFifth[wk2];
+      for (var j = 0; j < ws.done.length; j++){
+        if (ws.done[j].date > bonusDate) bonusDate = ws.done[j].date;
+      }
+      if (bonusDate) weekBonusAt[bonusDate] = true;
+    }
+    return { weeks: weeks, months: months, weekSeq: weekSeq, weekBonusAt: weekBonusAt, monthBonusAt: monthBonusAt,
+      weekNeed: weekNeed, weekCap: weekCap, monthNeed: monthNeed, weekBonusWeeks: weekBonusWeeks, weekMissing: weekMissing };
   }
 
   function computeTotals(){
@@ -2009,13 +2315,15 @@
     for (var wk in periods.weeks){
       if (!has(periods.weeks, wk)) continue;
       var wc = periods.weeks[wk];
-      weekStarSum += Math.min(wc, WEEK_CAP);
-      if (wc >= WEEK_TARGET) weekBonusSum += WEEK_BONUS;
+      var wcap = has(periods.weekCap, wk) ? periods.weekCap[wk] : WEEK_CAP;
+      weekStarSum += Math.min(wc, wcap);
+      if (periods.weekBonusWeeks[wk]) weekBonusSum += WEEK_BONUS;
     }
     var monthBonusSum = 0;
     for (var mo in periods.months){
       if (!has(periods.months, mo)) continue;
-      if (periods.months[mo] >= MONTH_TARGET) monthBonusSum += MONTH_BONUS;
+      var mneed = has(periods.monthNeed, mo) ? periods.monthNeed[mo] : MONTH_TARGET;
+      if (mneed > 0 && periods.months[mo] >= mneed) monthBonusSum += MONTH_BONUS;
     }
     var earned = missionStars + weekStarSum + weekBonusSum + monthBonusSum + bonusSum;
     var balance = Math.max(0, earned - spent);
@@ -2024,6 +2332,8 @@
       acSet: acSet, acCount: acCount,
       weeks: periods.weeks, months: periods.months, weekSeq: periods.weekSeq,
       weekBonusAt: periods.weekBonusAt, monthBonusAt: periods.monthBonusAt,
+      weekNeed: periods.weekNeed, weekCap: periods.weekCap, monthNeed: periods.monthNeed,
+      weekBonusWeeks: periods.weekBonusWeeks, weekMissing: periods.weekMissing,
       weekStarSum: weekStarSum, weekBonusSum: weekBonusSum, monthBonusSum: monthBonusSum,
       bonusLog: bonusLog, bonusSum: bonusSum, bonusByDate: bonusByDate,
       redeemLog: redeemLog, spent: spent,
@@ -2033,7 +2343,9 @@
   function starsEarnedOn(dateStr, t){
     var s = (t.perDate[dateStr] || 0);
     if (t.acSet[dateStr]){
-      if (t.weekSeq[dateStr] && t.weekSeq[dateStr] <= WEEK_CAP) s += 1;
+      var wkk = weekStartOf(dateStr);
+      var wcap = (t.weekCap && has(t.weekCap, wkk)) ? t.weekCap[wkk] : WEEK_CAP;
+      if (t.weekSeq[dateStr] && t.weekSeq[dateStr] <= wcap) s += 1;
       if (t.weekBonusAt[dateStr]) s += WEEK_BONUS;
       if (t.monthBonusAt[dateStr]) s += MONTH_BONUS;
     }
@@ -2058,7 +2370,7 @@
   }
 
   /* ================= family realtime sync (Firebase Realtime Database) ================= */
-  var SYNC_FIXED = [K.defs, K.rewards, K.bonus, K.redeem, K.pinHash];
+  var SYNC_FIXED = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.pinHash];
   function isSyncKey(k){
     if (!k) return false;
     if (SYNC_FIXED.indexOf(k) >= 0) return true;
@@ -2155,6 +2467,7 @@
   }
   function reloadStateFromStorage(){
     defs = loadDefs();
+    events = loadEvents();
     rewards = loadRewards();
     soundOn = loadSound();
     momPinHash = loadPinHash();
@@ -2383,6 +2696,7 @@
 
   /* ================= app state ================= */
   var defs = loadDefs();
+  var events = loadEvents();
   var rewards = loadRewards();
   var soundOn = loadSound();
   var momPinHash = loadPinHash();
@@ -2593,8 +2907,14 @@
     $('levelTrack').setAttribute('aria-valuenow', String(pct));
     $('levelTrack').setAttribute('aria-label', '별 등급 ' + lv.name + ' 진행률 ' + pct + '퍼센트');
     var anchor = anchorToday();
-    $('weekStatDays').textContent = Math.min(t.weeks[weekStartOf(anchor)] || 0, WEEK_TARGET);
-    $('monthStat').textContent = '월간 ' + Math.min(t.months[monthKeyOf(anchor)] || 0, MONTH_TARGET) + '/' + MONTH_TARGET + '일';
+    var aWk = weekStartOf(anchor);
+    var aWkNeed = (t.weekNeed && has(t.weekNeed, aWk)) ? t.weekNeed[aWk] : weekNeedFor(aWk);
+    $('weekStatDays').textContent = Math.min(t.weeks[aWk] || 0, aWkNeed);
+    var unitEl = $('weekStatUnit');
+    if (unitEl) unitEl.textContent = '/' + aWkNeed + '일';
+    var aMo = monthKeyOf(anchor);
+    var aMoNeed = (t.monthNeed && has(t.monthNeed, aMo)) ? t.monthNeed[aMo] : monthNeedFor(aMo);
+    $('monthStat').textContent = '월간 ' + Math.min(t.months[aMo] || 0, aMoNeed) + '/' + aMoNeed + '일';
     updateSoundBtn();
   }
   function updateSoundBtn(){
@@ -2606,26 +2926,36 @@
   }
 
   /* ================= render: home ================= */
-  function missionCardHTML(m, done, dateStr, compact){
+  function missionCardHTML(m, dateStr, compact){
+    var checks = getChecks(dateStr);
+    var done = missionDoneForDate(dateStr, m, checks);
+    var wd = weekdayOf(dateStr);
+    var wo = isWeekendOnce(m);
+    var satDone = wo && wd === 6 && done;
+    var satAuto = wo && wd === 0 && done && has(getChecks(addDays(dateStr, -1)), m.id);
     var cat = CATS.indexOf(m.cat) >= 0 ? m.cat : '생활';
     var cls = 'mission-card';
     if (done) cls += ' done';
     if (m.type === 'bonus') cls += ' bonus';
     if (compact) cls += ' compact';
     if (done && justToggled && justToggled.date === dateStr && justToggled.id === m.id) cls += ' just-done';
-    var chip = (m.type === 'bonus')
-      ? '<span class="m-chip cat-bonus">보너스</span>'
-      : '<span class="m-chip cat-' + (CAT_KEY[cat] || 'life') + '">' + esc(cat) + '</span>';
+    var chip;
+    if (m.type === 'bonus') chip = '<span class="m-chip cat-bonus">보너스</span>';
+    else if (m.extra) chip = '<span class="m-chip cat-extra">기간 공부</span>';
+    else chip = '<span class="m-chip cat-' + (CAT_KEY[cat] || 'life') + '">' + esc(cat) + '</span>';
+    var woChip = wo ? '<span class="m-chip cat-weekend">주말 중 1회</span>' : '';
+    var autoChip = satAuto ? '<span class="m-chip cat-weekend-done">토요일 완료</span>' : '';
     var hasStars = m.stars > 0;
     var subText = (m.type === 'bonus') ? ('선택 미션' + (m.sub ? ', ' + m.sub : '')) : (m.sub || '');
+    var stampText = satDone ? '토요일에 완료!' : (satAuto ? '토요일 완료!' : '완료!');
     return '<button type="button" class="' + cls + '" data-mission-id="' + esc(m.id) + '" data-date="' + esc(dateStr) + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="check" aria-hidden="true">' + (hasStars ? '★' : '✓') + '</span>'
       + '<span class="m-body">'
       +   '<span class="m-title">' + esc(m.title) + '</span>'
       +   (subText ? '<span class="m-sub">' + esc(subText) + '</span>' : '')
       + '</span>'
-      + '<span class="m-meta">' + chip + (hasStars ? '<span class="m-stars">★ ' + m.stars + '</span>' : '') + '</span>'
-      + '<span class="stamp" aria-hidden="true">완료!</span>'
+      + '<span class="m-meta">' + chip + woChip + autoChip + (hasStars ? '<span class="m-stars">★ ' + m.stars + '</span>' : '') + '</span>'
+      + '<span class="stamp" aria-hidden="true">' + stampText + '</span>'
       + '</button>';
   }
 
@@ -2637,11 +2967,16 @@
     var d = parseDate(date);
     var wd = d.getDay();
     var hol = holidayName(date);
+    var evts = eventsOn(date);
+    var offEv = null;
+    for (var qi = 0; qi < evts.length; qi++){ if (evts[qi].offDay){ offEv = evts[qi]; break; } }
+    var off = !!offEv;
     var dateMain = $('dateMain');
     dateMain.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[wd] + '요일';
     dateMain.classList.toggle('holiday', !!hol);
-    dateMain.classList.toggle('sun', !hol && wd === 0);
-    dateMain.classList.toggle('sat', !hol && wd === 6);
+    dateMain.classList.toggle('off', off);
+    dateMain.classList.toggle('sun', !hol && !off && wd === 0);
+    dateMain.classList.toggle('sat', !hol && !off && wd === 6);
     var holTag = $('dateHoliday');
     if (hol){
       holTag.hidden = false;
@@ -2649,6 +2984,17 @@
     } else {
       holTag.hidden = true;
       holTag.textContent = '';
+    }
+    var evTag = $('dateEvents');
+    if (evts.length){
+      evTag.hidden = false;
+      evTag.innerHTML = evts.map(function(e){
+        var label = e.title || (e.offDay ? '지정 휴일' : '기간 공부');
+        return '<span class="evt-badge' + (e.offDay ? ' off' : '') + '">' + (e.offDay ? '🌴 ' : '📚 ') + esc(label) + (e.offDay ? ' <em>지정 휴일</em>' : '') + '</span>';
+      }).join('');
+    } else {
+      evTag.hidden = true;
+      evTag.textContent = '';
     }
     var sub = $('dateSub');
     if (date === today){
@@ -2664,50 +3010,66 @@
 
     var checks = getChecks(date);
     var sched = scheduledDefs(date);
-    var req = sched.filter(function(m){ return m.type !== 'bonus'; });
+    var reqAll = sched.filter(function(m){ return m.type !== 'bonus'; });
+    var req = requiredFor(date);
     var bonus = sched.filter(function(m){ return m.type === 'bonus'; });
-    var doneReq = req.filter(function(m){ return has(checks, m.id); }).length;
+    var weekendDay = !off && (wd === 6 || wd === 0);
+    var woList = reqAll.filter(function(m){ return isWeekendOnce(m); });
+    var normalList = reqAll.filter(function(m){ return !isWeekendOnce(m); });
+    var doneReq = req.filter(function(m){ return missionDoneForDate(date, m, checks); }).length;
     var pct = req.length ? Math.round(doneReq / req.length * 100) : 0;
-    var allclear = hasAllclear(date);
+    var allclear = hasAllclear(date) && !off;
 
-    $('progressCount').textContent = doneReq + '/' + req.length + ' 완료';
-    $('progressPct').textContent = pct + '%';
-    $('progressFill').style.width = pct + '%';
+    $('progressCount').textContent = off ? '쉬는 날' : (doneReq + '/' + req.length + ' 완료');
+    $('progressPct').textContent = off ? '🌴' : (pct + '%');
+    $('progressFill').style.width = off ? '0%' : (pct + '%');
     $('progressCard').classList.toggle('allclear', allclear);
+    $('progressCard').classList.toggle('offday', off);
 
     var constellation = '';
-    for (var i = 0; i < req.length; i++){
-      var on = has(checks, req[i].id);
-      constellation += '<span class="cstar' + (on ? ' done' : '') + '">' + (on ? '★' : '☆') + '</span>';
+    if (!off){
+      for (var i = 0; i < req.length; i++){
+        var on = missionDoneForDate(date, req[i], checks);
+        constellation += '<span class="cstar' + (on ? ' done' : '') + '">' + (on ? '★' : '☆') + '</span>';
+      }
     }
     $('constellation').innerHTML = constellation;
 
     var wkKey = weekStartOf(date);
     var wkCount = t.weeks[wkKey] || 0;
-    var wkShown = Math.min(wkCount, WEEK_TARGET);
-    var wkStars = Math.min(wkCount, WEEK_CAP);
+    var wkNeed = (t.weekNeed && has(t.weekNeed, wkKey)) ? t.weekNeed[wkKey] : weekNeedFor(wkKey);
+    var wkCap = Math.min(WEEK_CAP, wkNeed);
+    var wkShown = Math.min(wkCount, wkNeed);
+    var wkStars = Math.min(wkCount, wkCap);
     var wkLabel = (wkKey === weekStartOf(anchor)) ? '이번 주' : fmtPrettyDate(wkKey) + ' 주';
+    var wkQualified = !!t.weekBonusWeeks[wkKey];
+    var wkMissing = t.weekMissing[wkKey] || [];
 
     var banner = $('allclearBanner');
     if (allclear){
       banner.hidden = false;
       if (hol){
-        banner.innerHTML = '<span aria-hidden="true">🎉</span><span>' + esc(hol) + ' 빨간날 독서 도장! ' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>';
+        banner.innerHTML = '<span aria-hidden="true">🎉</span><span>' + esc(hol) + ' 빨간날 독서 도장! ' + wkLabel + ' ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</span>';
       } else {
-        banner.innerHTML = '<span aria-hidden="true">🌟</span><span>' + (date === today ? '오늘 ' : fmtPrettyDate(date) + ' ') + '올클리어 도장! ' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>';
+        banner.innerHTML = '<span aria-hidden="true">🌟</span><span>' + (date === today ? '오늘 ' : fmtPrettyDate(date) + ' ') + '올클리어 도장! ' + wkLabel + ' ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</span>';
       }
     } else {
       banner.hidden = true;
       banner.innerHTML = '';
     }
-    $('progressLegend').textContent = req.length
-      ? (hol
-        ? '빨간날은 자유 독서만 해요. 다 읽으면 그날 도장이 찍히고 이번 주 완료일수에 들어가요.'
-        : '필수 미션을 모두 하면 올클리어 도장! 한 주에 하루 완료할 때마다 ★1씩, 5일까지 모아요.')
-      : '이 날은 예정된 필수 미션이 없어요.';
+    $('progressLegend').textContent = off
+      ? '지정 휴일이에요. 오늘은 미션 없이 푹 쉬어요!'
+      : (req.length
+        ? (hol
+          ? '빨간날은 자유 독서만 해요. 다 읽으면 그날 도장이 찍히고 이번 주 완료일수에 들어가요.'
+          : '필수 미션을 모두 하면 올클리어 도장! 한 주에 하루 완료할 때마다 ★1씩, 5일까지 모아요.')
+        : '이 날은 예정된 필수 미션이 없어요.');
 
     var hnote = $('holidayNote');
-    if (hol){
+    if (off){
+      hnote.hidden = true;
+      hnote.textContent = '';
+    } else if (hol){
       hnote.hidden = false;
       hnote.textContent = '🎉 ' + hol + '! 빨간날엔 자유 독서만 해요';
     } else {
@@ -2715,39 +3077,53 @@
       hnote.textContent = '';
     }
 
+    var bonusBadge = '';
+    if (wkQualified) bonusBadge = '<span class="week-bonus">주간 보너스 ★' + WEEK_BONUS + ' 달성!</span>';
+    else if (wkNeed > 0 && wkCount >= wkNeed && wkMissing.length) bonusBadge = '<span class="week-bonus pending">주말 미션(' + esc(wkMissing.join(', ')) + ')도 하면 주간 보너스 ★' + WEEK_BONUS + '!</span>';
     var wb = '<div class="week-box-head">'
-      + '<span class="week-summary" id="weekSummary">' + wkLabel + ' ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</span>'
-      + (wkCount >= WEEK_TARGET ? '<span class="week-bonus">주간 보너스 ★' + WEEK_BONUS + ' 달성!</span>' : '')
+      + '<span class="week-summary" id="weekSummary">' + wkLabel + ' ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</span>'
+      + bonusBadge
       + '</div><div class="week-dots" role="list" aria-label="한 주 월요일부터 일요일까지">';
     for (var wi = 0; wi < 7; wi++){
       var wds = addDays(wkKey, wi);
       var wdone = !!t.acSet[wds];
       var wwd = weekdayOf(wds);
+      var woff = isOffDay(wds);
+      var wev = eventOn(wds);
       var wcls = 'week-dot';
-      if (isHoliday(wds)) wcls += ' holiday';
+      if (woff) wcls += ' off';
+      else if (isHoliday(wds)) wcls += ' holiday';
       else if (wwd === 6) wcls += ' sat';
       if (wdone) wcls += ' done';
       if (wds === anchor) wcls += ' today';
       var wdate = parseDate(wds);
-      var wtip = (wdate.getMonth() + 1) + '월 ' + wdate.getDate() + '일 ' + DAY_NAMES[wwd] + '요일' + (isHoliday(wds) ? ' ' + holidayName(wds) : '') + (wdone ? ', 완료' : '');
-      wb += '<span class="' + wcls + '" role="listitem" aria-label="' + esc(wtip) + '"><span class="wd-name">' + DAY_NAMES[wwd] + '</span><span class="wd-mark">' + (wdone ? '★' : wdate.getDate()) + '</span></span>';
+      var wtip = (wdate.getMonth() + 1) + '월 ' + wdate.getDate() + '일 ' + DAY_NAMES[wwd] + '요일' + (isHoliday(wds) ? ' ' + holidayName(wds) : '') + (wev ? ' ' + (wev.title || (wev.offDay ? '지정 휴일' : '기간 공부')) : '') + (woff ? ' 지정 휴일' : '') + (wdone ? ', 완료' : '');
+      wb += '<span class="' + wcls + '" role="listitem" aria-label="' + esc(wtip) + '"><span class="wd-name">' + DAY_NAMES[wwd] + '</span><span class="wd-mark">' + (wdone ? '★' : (woff ? '휴' : wdate.getDate())) + '</span></span>';
     }
     wb += '</div>';
     $('weekBox').innerHTML = wb;
 
     var html = '';
-    if (!sched.length){
+    if (off){
+      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요. 푹 쉬어요!</p>';
+    } else if (!sched.length){
       html = '<p class="empty">이 날은 예정된 미션이 없어요. 엄마 모드에서 미션을 추가할 수 있어요.</p>';
     } else {
-      for (var r = 0; r < req.length; r++){
-        html += missionCardHTML(req[r], has(checks, req[r].id), date, false);
+      for (var r = 0; r < normalList.length; r++){
+        html += missionCardHTML(normalList[r], date, false);
+      }
+      if (woList.length){
+        if (weekendDay) html += '<div class="list-heading small"><span>주말 중 1회 미션</span></div>';
+        for (var w = 0; w < woList.length; w++){
+          html += missionCardHTML(woList[w], date, false);
+        }
       }
       if (bonus.length){
         html += '<div class="list-heading"><span>보너스 미션</span></div>';
         for (var b = 0; b < bonus.length; b++){
-          html += missionCardHTML(bonus[b], has(checks, bonus[b].id), date, false);
+          html += missionCardHTML(bonus[b], date, false);
         }
-      } else if (!req.length){
+      } else if (!reqAll.length){
         html = '<p class="empty">이 날은 예정된 미션이 없어요.</p>';
       }
     }
@@ -2771,11 +3147,15 @@
     for (var day = 1; day <= daysIn; day++){
       var ds = fmtDate(new Date(y, m, day, 12));
       var hol = holidayName(ds);
+      var evts = eventsOn(ds);
+      var offEv = null;
+      for (var q = 0; q < evts.length; q++){ if (evts[q].offDay){ offEv = evts[q]; break; } }
+      var off = !!offEv;
       var cellWd = weekdayOf(ds);
       var checks = getChecks(ds);
       var req = requiredFor(ds);
       var doneReq = 0;
-      for (var r = 0; r < req.length; r++){ if (has(checks, req[r].id)) doneReq++; }
+      for (var r = 0; r < req.length; r++){ if (missionDoneForDate(ds, req[r], checks)) doneReq++; }
       var pct = req.length ? Math.round(doneReq / req.length * 100) : 0;
       var ac = hasAllclear(ds);
       var partial = !ac && doneReq > 0;
@@ -2785,8 +3165,10 @@
       if (ac) cls += ' allclear';
       if (partial) cls += ' partial';
       if (hol) cls += ' holiday';
-      else if (cellWd === 0) cls += ' sun';
-      else if (cellWd === 6) cls += ' sat';
+      if (off) cls += ' off';
+      if (!hol && !off && cellWd === 0) cls += ' sun';
+      else if (!hol && !off && cellWd === 6) cls += ' sat';
+      if (evts.length) cls += ' has-evt';
       if (isToday) cls += ' today';
       if (isSel) cls += ' selected';
       if (ds < START_DATE) cls += ' future';
@@ -2794,13 +3176,25 @@
       var status = '';
       if (ac) status = '<span class="cal-stamp" aria-hidden="true">★</span>';
       else if (partial) status = '<span class="cal-pct">' + pct + '%</span><span class="cal-dot" aria-hidden="true"></span>';
+      var evHtml = '';
+      if (evts.length){
+        var e0 = evts[0];
+        var elabel = e0.title || (e0.offDay ? '휴일' : '공부');
+        evHtml += '<span class="cal-evt' + (e0.offDay ? ' off' : '') + '" aria-hidden="true"><i></i>' + esc(elabel) + '</span>';
+        if (evts.length > 1) evHtml += '<span class="cal-evt-more" aria-hidden="true">+' + (evts.length - 1) + '</span>';
+      }
       var label = (m + 1) + '월 ' + day + '일' + (hol ? ', ' + hol : '');
+      for (var q2 = 0; q2 < evts.length; q2++){
+        var ev = evts[q2];
+        label += ', ' + (ev.title || '기간 공부') + (ev.offDay ? ' 지정 휴일' : ' 기간 공부');
+      }
       if (ac) label += hol ? ', 빨간날 독서 도장' : ', 올클리어';
       else if (partial) label += ', ' + pct + '퍼센트 완료';
       if (isToday) label += ', 오늘';
       html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" aria-label="' + esc(label) + '">'
         + '<span class="cal-num">' + day + '</span>'
         + (hol ? '<span class="cal-hol" aria-hidden="true">' + esc(holidayShort(ds)) + '</span>' : '')
+        + evHtml
         + status + '</button>';
       monthStars += starsEarnedOn(ds, t);
       if (ac) monthAll++;
@@ -2818,24 +3212,59 @@
     var isToday = ds === todayStr();
     $('calStartNote').hidden = !(ds < START_DATE);
     var hol = holidayName(ds);
-    $('calDetailTitle').innerHTML = esc((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[d.getDay()] + '요일' + (isToday ? ' (오늘)' : ''))
-      + (hol ? '<span class="cal-hol-tag">🎉 ' + esc(hol) + '</span>' : '');
+    var evts = eventsOn(ds);
+    var offEv = null;
+    for (var q = 0; q < evts.length; q++){ if (evts[q].offDay){ offEv = evts[q]; break; } }
+    var off = !!offEv;
+    var titleHtml = esc((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_NAMES[d.getDay()] + '요일' + (isToday ? ' (오늘)' : ''));
+    if (hol) titleHtml += '<span class="cal-hol-tag">🎉 ' + esc(hol) + '</span>';
+    for (var q2 = 0; q2 < evts.length; q2++){
+      var evt = evts[q2];
+      titleHtml += '<span class="cal-hol-tag cal-evt-tag' + (evt.offDay ? ' off' : '') + '">' + (evt.offDay ? '🌴 ' : '📚 ') + esc(evt.title || (evt.offDay ? '지정 휴일' : '기간 공부')) + '</span>';
+    }
+    $('calDetailTitle').innerHTML = titleHtml;
+
+    var evList = $('calEventList');
+    if (evts.length){
+      var eh = '';
+      for (var q3 = 0; q3 < evts.length; q3++){
+        var ev = evts[q3];
+        var meta = evtRangeLabel(ev) + ', ' + evtSummary(ev);
+        eh += '<div class="cal-evt-row' + (ev.offDay ? ' off' : '') + '">'
+          + '<span class="evt-dot" aria-hidden="true"></span>'
+          + '<span>' + (ev.offDay ? '🌴 ' : '📚 ') + esc(ev.title || (ev.offDay ? '지정 휴일' : '기간 공부')) + '</span>'
+          + '<span class="cal-evt-meta">' + esc(meta) + '</span>'
+          + '<button type="button" class="mini-btn" data-edit-event="' + esc(ev.id) + '">수정</button>'
+          + '<button type="button" class="mini-btn danger" data-del-event="' + esc(ev.id) + '">삭제</button>'
+          + '</div>';
+      }
+      evList.innerHTML = eh;
+      evList.hidden = false;
+    } else {
+      evList.innerHTML = '';
+      evList.hidden = true;
+    }
+
     var sched = scheduledDefs(ds);
     var checks = getChecks(ds);
     var html = '';
-    if (!sched.length){
+    if (off){
+      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요. 푹 쉬어요!</p>';
+    } else if (!sched.length){
       html = '<p class="empty">이 날은 예정된 미션이 없어요.</p>';
     } else {
-      var req = sched.filter(function(m){ return m.type !== 'bonus'; });
+      var reqAll = sched.filter(function(m){ return m.type !== 'bonus'; });
       var bonus = sched.filter(function(m){ return m.type === 'bonus'; });
-      for (var r = 0; r < req.length; r++){
-        html += missionCardHTML(req[r], has(checks, req[r].id), ds, true);
+      var norm = reqAll.filter(function(m){ return !isWeekendOnce(m); });
+      var wos = reqAll.filter(function(m){ return isWeekendOnce(m); });
+      for (var r = 0; r < norm.length; r++) html += missionCardHTML(norm[r], ds, true);
+      if (wos.length){
+        if (d.getDay() === 6 || d.getDay() === 0) html += '<div class="list-heading small"><span>주말 중 1회 미션</span></div>';
+        for (var w = 0; w < wos.length; w++) html += missionCardHTML(wos[w], ds, true);
       }
       if (bonus.length){
         html += '<div class="list-heading small"><span>보너스 미션</span></div>';
-        for (var b = 0; b < bonus.length; b++){
-          html += missionCardHTML(bonus[b], has(checks, bonus[b].id), ds, true);
-        }
+        for (var b = 0; b < bonus.length; b++) html += missionCardHTML(bonus[b], ds, true);
       }
     }
     $('calDetailList').innerHTML = html;
@@ -2886,8 +3315,8 @@
     for (var i = 0; i < defs.length; i++){
       var m = defs[i];
       html += '<div class="admin-row">'
-        + '<div class="admin-main"><strong>' + esc(m.title) + '</strong>'
-        + '<span class="admin-meta">' + esc(daysLabel(m.days)) + ' / ' + esc(m.cat) + ' / ' + (m.type === 'bonus' ? '보너스' : '필수') + ' / ' + (m.stars > 0 ? '★' + m.stars : '도장만') + (m.sub ? ' / ' + esc(m.sub) : '') + '</span></div>'
+        + '<div class="admin-main"><strong>' + esc(m.title) + (m.weekendOnce ? ' <span class="wo-badge">주말 중 1회</span>' : '') + '</strong>'
+        + '<span class="admin-meta">' + esc(daysLabel(m.days)) + ' / ' + esc(m.cat) + ' / ' + (m.type === 'bonus' ? '보너스' : '필수') + ' / ' + (m.stars > 0 ? '★' + m.stars : '도장만') + (m.weekendOnce ? ' / 주말 중 1회' : '') + (m.sub ? ' / ' + esc(m.sub) : '') + '</span></div>'
         + '<div class="admin-actions">'
         + '<button type="button" class="mini-btn" data-edit-mission="' + esc(m.id) + '">수정</button>'
         + '<button type="button" class="mini-btn danger" data-del-mission="' + esc(m.id) + '">삭제</button>'
@@ -2907,6 +3336,20 @@
         + '</div></div>';
     }
     $('rewardAdmin').innerHTML = html || '<p class="empty">등록된 보상이 없어요. 보상 추가 버튼으로 만들어 보세요.</p>';
+
+    html = '';
+    var evSorted = events.slice().sort(function(a, b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+    for (var e2 = 0; e2 < evSorted.length; e2++){
+      var ev = evSorted[e2];
+      html += '<div class="admin-row">'
+        + '<div class="admin-main"><strong><span class="admin-evt-dot' + (ev.offDay ? ' off' : '') + '"></span>' + esc(ev.title || (ev.offDay ? '지정 휴일' : '기간 공부')) + (ev.offDay ? ' <span class="evt-mini-tag">완전 휴일</span>' : '') + '</strong>'
+        + '<span class="admin-meta">' + esc(evtRangeLabel(ev)) + ' / ' + esc(evtSummary(ev)) + '</span></div>'
+        + '<div class="admin-actions">'
+        + '<button type="button" class="mini-btn" data-edit-event="' + esc(ev.id) + '">수정</button>'
+        + '<button type="button" class="mini-btn danger" data-del-event="' + esc(ev.id) + '">삭제</button>'
+        + '</div></div>';
+    }
+    $('eventAdmin').innerHTML = html || '<p class="empty">등록한 기간 공부나 지정 휴일이 없어요.</p>';
 
     var log = getBonusLog().slice().sort(function(a, b){ return (Number(b.ts) || 0) - (Number(a.ts) || 0); });
     html = '';
@@ -2992,25 +3435,32 @@
 
   /* ================= toggling a mission ================= */
   function toggleMission(dateStr, id){
-    var def = null;
-    for (var i = 0; i < defs.length; i++){ if (defs[i].id === id){ def = defs[i]; break; } }
+    var def = findMissionForDate(dateStr, id);
     if (!def) return;
-
-    var before = computeTotals();
+    var wd = weekdayOf(dateStr);
     var checks = getChecks(dateStr);
     var wasOn = has(checks, id);
+
+    /* 일요일에 토요일 체크로 이미 완료된 주말 중 1회 미션은 일요일에서 건드리지 않는다 */
+    if (def.weekendOnce && wd === 0 && !wasOn){
+      var satC = getChecks(addDays(dateStr, -1));
+      if (has(satC, id)){
+        showToast('토요일에 이미 완료했어요. 바꾸려면 토요일에서 풀어 주세요', 'muted');
+        return;
+      }
+    }
+
+    var before = computeTotals();
+    var wasAllclear = hasAllclear(dateStr);
     if (wasOn) delete checks[id];
     else checks[id] = def.stars;
     setChecks(dateStr, checks);
 
-    var wasAllclear = hasAllclear(dateStr);
-    var req = requiredFor(dateStr);
-    var allReqDone = req.length > 0 && req.every(function(m){ return has(checks, m.id); });
-    if (allReqDone && !wasAllclear) lsSet(AC_P + dateStr, '1');
-    if (!allReqDone && wasAllclear) lsDel(AC_P + dateStr);
-
-    var acSet = getAllclearSet();
+    recomputeAllclear(dateStr);
+    if (wd === 6) recomputeAllclear(addDays(dateStr, 1));
+    var nowAllclear = hasAllclear(dateStr);
     var after = computeTotals();
+    var bonusDelta = after.weekBonusSum - before.weekBonusSum;
 
     if (!wasOn){
       justToggled = { date: dateStr, id: id };
@@ -3023,10 +3473,17 @@
         }, 1000);
       })(el);
 
-      if (allReqDone && !wasAllclear){
+      if (nowAllclear && !wasAllclear){
         playFanfare();
         fireConfetti(170);
         openCelebration(dateStr, after.earned - before.earned);
+      } else if (bonusDelta > 0){
+        playFanfare();
+        fireConfetti(170);
+        openWeekendBonusCelebration(dateStr, after.earned - before.earned);
+      } else if (def.weekendOnce && wd === 6){
+        playDing();
+        showToast(def.stars > 0 ? ('+' + def.stars + ' ★ 토요일에 완료!') : '토요일에 완료! 일요일엔 자동으로 완료돼요', 'star');
       } else if (def.stars > 0){
         playDing();
         showToast('+' + def.stars + ' ★ ' + (def.type === 'bonus' ? '보너스 미션 획득!' : '획득!'), 'star');
@@ -3038,7 +3495,10 @@
       justToggled = null;
       renderAll();
       var dropped = before.earned - after.earned;
-      if (wasAllclear && !allReqDone){
+      if (bonusDelta < 0 && !(wasAllclear && !nowAllclear)){
+        playUntick();
+        showToast('주말 미션이 풀려서 주간 보너스 ★' + Math.abs(bonusDelta) + '이 빠졌어요', 'muted');
+      } else if (wasAllclear && !nowAllclear){
         playUntick();
         showToast(dropped > 0 ? ('올클리어가 풀렸어요. 별 ' + dropped + '개가 줄었어요') : '올클리어가 풀렸어요', 'muted');
       } else if (dropped > 0){
@@ -3062,38 +3522,80 @@
     var seq = t.weekSeq[dateStr] || 0;
     var wkKey = weekStartOf(dateStr);
     var wkCount = t.weeks[wkKey] || 0;
-    var wkShown = Math.min(wkCount, WEEK_TARGET);
-    var wkStars = Math.min(wkCount, WEEK_CAP);
+    var wkNeed = (t.weekNeed && has(t.weekNeed, wkKey)) ? t.weekNeed[wkKey] : weekNeedFor(wkKey);
+    var wkCap = Math.min(WEEK_CAP, wkNeed);
+    var wkShown = Math.min(wkCount, wkNeed);
+    var wkStars = Math.min(wkCount, wkCap);
     var moKey = monthKeyOf(dateStr);
     var moCount = t.months[moKey] || 0;
-    var moShown = Math.min(moCount, MONTH_TARGET);
+    var moNeed = (t.monthNeed && has(t.monthNeed, moKey)) ? t.monthNeed[moKey] : monthNeedFor(moKey);
+    var moShown = Math.min(moCount, moNeed);
     var title = hol
       ? ((dateStr === todayStr()) ? '오늘 ' : fmtPrettyDate(dateStr) + ' ') + hol + '! 독서 도장!'
       : ((dateStr === todayStr()) ? '오늘 올클리어 도장!' : fmtPrettyDate(dateStr) + ' 올클리어 도장!');
     var badge = hol ? '빨간날 독서 도장' : '올클리어 도장';
     var sub = hol ? '빨간날엔 자유 독서만 해요. 오늘 몫 끝!' : '필수 미션을 모두 해냈어요!';
     var list = '';
-    if (seq && seq <= WEEK_CAP){
+    if (seq && seq <= wkCap){
       list += '<li><span>' + (hol ? '빨간날 독서 완료' : '오늘 미션 완료') + '</span><strong>★ +1</strong></li>';
     } else {
       list += '<li><span>' + (hol ? '빨간날 독서 완료' : '오늘 미션 완료') + '</span><strong>도장!</strong></li>';
     }
-    if (t.weekBonusAt[dateStr]) list += '<li class="milestone"><span>🔥 주간 달성 보너스 (' + WEEK_TARGET + '일 완료)</span><strong>★ +' + WEEK_BONUS + '</strong></li>';
-    if (t.monthBonusAt[dateStr]) list += '<li class="milestone"><span>📅 월간 달성 보너스 (' + MONTH_TARGET + '일 완료)</span><strong>★ +' + MONTH_BONUS + '</strong></li>';
+    if (t.weekBonusAt[dateStr]) list += '<li class="milestone"><span>🔥 주간 달성 보너스 (' + wkNeed + '일 + 주말 미션 완료)</span><strong>★ +' + WEEK_BONUS + '</strong></li>';
+    if (t.monthBonusAt[dateStr]) list += '<li class="milestone"><span>📅 월간 달성 보너스 (' + moNeed + '일 완료)</span><strong>★ +' + MONTH_BONUS + '</strong></li>';
     if (totalDelta > 0) list += '<li class="total"><span>이번에 받은 별</span><strong>★ +' + Math.max(0, totalDelta) + '</strong></li>';
+    var wkQualified = !!t.weekBonusWeeks[wkKey];
+    var wkMissing = t.weekMissing[wkKey] || [];
     var hint = '';
-    if (wkCount < WEEK_TARGET) hint = '이번 주 ' + wkShown + '/' + WEEK_TARGET + '일 완료. ' + (WEEK_TARGET - wkCount) + '일 더 하면 주간 보너스 ★' + WEEK_BONUS + '!';
-    else if (seq > WEEK_CAP) hint = '이번 주 ★' + WEEK_CAP + '/5로 가득 찼어요! 이 달 ' + moShown + '/' + MONTH_TARGET + '일째 모으는 중!';
-    else hint = '주간 보너스 ★' + WEEK_BONUS + ' 받았어요! 이 달 ' + moShown + '/' + MONTH_TARGET + '일째 모으는 중!';
+    if (wkCount < wkNeed) hint = '이번 주 ' + wkShown + '/' + wkNeed + '일 완료. ' + (wkNeed - wkCount) + '일 더 하면 주간 보너스 ★' + WEEK_BONUS + '!';
+    else if (wkQualified){
+      if (seq > wkCap) hint = '이번 주 ★' + wkCap + '/' + wkCap + '로 가득 찼어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+      else hint = '주간 보너스 ★' + WEEK_BONUS + ' 받았어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+    } else if (wkMissing.length){
+      hint = '주말 미션(' + wkMissing.join(', ') + ')도 하면 주간 보너스 ★' + WEEK_BONUS + '! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+    } else {
+      hint = '이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+    }
     var html = '<div class="celebrate">'
       + '<span class="celebrate-badge">' + esc(badge) + '</span>'
       + '<div class="celebrate-star" aria-hidden="true">' + (hol ? '🎉' : '🌟') + '</div>'
       + '<h2>' + esc(title) + '</h2>'
       + '<p class="celebrate-sub">' + esc(sub) + '</p>'
       + '<ul class="celebrate-rewards">' + list + '</ul>'
-      + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + WEEK_TARGET + '일 완료 (★' + wkStars + '/' + WEEK_CAP + ')</p>'
-      + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + MONTH_TARGET + '일 완료</p>'
+      + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</p>'
+      + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + moNeed + '일 완료</p>'
       + (hint ? '<p class="celebrate-hint">' + esc(hint) + '</p>' : '')
+      + '<button type="button" class="btn btn-yellow celebrate-ok" data-close>신나요! 확인</button>'
+      + '</div>';
+    openModal(html, { className: 'modal-celebrate', closable: true });
+    var ok = modalRoot.querySelector('.celebrate-ok');
+    if (ok) ok.focus({ preventScroll: true });
+  }
+
+  /* 주 5일 완료에 더해 주말 중 1회 미션까지 마쳤을 때의 주간 보너스 축하 */
+  function openWeekendBonusCelebration(dateStr, totalDelta){
+    var t = computeTotals();
+    var wkKey = weekStartOf(dateStr);
+    var wkCount = t.weeks[wkKey] || 0;
+    var wkNeed = (t.weekNeed && has(t.weekNeed, wkKey)) ? t.weekNeed[wkKey] : weekNeedFor(wkKey);
+    var wkCap = Math.min(WEEK_CAP, wkNeed);
+    var wkShown = Math.min(wkCount, wkNeed);
+    var wkStars = Math.min(wkCount, wkCap);
+    var moKey = monthKeyOf(dateStr);
+    var moCount = t.months[moKey] || 0;
+    var moNeed = (t.monthNeed && has(t.monthNeed, moKey)) ? t.monthNeed[moKey] : monthNeedFor(moKey);
+    var moShown = Math.min(moCount, moNeed);
+    var list = '<li class="milestone"><span>🔥 주간 달성 보너스 (주 ' + wkNeed + '일 + 주말 미션)</span><strong>★ +' + WEEK_BONUS + '</strong></li>';
+    if (totalDelta > 0) list += '<li class="total"><span>이번에 받은 별</span><strong>★ +' + Math.max(0, totalDelta) + '</strong></li>';
+    var html = '<div class="celebrate">'
+      + '<span class="celebrate-badge">주간 보너스 달성</span>'
+      + '<div class="celebrate-star" aria-hidden="true">🎉</div>'
+      + '<h2>주간 보너스 ★' + WEEK_BONUS + ' 달성!</h2>'
+      + '<p class="celebrate-sub">주 ' + wkNeed + '일 완료에 주말 미션까지 모두 해냈어요!</p>'
+      + '<ul class="celebrate-rewards">' + list + '</ul>'
+      + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</p>'
+      + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + moNeed + '일 완료</p>'
+      + '<p class="celebrate-hint">주간 보너스 ★' + WEEK_BONUS + '을 받았어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!</p>'
       + '<button type="button" class="btn btn-yellow celebrate-ok" data-close>신나요! 확인</button>'
       + '</div>';
     openModal(html, { className: 'modal-celebrate', closable: true });
@@ -3188,7 +3690,7 @@
     });
   }
 
-  function openPinPad(){
+  function openPinPad(onOk){
     var buf = '';
     var html = '<div class="pinpad">'
       + '<h2 class="modal-title">엄마 모드 PIN</h2>'
@@ -3219,8 +3721,8 @@
             if (!modalRoot.contains(modal)) return;
             if (hashPin(buf) === momPinHash){
               closeModal();
-              momUnlocked = true;
-              setTab('mom');
+              if (typeof onOk === 'function'){ onOk(); }
+              else { momUnlocked = true; setTab('mom'); }
             } else {
               msg.textContent = 'PIN이 맞지 않아요. 다시 눌러 주세요';
               buf = '';
@@ -3242,6 +3744,19 @@
     });
   }
 
+  /* 달력의 기간 공부 버튼처럼 엄마 모드 잠금 규칙(PIN 또는 확인 창)을 거쳐 여는 동작 */
+  function requestMomAction(action){
+    if (momUnlocked){ action(); return; }
+    if (momPinHash){ openPinPad(action); return; }
+    showConfirm({
+      title: '기간 공부를 정할까요?',
+      message: '기간별 공부와 지정 휴일은 엄마 모드에서만 정할 수 있어요.<br>시원이는 살짝 비켜 주세요!',
+      confirmText: '계속하기',
+      cancelText: '취소',
+      icon: '🔐'
+    }).then(function(ok){ if (ok) action(); });
+  }
+
   /* ================= mom: mission form ================= */
   function openMissionForm(defId){
     var editing = null;
@@ -3254,6 +3769,7 @@
     var cat = m.cat || '학습';
     var daySet = {};
     (m.days && m.days.length ? m.days : ALL_DAYS).forEach(function(d){ daySet[d] = true; });
+    var weekendOnce = !!m.weekendOnce;
 
     var html = '<form class="form" id="missionForm" novalidate>'
       + '<h2 class="modal-title">' + (editing ? '미션 수정' : '새 미션 추가') + '</h2>'
@@ -3284,6 +3800,8 @@
       + '<div class="day-pick" id="mfDays">'
       + DAY_NAMES.map(function(n, idx){ return '<button type="button" data-day="' + idx + '" class="' + (daySet[idx] ? 'on' : '') + '" aria-pressed="' + (daySet[idx] ? 'true' : 'false') + '">' + n + '</button>'; }).join('')
       + '</div></div>'
+      + '<label class="evt-rest wo-toggle"><input type="checkbox" id="mfWeekendOnce"' + (weekendOnce ? ' checked' : '') + '><span>주말 중 1회 (토요일에 안 해도 됨, 일요일까지 1회)</span></label>'
+      + '<p class="muted small" style="margin:2px 0 8px">체크하면 요일이 주말(토, 일)로 바뀌어요.</p>'
       + '<p class="form-error" id="mfError" hidden></p>'
       + '<div class="modal-actions">'
       + '<button type="button" class="btn btn-ghost" data-close>취소</button>'
@@ -3301,7 +3819,19 @@
         var on = !!daySet[d];
         btns[k].classList.toggle('on', on);
         btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+        btns[k].disabled = weekendOnce;
       }
+      var qks = form.querySelectorAll('.day-quick button');
+      for (var q = 0; q < qks.length; q++) qks[q].disabled = weekendOnce;
+    }
+    refreshDays();
+    var woBox = form.querySelector('#mfWeekendOnce');
+    if (woBox){
+      woBox.addEventListener('change', function(){
+        weekendOnce = !!woBox.checked;
+        if (weekendOnce){ daySet = {}; daySet[0] = true; daySet[6] = true; }
+        refreshDays();
+      });
     }
     function showErr(text){
       errEl.textContent = text;
@@ -3350,7 +3880,8 @@
       var title = form.querySelector('#mfTitle').value.trim();
       if (!title){ showErr('미션 이름을 적어 주세요.'); form.querySelector('#mfTitle').focus(); return; }
       var daysArr = [];
-      for (var d = 0; d < 7; d++){ if (daySet[d]) daysArr.push(d); }
+      if (weekendOnce){ daysArr = [0,6]; }
+      else { for (var d = 0; d < 7; d++){ if (daySet[d]) daysArr.push(d); } }
       if (!daysArr.length){ showErr('요일을 하나 이상 골라 주세요.'); return; }
       errEl.hidden = true;
       var sub = form.querySelector('#mfSub').value.trim();
@@ -3361,8 +3892,11 @@
         editing.stars = stars;
         editing.type = type;
         editing.days = daysArr;
+        if (weekendOnce) editing.weekendOnce = true; else delete editing.weekendOnce;
       } else {
-        defs.push({ id: genId('m'), title: title, sub: sub, cat: cat, stars: stars, type: type, days: daysArr });
+        var nd = { id: genId('m'), title: title, sub: sub, cat: cat, stars: stars, type: type, days: daysArr };
+        if (weekendOnce) nd.weekendOnce = true;
+        defs.push(nd);
       }
       lsSet(K.defs, JSON.stringify(defs));
       closeModal();
@@ -3389,6 +3923,230 @@
       renderAll();
       showToast('미션을 삭제했어요');
     });
+  }
+
+  /* ================= mom: period study / custom events ================= */
+  function openEventForm(eventId, defaultDate){
+    var editing = null;
+    if (eventId){
+      for (var i = 0; i < events.length; i++){ if (events[i].id === eventId){ editing = events[i]; break; } }
+    }
+    var baseDate = defaultDate || calSelected || anchorToday();
+    var ev = editing ? clone(editing) : { title: '', start: baseDate, end: baseDate, offDay: false, keepIds: [], extras: [] };
+    var keepSet = {};
+    if (editing){
+      (ev.keepIds || []).forEach(function(id){ keepSet[id] = true; });
+    } else {
+      var start0 = ev.start || baseDate;
+      var wd0 = weekdayOf(start0);
+      for (var k = 0; k < defs.length; k++){
+        var dk = defs[k];
+        if (dk.type === 'bonus') continue;
+        if (Array.isArray(dk.days) && dk.days.indexOf(wd0) >= 0) keepSet[dk.id] = true;
+      }
+    }
+    var offDay = !!ev.offDay;
+    var extras = (ev.extras || []).slice();
+
+    function readIds(){
+      var ids = [];
+      for (var r = 0; r < defs.length; r++){
+        var rd = defs[r];
+        if (rd.cat === '독서' && rd.type !== 'bonus' && !rd.weekendOnce) ids.push(rd.id);
+      }
+      return ids;
+    }
+    function isReadPreset(){
+      if (offDay || extras.length) return false;
+      var rids = readIds();
+      if (Object.keys(keepSet).length !== rids.length) return false;
+      for (var r2 = 0; r2 < rids.length; r2++){ if (!keepSet[rids[r2]]) return false; }
+      return true;
+    }
+
+    var keepHtml = '';
+    for (var j = 0; j < defs.length; j++){
+      var dm = defs[j];
+      var checked = offDay ? false : !!keepSet[dm.id];
+      keepHtml += '<label class="evt-check"><input type="checkbox" data-keep-id="' + esc(dm.id) + '"' + (checked ? ' checked' : '') + '><span>' + esc(dm.title) + (dm.type === 'bonus' ? ' <em>보너스</em>' : '') + '</span></label>';
+    }
+
+    var quickReadOn = !offDay && (function(){
+      var rids = readIds();
+      if (extras.length || Object.keys(keepSet).length !== rids.length) return false;
+      for (var r3 = 0; r3 < rids.length; r3++){ if (!keepSet[rids[r3]]) return false; }
+      return true;
+    })();
+
+    var html = '<form class="form" id="eventForm" novalidate>'
+      + '<h2 class="modal-title">' + (editing ? '기간 공부 수정' : '이 날/기간 공부 추가') + '</h2>'
+      + '<div class="evt-date-row">'
+      + '<label class="field"><span>시작일</span><input type="date" id="efStart" value="' + esc(ev.start) + '"></label>'
+      + '<label class="field"><span>종료일</span><input type="date" id="efEnd" value="' + esc(ev.end) + '"></label>'
+      + '</div>'
+      + '<label class="field"><span>이름 (선택)</span><input type="text" id="efTitle" maxlength="40" placeholder="예: 겨울방학, 세부" value="' + esc(ev.title || '') + '"></label>'
+      + '<div class="field"><span>빠른 설정</span><div class="day-quick" id="efQuick">'
+      + '<button type="button" data-evt-quick="read"' + (quickReadOn ? ' class="on"' : '') + '>자유 독서만</button>'
+      + '<button type="button" data-evt-quick="off"' + (offDay ? ' class="on"' : '') + '>완전 휴일 (미션 없음)</button>'
+      + '</div></div>'
+      + '<div class="field"><span>이 기간에 할 미션</span>'
+      + '<div class="evt-check-list" id="efKeep">' + keepHtml + '</div></div>'
+      + '<div class="field"><span>이 기간 전용 공부 (직접 추가)</span>'
+      + '<div class="evt-extras" id="efExtras"></div>'
+      + '<div class="evt-extra-add">'
+      + '<input type="text" id="efExtraInput" maxlength="40" placeholder="예: 겨울방학 숙제, 영어 단어 10개" autocomplete="off">'
+      + '<button type="button" class="btn btn-primary btn-sm" id="efExtraAdd">＋ 추가</button>'
+      + '</div></div>'
+      + '<p class="form-error" id="efError" hidden></p>'
+      + '<div class="modal-actions">'
+      + (editing ? '<button type="button" class="btn btn-danger" id="efDelete">삭제</button>' : '')
+      + '<button type="button" class="btn btn-ghost" data-close>취소</button>'
+      + '<button type="submit" class="btn btn-primary">저장</button>'
+      + '</div></form>';
+
+    var modal = openModal(html, { className: 'modal-form', closable: true });
+    var form = modal.querySelector('#eventForm');
+    var errEl = form.querySelector('#efError');
+
+    function showErr(text){ errEl.textContent = text; errEl.hidden = false; }
+    function refreshQuick(){
+      var readOn = !offDay && isReadPreset();
+      var btns = form.querySelectorAll('#efQuick button');
+      for (var q = 0; q < btns.length; q++){
+        var v = btns[q].getAttribute('data-evt-quick');
+        btns[q].classList.toggle('on', (v === 'read' && readOn) || (v === 'off' && offDay));
+      }
+    }
+    function syncChecks(){
+      var boxes = form.querySelectorAll('input[data-keep-id]');
+      for (var b = 0; b < boxes.length; b++){
+        var id = boxes[b].getAttribute('data-keep-id');
+        boxes[b].checked = offDay ? false : !!keepSet[id];
+      }
+    }
+    function refreshExtras(){
+      var box = form.querySelector('#efExtras');
+      if (!extras.length){ box.innerHTML = '<span class="muted small">아직 추가한 기간 공부가 없어요.</span>'; return; }
+      box.innerHTML = extras.map(function(ex, idx){
+        return '<span class="evt-extra-item">' + esc(ex.title) + '<button type="button" data-rm-extra="' + idx + '" aria-label="' + esc(ex.title) + ' 지우기">✕</button></span>';
+      }).join('');
+    }
+    function addExtra(){
+      var inp = form.querySelector('#efExtraInput');
+      var t = inp.value.trim();
+      if (!t){ inp.focus(); return; }
+      extras.push({ id: genId('ex'), title: t.slice(0, 40) });
+      inp.value = '';
+      offDay = false;
+      errEl.hidden = true;
+      refreshExtras();
+      refreshQuick();
+      inp.focus();
+    }
+    refreshExtras();
+    var inpEl = form.querySelector('#efExtraInput');
+    inpEl.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addExtra(); } });
+
+    form.addEventListener('click', function(e){
+      var quick = e.target.closest('[data-evt-quick]');
+      if (quick){
+        var q = quick.getAttribute('data-evt-quick');
+        if (q === 'off'){ offDay = true; keepSet = {}; extras = []; }
+        else if (q === 'read'){ offDay = false; keepSet = {}; readIds().forEach(function(id){ keepSet[id] = true; }); extras = []; }
+        syncChecks();
+        refreshExtras();
+        refreshQuick();
+        errEl.hidden = true;
+        return;
+      }
+      var rm = e.target.closest('[data-rm-extra]');
+      if (rm){ extras.splice(Number(rm.getAttribute('data-rm-extra')), 1); refreshExtras(); refreshQuick(); return; }
+      if (e.target.closest('#efExtraAdd')){ addExtra(); return; }
+      if (e.target.closest('#efDelete') && editing){
+        var delBtn = e.target.closest('#efDelete');
+        if (delBtn.getAttribute('data-armed') !== '1'){
+          delBtn.setAttribute('data-armed', '1');
+          delBtn.textContent = '정말 삭제할까요?';
+          return;
+        }
+        removeEventNow(editing.id);
+        return;
+      }
+    });
+    form.addEventListener('change', function(e){
+      var cb = e.target.closest('input[data-keep-id]');
+      if (!cb) return;
+      var kid = cb.getAttribute('data-keep-id');
+      if (cb.checked){ keepSet[kid] = true; offDay = false; } else delete keepSet[kid];
+      refreshQuick();
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var title = form.querySelector('#efTitle').value.trim();
+      var start = form.querySelector('#efStart').value;
+      var end = form.querySelector('#efEnd').value || start;
+      if (!start || !/^\d{4}-\d{2}-\d{2}$/.test(start)){ showErr('시작일을 골라 주세요.'); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) end = start;
+      if (end < start){ showErr('종료일은 시작일보다 빠를 수 없어요.'); return; }
+      var extrasClean = extras.filter(function(x){ return x && x.title; });
+      var keepArr = [];
+      if (!offDay){ for (var j2 = 0; j2 < defs.length; j2++){ if (keepSet[defs[j2].id]) keepArr.push(defs[j2].id); } }
+      if (!offDay && !keepArr.length && !extrasClean.length){ showErr('할 공부를 고르거나 추가해 주세요. 다 쉬는 날이면 완전 휴일을 눌러 주세요.'); return; }
+      errEl.hidden = true;
+      var item = { id: editing ? editing.id : genId('e'), title: title, start: start, end: end, offDay: !!offDay, keepIds: keepArr, extras: extrasClean };
+      if (editing){
+        for (var i2 = 0; i2 < events.length; i2++){ if (events[i2].id === editing.id){ events[i2] = item; break; } }
+      } else {
+        events.push(item);
+      }
+      lsSet(K.events, JSON.stringify(events));
+      revalidateAllclearAll();
+      closeModal();
+      renderAll();
+      showToast(editing ? '기간 공부를 고쳤어요' : '기간 공부를 추가했어요', 'star');
+    });
+  }
+
+  function removeEventNow(id){
+    events = events.filter(function(e){ return e.id !== id; });
+    lsSet(K.events, JSON.stringify(events));
+    revalidateAllclearAll();
+    closeModal();
+    renderAll();
+    showToast('기간 공부를 삭제했어요');
+  }
+  function deleteEvent(id){
+    var ev = null;
+    for (var i = 0; i < events.length; i++){ if (events[i].id === id){ ev = events[i]; break; } }
+    if (!ev) return;
+    var nm = ev.title || (ev.offDay ? '지정 휴일' : '기간 공부');
+    showConfirm({
+      title: "'" + nm + "' 삭제할까요?",
+      message: '이 기간에 정해 둔 공부 목록도 함께 지워져요.',
+      confirmText: '삭제',
+      cancelText: '취소',
+      icon: '🗑️',
+      danger: true
+    }).then(function(ok){ if (!ok) return; removeEventNow(id); });
+  }
+
+  /* 달력 상세의 삭제 버튼: 엄마 모드 잠금 규칙을 거쳐 한 번에 확인받고 지운다 */
+  function requestEventDelete(id){
+    var ev = null;
+    for (var i = 0; i < events.length; i++){ if (events[i].id === id){ ev = events[i]; break; } }
+    if (!ev) return;
+    if (momUnlocked){ deleteEvent(id); return; }
+    if (momPinHash){ openPinPad(function(){ deleteEvent(id); }); return; }
+    var nm = ev.title || (ev.offDay ? '지정 휴일' : '기간 공부');
+    showConfirm({
+      title: "'" + nm + "' 삭제할까요?",
+      message: '이 기간에 정해 둔 공부 목록도 함께 지워져요.',
+      confirmText: '삭제',
+      cancelText: '취소',
+      icon: '🗑️',
+      danger: true
+    }).then(function(ok){ if (ok) removeEventNow(id); });
   }
 
   /* ================= mom: reward form ================= */
@@ -3543,7 +4301,7 @@
   }
 
   /* ================= backup / restore ================= */
-  var FIXED_KEYS = [K.defs, K.rewards, K.bonus, K.redeem, K.sound, K.pinHash];
+  var FIXED_KEYS = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.sound, K.pinHash];
   function isAppKey(k){
     return FIXED_KEYS.indexOf(k) >= 0 || k.indexOf(CHECK_P) === 0 || k.indexOf(AC_P) === 0;
   }
@@ -3624,6 +4382,7 @@
       }
       for (var j = 0; j < entries.length; j++) lsSet(entries[j][0], entries[j][1]);
       defs = loadDefs();
+      events = loadEvents();
       rewards = loadRewards();
       soundOn = loadSound();
       momPinHash = loadPinHash();
@@ -3728,6 +4487,24 @@
       var btn = e.target.closest('[data-used-id]');
       if (!btn) return;
       toggleRedeemUsed(btn.getAttribute('data-used-id'));
+    });
+
+    // calendar: period study / custom events
+    var openPeriodFromCal = function(){ requestMomAction(function(){ openEventForm(null, calSelected); }); };
+    $('calAddEventTop').addEventListener('click', openPeriodFromCal);
+    $('calAddEvent').addEventListener('click', openPeriodFromCal);
+    $('calEventList').addEventListener('click', function(e){
+      var editBtn = e.target.closest('[data-edit-event]');
+      if (editBtn){ var eid = editBtn.getAttribute('data-edit-event'); requestMomAction(function(){ openEventForm(eid); }); return; }
+      var delBtn = e.target.closest('[data-del-event]');
+      if (delBtn){ requestEventDelete(delBtn.getAttribute('data-del-event')); }
+    });
+    $('btnAddEvent').addEventListener('click', function(){ openEventForm(null, calSelected); });
+    $('eventAdmin').addEventListener('click', function(e){
+      var editBtn = e.target.closest('[data-edit-event]');
+      if (editBtn){ openEventForm(editBtn.getAttribute('data-edit-event')); return; }
+      var delBtn = e.target.closest('[data-del-event]');
+      if (delBtn){ deleteEvent(delBtn.getAttribute('data-del-event')); }
     });
 
     // mom: missions

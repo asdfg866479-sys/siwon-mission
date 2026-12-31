@@ -112,6 +112,13 @@
     --cat-read-bg: #FFF0BF;   --cat-read-fg: #6B4700;
     --cat-life-bg: #EFE4FF;   --cat-life-fg: #4B2A8A;
     --cat-bonus-bg: #FFE4E4;  --cat-bonus-fg: #8C1F1F;
+
+    --sch-study-bg: #EDF6FF; --sch-study-bd: #C8E3FF; --sch-study-pill: #DDF0FF; --sch-study-ink: #0B4A7A;
+    --sch-meal-bg: #FFF4E8;  --sch-meal-bd: #FFD9B8;  --sch-meal-pill: #FFE8D6;  --sch-meal-ink: #8A3A00;
+    --sch-sport-bg: #EBFAEF; --sch-sport-bd: #BFEBC9; --sch-sport-pill: #DDF7E3; --sch-sport-ink: #0F5A26;
+    --sch-free-bg: #FFFAE0;  --sch-free-bd: #FFE48F;  --sch-free-pill: #FFF0BF;  --sch-free-ink: #6B4700;
+    --sch-rest-bg: #F5F0FF;  --sch-rest-bd: #DCCBFF;  --sch-rest-pill: #EFE4FF;  --sch-rest-ink: #4B2A8A;
+    --sch-life-bg: #F5F2EC;  --sch-life-bd: #E0D8C8;  --sch-life-pill: #EAE3D5;  --sch-life-ink: #5E4D36;
   }
 
   @media (prefers-color-scheme: dark){
@@ -182,6 +189,13 @@
       --cat-read-bg: #3A2F0C;   --cat-read-fg: #FFE08A;
       --cat-life-bg: #2E2445;   --cat-life-fg: #D9C6FF;
       --cat-bonus-bg: #44211F;  --cat-bonus-fg: #FFC2C2;
+
+      --sch-study-bg: #17324A; --sch-study-bd: #2A5273; --sch-study-pill: #173A56; --sch-study-ink: #BFE0FF;
+      --sch-meal-bg: #3B2512;  --sch-meal-bd: #5E3D20;  --sch-meal-pill: #40260F;  --sch-meal-ink: #FFD2A8;
+      --sch-sport-bg: #143420; --sch-sport-bd: #27573C; --sch-sport-pill: #163A22; --sch-sport-ink: #B9F2C6;
+      --sch-free-bg: #3A2F0C;  --sch-free-bd: #5C4A16;  --sch-free-pill: #3A2F0C;  --sch-free-ink: #FFE08A;
+      --sch-rest-bg: #2A2140;  --sch-rest-bd: #463A6B;  --sch-rest-pill: #2E2445;  --sch-rest-ink: #D9C6FF;
+      --sch-life-bg: #2C2820;  --sch-life-bd: #4A4438;  --sch-life-pill: #3A352A;  --sch-life-ink: #E5DCC6;
     }
   }
 
@@ -1067,9 +1081,9 @@
     left: 0; right: 0; bottom: 0;
     z-index: 40;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px 5px calc(4px + env(safe-area-inset-bottom));
     background: var(--tab-bg);
     border-top: 1px solid var(--line);
     box-shadow: 0 -6px 20px rgba(90, 65, 20, .08);
@@ -1133,7 +1147,8 @@
   .field > span{ display: block; }
   .field input[type="text"],
   .field input[type="number"],
-  .field input[type="date"]{
+  .field input[type="date"],
+  .field input[type="time"]{
     width: 100%;
     min-height: 40px;
     padding: 0 10px;
@@ -1306,6 +1321,68 @@
   .ticket-meta{ margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
   .ticket-cut{ border-top: 2px dashed var(--line-strong); margin: 10px 0 12px; }
 
+  /* ---------- Vacation schedule ---------- */
+  .sch-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+  .sch-head-main{ min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .sch-title{ margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 19px; line-height: 1.25; color: var(--ink); }
+  .sch-now-line{ margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--ink-soft); word-break: keep-all; }
+  .sch-now-line > span:last-child{ min-width: 0; }
+  .sch-clock{ display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-deep); font-family: var(--f-title); font-weight: 400; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+  .sch-now-line.now .sch-clock{ background: var(--sky-btn); color: #FFFFFF; }
+  .sch-edit-btn{ flex: 0 0 auto; }
+
+  .sch-timeline{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sch-row{ display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+  .sch-time{ flex: 0 0 50px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; line-height: 1.15; }
+  .sch-time strong{ font-family: var(--f-title); font-weight: 400; font-size: 16px; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+  .sch-time span{ font-family: var(--f-title); font-weight: 400; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .sch-card{
+    flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 11px;
+    border-radius: 14px; border: 2px solid var(--sk-bd, var(--line)); background: var(--sk-bg, var(--card-soft));
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .sch-card-title{ min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .sch-card-side{ flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
+  .sch-badge{ display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--sk-pill, var(--card-soft)); color: var(--sk-ink, var(--ink-soft)); font: 700 10.5px var(--f-body); line-height: 1.5; white-space: nowrap; }
+  .sch-now-badge{ display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--sky-btn); color: #FFFFFF; font: 700 10.5px var(--f-body); line-height: 1.5; white-space: nowrap; animation: schPulse 1.8s ease-in-out infinite; }
+  @keyframes schPulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(25, 113, 194, .38); }
+    50%{ box-shadow: 0 0 0 4px rgba(25, 113, 194, 0); }
+  }
+  .sch-row.now .sch-card{ border-color: var(--sky); box-shadow: 0 0 0 2px rgba(77, 171, 247, .25), var(--shadow); }
+  .sch-row.now .sch-time strong{ color: var(--sky-deep); }
+  .sch-row.now .sch-time span{ color: var(--sky-deep); }
+  .sch-hint{ margin: 2px 4px 0; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+  .sch-tone-study{ --sk-bg: var(--sch-study-bg); --sk-bd: var(--sch-study-bd); --sk-pill: var(--sch-study-pill); --sk-ink: var(--sch-study-ink); }
+  .sch-tone-meal{ --sk-bg: var(--sch-meal-bg); --sk-bd: var(--sch-meal-bd); --sk-pill: var(--sch-meal-pill); --sk-ink: var(--sch-meal-ink); }
+  .sch-tone-sport{ --sk-bg: var(--sch-sport-bg); --sk-bd: var(--sch-sport-bd); --sk-pill: var(--sch-sport-pill); --sk-ink: var(--sch-sport-ink); }
+  .sch-tone-free{ --sk-bg: var(--sch-free-bg); --sk-bd: var(--sch-free-bd); --sk-pill: var(--sch-free-pill); --sk-ink: var(--sch-free-ink); }
+  .sch-tone-rest{ --sk-bg: var(--sch-rest-bg); --sk-bd: var(--sch-rest-bd); --sk-pill: var(--sch-rest-pill); --sk-ink: var(--sch-rest-ink); }
+  .sch-tone-life{ --sk-bg: var(--sch-life-bg); --sk-bd: var(--sch-life-bd); --sk-pill: var(--sch-life-pill); --sk-ink: var(--sch-life-ink); }
+
+  /* schedule edit modals */
+  .sch-edit-list{ display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+  .sch-edit-row{
+    display: flex; align-items: center; justify-content: space-between; gap: 6px 8px;
+    padding: 7px 9px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .sch-edit-main{ display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; flex: 1 1 180px; }
+  .sch-edit-time{ font-family: var(--f-title); font-weight: 400; font-size: 14px; color: var(--ink); white-space: nowrap; line-height: 1.3; }
+  .sch-edit-title{ font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .sch-edit-actions{ display: flex; gap: 5px; flex: 0 0 auto; }
+  .sch-edit-actions .mini-btn{ min-height: 32px; padding: 0 10px; line-height: 1; }
+  .sch-editor-tools{ display: flex; }
+  .sch-time-row{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sch-kind-pick{ display: flex; flex-wrap: wrap; gap: 5px; }
+  .sch-kind-pick button{
+    min-height: 36px; padding: 0 12px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--card-soft); color: var(--ink-soft);
+    font: 700 12.5px var(--f-body); cursor: pointer;
+  }
+  .sch-kind-pick button.on{ background: var(--sky-btn); border-color: var(--sky-btn); color: #FFFFFF; }
+
   /* ---------- Family realtime sync ---------- */
   .brand-kicker-row{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .sync-pill{
@@ -1437,7 +1514,7 @@
     .stat.streak{ order: 3; }
     .desktop-tabs{
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
       margin-top: 10px;
     }
@@ -1539,6 +1616,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         <span>달력</span>
       </button>
+      <button type="button" class="tab-btn" data-tab="schedule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+        <span>계획표</span>
+      </button>
       <button type="button" class="tab-btn" data-tab="shop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1.6"/><path d="M5.2 12v6.3a2.2 2.2 0 0 0 2.2 2.2h9.2a2.2 2.2 0 0 0 2.2-2.2V12M12 8v12.5"/><path d="M12 8c-1.4-3.2-6.2-3.2-6.2-.8 0 1.5 2.2 1.9 6.2.8zm0 0c1.4-3.2 6.2-3.2 6.2-.8 0 1.5-2.2 1.9-6.2.8z"/></svg>
         <span>별 상점</span>
@@ -1635,6 +1716,19 @@
         <div class="cal-detail-list" id="calDetailList"></div>
         <p class="cal-day-summary" id="calDaySummary"></p>
       </div>
+    </section>
+
+    <!-- ================= SCHEDULE ================= -->
+    <section id="view-schedule" class="view" aria-label="방학 계획표" hidden>
+      <div class="sch-head card">
+        <div class="sch-head-main">
+          <h2 class="sch-title">겨울방학 하루 계획표</h2>
+          <p class="sch-now-line" id="schNowLine"></p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm sch-edit-btn" id="schEditBtn">편집</button>
+      </div>
+      <ol class="sch-timeline" id="schTimeline"></ol>
+      <p class="sch-hint">지금 할 차례인 칸에는 파란 테두리와 지금! 표시가 붙어요.</p>
     </section>
 
     <!-- ================= SHOP ================= -->
@@ -1743,6 +1837,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     <span>달력</span>
   </button>
+  <button type="button" class="tab-btn" data-tab="schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+    <span>계획표</span>
+  </button>
   <button type="button" class="tab-btn" data-tab="shop">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1.6"/><path d="M5.2 12v6.3a2.2 2.2 0 0 0 2.2 2.2h9.2a2.2 2.2 0 0 0 2.2-2.2V12M12 8v12.5"/><path d="M12 8c-1.4-3.2-6.2-3.2-6.2-.8 0 1.5 2.2 1.9 6.2.8zm0 0c1.4-3.2 6.2-3.2 6.2-.8 0 1.5-2.2 1.9-6.2.8z"/></svg>
     <span>상점</span>
@@ -1812,7 +1910,8 @@
     redeem: 'redeem_log',
     sound: 'sound_enabled',
     pinHash: 'mom_pin_hash',
-    pinLegacy: 'mom_pin'
+    pinLegacy: 'mom_pin',
+    vacation: 'vacation_schedule'
   };
   var FAMILY_LS = 'sm_family_key';
   var FAMILY_RE = /^[A-Za-z0-9_-]{16,64}$/;
@@ -1913,6 +2012,24 @@
     { id: 'r3', icon: '🍦', name: '좋아하는 간식/아이스크림', stars: 20 },
     { id: 'r4', icon: '💵', name: '용돈 3,000원', stars: 30 },
     { id: 'r5', icon: '🎁', name: '주말 소원 쿠폰', stars: 70 }
+  ];
+
+  /* 방학 하루 계획표: 가족 방에 vacation_schedule 키가 없을 때만 쓰는 기본 시간표.
+     이 기본값은 저장하지 않고 보여 주기만 한다. 엄마가 고쳐 저장할 때만 vacation_schedule에 기록된다. */
+  var SCH_KINDS = ['공부','식사','운동','자유','휴식','생활'];
+  var SCH_KIND_KEY = { '공부':'study', '식사':'meal', '운동':'sport', '자유':'free', '휴식':'rest', '생활':'life' };
+  var DEFAULT_SCHEDULE = [
+    { id: 'sb01', start: '08:30', end: '09:00', title: '기상, 세수, 이불 정리', kind: '생활' },
+    { id: 'sb02', start: '09:00', end: '09:40', title: '아침밥 먹기', kind: '식사' },
+    { id: 'sb03', start: '10:00', end: '11:30', title: '오전 공부 (오늘 미션!)', kind: '공부' },
+    { id: 'sb04', start: '11:30', end: '12:30', title: '자유 독서, 휴식', kind: '휴식' },
+    { id: 'sb05', start: '12:30', end: '13:30', title: '점심시간', kind: '식사' },
+    { id: 'sb06', start: '13:30', end: '15:00', title: '오후 활동, 방학 숙제', kind: '공부' },
+    { id: 'sb07', start: '15:00', end: '16:30', title: '운동, 태권도', kind: '운동' },
+    { id: 'sb08', start: '16:30', end: '18:00', title: '자유시간 (게임, 놀이)', kind: '자유' },
+    { id: 'sb09', start: '18:00', end: '19:00', title: '저녁밥 먹기', kind: '식사' },
+    { id: 'sb10', start: '19:00', end: '21:00', title: '씻기, 가족 시간, 독서', kind: '휴식' },
+    { id: 'sb11', start: '21:30', end: '22:00', title: '취침 준비, 잘 시간', kind: '생활' }
   ];
 
   /* ================= tiny helpers ================= */
@@ -2164,6 +2281,52 @@
     if (raw === '0') return false;
     return true; // default on, not written until user toggles
   }
+
+  /* ================= vacation schedule helpers ================= */
+  /* 지금 한국 시각을 0시부터 지난 분으로 돌려준다 (한국은 서머타임이 없어 UTC+9 고정) */
+  function kstNowMin(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCHours() * 60 + d.getUTCMinutes();
+  }
+  function hmToMin(s){
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || ''));
+    if (!m) return -1;
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (h > 23 || mi > 59) return -1;
+    return h * 60 + mi;
+  }
+  function fmtMinHM(min){ return pad2(Math.floor(min / 60)) + ':' + pad2(min % 60); }
+  function schKindKey(kind){ return SCH_KIND_KEY[kind] || 'life'; }
+  function sortSchedule(list){
+    return list.slice().sort(function(a, b){
+      if (a.start !== b.start) return a.start < b.start ? -1 : 1;
+      if (a.end !== b.end) return a.end < b.end ? -1 : 1;
+      return 0;
+    });
+  }
+  function normalizeBlock(raw, i){
+    if (!raw || typeof raw !== 'object') return null;
+    var title = String(raw.title || '').trim().slice(0, 40);
+    var sMin = hmToMin(String(raw.start || '').trim());
+    if (sMin < 0) return null;
+    var eMin = hmToMin(String(raw.end || '').trim());
+    if (eMin < 0 || eMin < sMin) eMin = sMin;
+    if (!title) return null;
+    return {
+      id: String(raw.id || ('sb' + i + '_' + Math.random().toString(36).slice(2, 6))),
+      start: fmtMinHM(sMin),
+      end: fmtMinHM(eMin),
+      title: title,
+      kind: SCH_KINDS.indexOf(raw.kind) >= 0 ? raw.kind : '생활'
+    };
+  }
+  /* 저장된 vacation_schedule이 있으면 그것을, 없으면 기본 겨울방학 시간표를 돌려준다. 읽기만 하고 저장하지 않는다. */
+  function loadSchedule(){
+    var raw = loadJSON(K.vacation, null);
+    if (Array.isArray(raw)) return sortSchedule(raw.map(normalizeBlock).filter(Boolean));
+    return sortSchedule(clone(DEFAULT_SCHEDULE));
+  }
+  function saveSchedule(list){ lsSet(K.vacation, JSON.stringify(sortSchedule(list))); }
   /* PIN is kept only as a salted SHA-256 hash (never plain text, never sent as plain text) */
   function sha256hex(ascii){
     var s = unescape(encodeURIComponent(String(ascii)));
@@ -2502,7 +2665,7 @@
   }
 
   /* ================= family realtime sync (Firebase Realtime Database) ================= */
-  var SYNC_FIXED = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.pinHash];
+  var SYNC_FIXED = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.pinHash, K.vacation];
   function isSyncKey(k){
     if (!k) return false;
     if (SYNC_FIXED.indexOf(k) >= 0) return true;
@@ -3449,6 +3612,48 @@
     $('redeemList').innerHTML = rows || '<p class="empty">아직 교환한 보상이 없어요.</p>';
   }
 
+  /* ================= render: vacation schedule ================= */
+  var lastSchedMin = -1;
+  function renderSchedule(){
+    var list = loadSchedule();
+    var nowM = kstNowMin();
+    lastSchedMin = nowM;
+    var cur = null, next = null;
+    for (var i = 0; i < list.length; i++){
+      var sM = hmToMin(list[i].start), eM = hmToMin(list[i].end);
+      if (!cur && nowM >= sM && nowM < eM) cur = list[i];
+      if (!next && sM > nowM) next = list[i];
+    }
+    var rows = '';
+    for (var j = 0; j < list.length; j++){
+      var b = list[j];
+      var key = schKindKey(b.kind);
+      var isNow = !!(cur && cur.id === b.id);
+      rows += '<li class="sch-row sch-tone-' + key + (isNow ? ' now' : '') + '">'
+        + '<div class="sch-time"><strong>' + esc(b.start) + '</strong><span>~ ' + esc(b.end) + '</span></div>'
+        + '<div class="sch-card">'
+        +   '<span class="sch-card-title">' + esc(b.title) + '</span>'
+        +   '<span class="sch-card-side">'
+        +     (isNow ? '<span class="sch-now-badge">지금!</span>' : '')
+        +     '<span class="sch-badge">' + esc(b.kind) + '</span>'
+        +   '</span>'
+        + '</div></li>';
+    }
+    var tl = $('schTimeline');
+    if (tl) tl.innerHTML = rows || '<li class="empty">아직 계획표에 시간이 없어요.<br>편집을 눌러 시간을 추가해 보세요.</li>';
+    var line = $('schNowLine');
+    if (line){
+      var hm = fmtMinHM(nowM);
+      if (cur){
+        line.className = 'sch-now-line now';
+        line.innerHTML = '<span class="sch-clock">지금 ' + esc(hm) + '</span><span>지금은 ' + esc(cur.title) + ' 시간!</span>';
+      } else {
+        line.className = 'sch-now-line';
+        line.innerHTML = '<span class="sch-clock">' + esc(hm) + '</span><span>' + (next ? ('다음은 ' + esc(next.start) + ' ' + esc(next.title)) : '오늘 계획은 다 끝났어요') + '</span>';
+      }
+    }
+  }
+
   /* ================= render: mom ================= */
   function metaChunks(items){
     var list = items.filter(function(x){ return x != null && x !== ''; });
@@ -3550,6 +3755,7 @@
     renderHeader();
     renderHome();
     renderCalendar();
+    renderSchedule();
     renderShop();
     renderMom();
     applyTab();
@@ -3581,6 +3787,7 @@
     applyTab();
     if (tab === 'home') renderHome();
     else if (tab === 'calendar') renderCalendar();
+    else if (tab === 'schedule') renderSchedule();
     else if (tab === 'shop') renderShop();
     else if (tab === 'mom') renderMom();
     window.scrollTo(0, 0);
@@ -3908,6 +4115,158 @@
       cancelText: '취소',
       icon: '🔐'
     }).then(function(ok){ if (ok) action(); });
+  }
+
+  /* ================= schedule: edit (PIN or confirm first) ================= */
+  function requestScheduleEdit(){
+    if (momUnlocked){ openScheduleEditor(); return; }
+    if (momPinHash){ openPinPad(openScheduleEditor); return; }
+    showConfirm({
+      title: '계획표를 고칠까요?',
+      message: '방학 하루 계획표는 엄마가 고쳐요.<br>시원이는 살짝 비켜 주세요!',
+      confirmText: '계획표 고치기',
+      cancelText: '취소',
+      icon: '⏰'
+    }).then(function(ok){ if (ok) openScheduleEditor(); });
+  }
+
+  function scheduleEditorHtml(){
+    var list = loadSchedule();
+    var rows = '';
+    for (var i = 0; i < list.length; i++){
+      var b = list[i];
+      rows += '<div class="sch-edit-row">'
+        + '<div class="sch-edit-main">'
+        +   '<span class="sch-edit-time">' + esc(b.start) + ' ~ ' + esc(b.end) + '</span>'
+        +   '<span class="sch-badge sch-tone-' + schKindKey(b.kind) + '">' + esc(b.kind) + '</span>'
+        +   '<strong class="sch-edit-title">' + esc(b.title) + '</strong>'
+        + '</div>'
+        + '<div class="sch-edit-actions">'
+        +   '<button type="button" class="mini-btn" data-sch-edit="' + esc(b.id) + '">수정</button>'
+        +   '<button type="button" class="mini-btn danger" data-sch-del="' + esc(b.id) + '">삭제</button>'
+        + '</div></div>';
+    }
+    return '<h2 class="modal-title">겨울방학 계획표 편집</h2>'
+      + '<p class="muted small" style="margin:0 0 8px">시간을 바꾸면 시간순으로 저절로 정리돼요.<br>고친 내용은 바로 저장돼요.</p>'
+      + (rows ? '<div class="sch-edit-list" id="schEditList">' + rows + '</div>' : '<p class="empty" style="margin-bottom:8px">아직 시간이 없어요.<br>아래 버튼으로 시간을 추가해 보세요.</p>')
+      + '<div class="sch-editor-tools"><button type="button" class="btn btn-primary btn-sm" id="schAddBlock">＋ 시간 추가</button></div>'
+      + '<div class="modal-actions">'
+      +   '<button type="button" class="btn btn-ghost" id="schResetBtn">기본값으로</button>'
+      +   '<button type="button" class="btn btn-primary" data-close>완료</button>'
+      + '</div>';
+  }
+
+  function openScheduleEditor(){
+    var modal = openModal(scheduleEditorHtml(), { className: 'modal-form sch-editor', closable: true });
+    modal.addEventListener('click', function(e){
+      if (e.target.closest('#schAddBlock')){ openBlockForm(null); return; }
+      var ed = e.target.closest('[data-sch-edit]');
+      if (ed){ openBlockForm(ed.getAttribute('data-sch-edit')); return; }
+      var del = e.target.closest('[data-sch-del]');
+      if (del){ requestBlockDelete(del.getAttribute('data-sch-del')); return; }
+      if (e.target.closest('#schResetBtn')){ requestScheduleReset(); return; }
+    });
+  }
+
+  function requestBlockDelete(id){
+    var list = loadSchedule();
+    var found = null;
+    for (var i = 0; i < list.length; i++){ if (list[i].id === id){ found = list[i]; break; } }
+    if (!found){ openScheduleEditor(); return; }
+    showConfirm({
+      title: "'" + found.title + "' 시간을 지울까요?",
+      message: '계획표에서 ' + esc(found.start) + ' ~ ' + esc(found.end) + ' 시간을 뺄게요.',
+      confirmText: '지우기',
+      cancelText: '취소',
+      icon: '🗑️',
+      danger: true
+    }).then(function(ok){
+      if (ok){
+        saveSchedule(loadSchedule().filter(function(b){ return b.id !== id; }));
+        renderAll();
+        showToast('계획표에서 지웠어요');
+      }
+      openScheduleEditor();
+    });
+  }
+
+  function requestScheduleReset(){
+    showConfirm({
+      title: '기본 계획표로 되돌릴까요?',
+      message: '고쳐 둔 시간이 모두 사라지고<br>겨울방학 기본 시간표로 돌아가요.',
+      confirmText: '되돌리기',
+      cancelText: '취소',
+      icon: '🔄',
+      danger: true
+    }).then(function(ok){
+      if (ok){
+        lsDel(K.vacation);
+        renderAll();
+        showToast('기본 계획표로 되돌렸어요', 'star');
+      }
+      openScheduleEditor();
+    });
+  }
+
+  function openBlockForm(blockId){
+    var list = loadSchedule();
+    var editing = null;
+    for (var i = 0; i < list.length; i++){ if (list[i].id === blockId){ editing = list[i]; break; } }
+    var b = editing ? clone(editing) : { id: '', start: '', end: '', title: '', kind: '공부' };
+    var kind = SCH_KINDS.indexOf(b.kind) >= 0 ? b.kind : '공부';
+    var kindBtns = SCH_KINDS.map(function(k){
+      return '<button type="button" data-sb-kind="' + k + '"' + (k === kind ? ' class="on"' : '') + '>' + k + '</button>';
+    }).join('');
+    var html = '<form class="form" id="blockForm" novalidate>'
+      + '<h2 class="modal-title">' + (editing ? '계획 시간 수정' : '계획 시간 추가') + '</h2>'
+      + '<div class="sch-time-row">'
+      + '<label class="field"><span>시작 시각</span><input type="time" id="sbStart" value="' + esc(b.start) + '"></label>'
+      + '<label class="field"><span>끝 시각</span><input type="time" id="sbEnd" value="' + esc(b.end) + '"></label>'
+      + '</div>'
+      + '<label class="field"><span>내용</span><input type="text" id="sbTitle" maxlength="32" placeholder="예: 오전 공부 (오늘 미션!)" value="' + esc(b.title) + '"></label>'
+      + '<div class="field"><span>구분</span><div class="sch-kind-pick" id="sbKinds">' + kindBtns + '</div></div>'
+      + '<p class="form-error" id="sbError" hidden></p>'
+      + '<div class="modal-actions">'
+      + (editing ? '<button type="button" class="btn btn-danger" id="sbDelete">삭제</button>' : '')
+      + '<button type="button" class="btn btn-ghost" id="sbCancel">취소</button>'
+      + '<button type="submit" class="btn btn-primary">저장</button>'
+      + '</div></form>';
+    var modal = openModal(html, { className: 'modal-form', closable: true });
+    var form = modal.querySelector('#blockForm');
+    var errEl = form.querySelector('#sbError');
+    function showErr(t){ errEl.textContent = t; errEl.hidden = false; }
+    form.addEventListener('input', function(){ errEl.hidden = true; });
+    form.querySelector('#sbKinds').addEventListener('click', function(e){
+      var btn = e.target.closest('[data-sb-kind]');
+      if (!btn) return;
+      kind = btn.getAttribute('data-sb-kind');
+      var all = form.querySelectorAll('[data-sb-kind]');
+      for (var j = 0; j < all.length; j++) all[j].classList.toggle('on', all[j].getAttribute('data-sb-kind') === kind);
+    });
+    form.querySelector('#sbCancel').addEventListener('click', function(){ openScheduleEditor(); });
+    if (editing) form.querySelector('#sbDelete').addEventListener('click', function(){ requestBlockDelete(editing.id); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var start = form.querySelector('#sbStart').value;
+      var end = form.querySelector('#sbEnd').value;
+      var title = form.querySelector('#sbTitle').value.trim();
+      if (hmToMin(start) < 0){ showErr('시작 시각을 골라 주세요.'); return; }
+      if (hmToMin(end) < 0){ showErr('끝 시각을 골라 주세요.'); return; }
+      if (hmToMin(end) <= hmToMin(start)){ showErr('끝 시각은 시작 시각보다 늦어야 해요.'); return; }
+      if (!title){ showErr('무엇을 하는 시간인지 적어 주세요.'); return; }
+      errEl.hidden = true;
+      var cur = loadSchedule();
+      var item = { id: editing ? editing.id : genId('sb'), start: fmtMinHM(hmToMin(start)), end: fmtMinHM(hmToMin(end)), title: title.slice(0, 32), kind: kind };
+      var replaced = false;
+      if (editing){
+        for (var k = 0; k < cur.length; k++){ if (cur[k].id === editing.id){ cur[k] = item; replaced = true; break; } }
+      }
+      if (!replaced) cur.push(item);
+      saveSchedule(cur);
+      renderAll();
+      showToast(editing ? '계획 시간을 고쳤어요' : '계획 시간을 추가했어요', 'star');
+      openScheduleEditor();
+    });
   }
 
   /* ================= mom: mission form ================= */
@@ -4476,7 +4835,7 @@
   }
 
   /* ================= backup / restore ================= */
-  var FIXED_KEYS = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.sound, K.pinHash];
+  var FIXED_KEYS = [K.defs, K.events, K.rewards, K.bonus, K.redeem, K.sound, K.pinHash, K.vacation];
   function isAppKey(k){
     return FIXED_KEYS.indexOf(k) >= 0 || k.indexOf(CHECK_P) === 0 || k.indexOf(AC_P) === 0;
   }
@@ -4598,6 +4957,9 @@
       if (soundOn){ playDing(); showToast('소리를 켰어요'); }
       else showToast('소리를 껐어요');
     });
+
+    // schedule
+    $('schEditBtn').addEventListener('click', requestScheduleEdit);
 
     // home date navigation
     $('prevDay').addEventListener('click', function(){
@@ -4734,6 +5096,13 @@
   renderPinStatus();
   renderAll();
   initFamilySync();
+  /* 계획표를 보는 동안 시간이 넘어가면 지금! 표시를 새로 맞춘다 */
+  setInterval(function(){
+    if (activeTab !== 'schedule') return;
+    var m = kstNowMin();
+    if (m === lastSchedMin) return;
+    renderSchedule();
+  }, 15000);
 })();
 </script>
 </body>

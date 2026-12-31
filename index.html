@@ -1322,27 +1322,27 @@
   .ticket-cut{ border-top: 2px dashed var(--line-strong); margin: 10px 0 12px; }
 
   /* ---------- Vacation schedule ---------- */
-  .sch-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
-  .sch-head-main{ min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .sch-title{ margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 19px; line-height: 1.25; color: var(--ink); }
-  .sch-now-line{ margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--ink-soft); word-break: keep-all; }
+  .sch-head{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+  .sch-head-main{ min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .sch-title{ margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 20px; line-height: 1.25; color: var(--ink); }
+  .sch-now-line{ margin: 7px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
   .sch-now-line > span:last-child{ min-width: 0; }
-  .sch-clock{ display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-deep); font-family: var(--f-title); font-weight: 400; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+  .sch-clock{ display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-deep); font-family: var(--f-title); font-weight: 400; font-size: 13.5px; line-height: 1.3; white-space: nowrap; }
   .sch-now-line.now .sch-clock{ background: var(--sky-btn); color: #FFFFFF; }
   .sch-edit-btn{ flex: 0 0 auto; }
 
-  .sch-timeline{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sch-timeline{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .sch-row{ display: flex; align-items: stretch; gap: 8px; min-width: 0; }
-  .sch-time{ flex: 0 0 50px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; line-height: 1.15; }
-  .sch-time strong{ font-family: var(--f-title); font-weight: 400; font-size: 16px; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
-  .sch-time span{ font-family: var(--f-title); font-weight: 400; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .sch-time{ flex: 0 0 60px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 1px; line-height: 1.15; }
+  .sch-time strong{ font-family: var(--f-title); font-weight: 400; font-size: 15.5px; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+  .sch-time span{ font-family: var(--f-body); font-weight: 700; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
   .sch-card{
-    flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 11px;
+    flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 9px 12px;
     border-radius: 14px; border: 2px solid var(--sk-bd, var(--line)); background: var(--sk-bg, var(--card-soft));
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     box-shadow: var(--shadow);
   }
-  .sch-card-title{ min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .sch-card-title{ min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
   .sch-card-side{ flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
   .sch-badge{ display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--sk-pill, var(--card-soft)); color: var(--sk-ink, var(--ink-soft)); font: 700 10.5px var(--f-body); line-height: 1.5; white-space: nowrap; }
   .sch-now-badge{ display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--sky-btn); color: #FFFFFF; font: 700 10.5px var(--f-body); line-height: 1.5; white-space: nowrap; animation: schPulse 1.8s ease-in-out infinite; }
@@ -1362,16 +1362,16 @@
   .sch-tone-life{ --sk-bg: var(--sch-life-bg); --sk-bd: var(--sch-life-bd); --sk-pill: var(--sch-life-pill); --sk-ink: var(--sch-life-ink); }
 
   /* schedule edit modals */
-  .sch-edit-list{ display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+  .sch-edit-list{ display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
   .sch-edit-row{
-    display: flex; align-items: center; justify-content: space-between; gap: 6px 8px;
-    padding: 7px 9px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 10px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
   }
-  .sch-edit-main{ display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; flex: 1 1 180px; }
-  .sch-edit-time{ font-family: var(--f-title); font-weight: 400; font-size: 14px; color: var(--ink); white-space: nowrap; line-height: 1.3; }
-  .sch-edit-title{ font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-  .sch-edit-actions{ display: flex; gap: 5px; flex: 0 0 auto; }
+  .sch-edit-main{ display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; flex: 1 1 auto; }
+  .sch-edit-top{ display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sch-edit-time{ font-family: var(--f-body); font-weight: 700; font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; line-height: 1.3; letter-spacing: 0; }
+  .sch-edit-title{ font-family: var(--f-body); font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .sch-edit-actions{ display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
   .sch-edit-actions .mini-btn{ min-height: 32px; padding: 0 10px; line-height: 1; }
   .sch-editor-tools{ display: flex; }
   .sch-time-row{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -3646,8 +3646,9 @@
       var hm = fmtMinHM(nowM);
       if (cur){
         line.className = 'sch-now-line now';
-        var tail = cur.title.indexOf('시간') >= 0 ? '!' : ' 시간!';
-        line.innerHTML = '<span class="sch-clock">지금 ' + esc(hm) + '</span><span>지금은 ' + esc(cur.title) + tail + '</span>';
+        var curTitle = cur.title;
+        var tail = /[!?~]$/.test(curTitle) ? '' : (curTitle.indexOf('시간') >= 0 ? '!' : '');
+        line.innerHTML = '<span class="sch-clock">지금 ' + esc(hm) + '</span><span>지금은 ' + esc(curTitle) + tail + '</span>';
       } else {
         line.className = 'sch-now-line';
         line.innerHTML = '<span class="sch-clock">' + esc(hm) + '</span><span>' + (next ? ('다음은 ' + esc(next.start) + ' ' + esc(next.title)) : '오늘 계획은 다 끝났어요') + '</span>';
@@ -4138,8 +4139,10 @@
       var b = list[i];
       rows += '<div class="sch-edit-row">'
         + '<div class="sch-edit-main">'
-        +   '<span class="sch-edit-time">' + esc(b.start) + ' ~ ' + esc(b.end) + '</span>'
-        +   '<span class="sch-badge sch-tone-' + schKindKey(b.kind) + '">' + esc(b.kind) + '</span>'
+        +   '<div class="sch-edit-top">'
+        +     '<span class="sch-edit-time">' + esc(b.start) + ' ~ ' + esc(b.end) + '</span>'
+        +     '<span class="sch-badge sch-tone-' + schKindKey(b.kind) + '">' + esc(b.kind) + '</span>'
+        +   '</div>'
         +   '<strong class="sch-edit-title">' + esc(b.title) + '</strong>'
         + '</div>'
         + '<div class="sch-edit-actions">'

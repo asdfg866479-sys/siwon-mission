@@ -211,7 +211,7 @@
   button{ touch-action: manipulation; }
   h1, h2, h3, p{ margin-top: 0; }
   .muted{ color: var(--muted); }
-  .small{ font-size: 12.5px; line-height: 1.5; word-break: keep-all; }
+  .small{ font-size: 12.5px; line-height: 1.6; word-break: keep-all; }
   .star-glyph{ color: var(--star-ink); }
 
   .app{
@@ -341,12 +341,14 @@
   .empty{
     grid-column: 1 / -1;
     margin: 0;
-    padding: 14px 10px;
+    padding: 9px 12px;
     text-align: center;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
+    line-height: 1.55;
     background: var(--card-soft);
-    border-radius: 13px;
+    border-radius: 12px;
+    word-break: keep-all;
   }
 
   /* ---------- Home: date bar ---------- */
@@ -354,13 +356,13 @@
   .start-banner{
     grid-column: 1 / -1;
     margin: 0;
-    padding: 7px 10px;
+    padding: 7px 12px;
     border-radius: 12px;
     background: var(--sky-soft);
     color: var(--sky-ink);
     font-size: 12px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.55;
     display: flex; align-items: center; gap: 6px;
     word-break: keep-all;
   }
@@ -397,15 +399,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .date-sub{ margin: 1px 0 0; font-size: 11.5px; color: var(--muted); min-height: 16px; display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .date-meta{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 8px; }
+  .date-meta > *{ margin: 0; }
+  .date-sub{ margin: 0; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
   .today-tag{
-    display: inline-block;
-    padding: 1px 7px;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--sky-soft);
     color: var(--sky-deep);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 11.5px;
+    line-height: 1.35;
   }
   .link-btn{
     min-height: 30px;
@@ -423,8 +429,8 @@
   .date-main.sat{ color: var(--sat); }
   .date-holiday{
     display: inline-flex; align-items: center; gap: 4px;
-    margin: 2px 0 0;
-    padding: 1px 8px;
+    margin: 0;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--holiday-soft);
     color: var(--holiday-ink);
@@ -434,12 +440,12 @@
   }
   .holiday-note{
     margin: 0;
-    padding: 7px 10px;
-    border-radius: 12px;
+    padding: 7px 14px;
+    border-radius: 14px;
     background: var(--holiday-soft);
     color: var(--holiday-ink);
     border: 1px dashed var(--holiday-line);
-    font-size: 12.5px; font-weight: 700; line-height: 1.4;
+    font-size: 12.5px; font-weight: 700; line-height: 1.45;
     text-align: center;
     word-break: keep-all;
   }
@@ -498,12 +504,12 @@
     word-break: keep-all;
     display: flex; align-items: center; gap: 5px;
   }
-  .progress-legend{ margin: 5px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); word-break: keep-all; }
+  .progress-legend{ margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
   .week-box{ margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); }
   .week-box-head{ display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
   .week-summary{ font-size: 12px; font-weight: 700; color: var(--sky-deep); line-height: 1.35; }
   .week-bonus{ font-size: 10.5px; font-weight: 700; color: var(--star-ink); background: var(--yellow-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .week-bonus.pending{ background: var(--sky-soft); color: var(--sky-deep); white-space: normal; text-align: left; line-height: 1.4; word-break: keep-all; font-size: 11px; padding: 3px 9px; border-radius: 11px; }
+  .week-bonus.pending{ background: var(--sky-soft); color: var(--sky-deep); white-space: normal; text-align: left; line-height: 1.5; word-break: keep-all; font-size: 11px; padding: 4px 10px; border-radius: 11px; }
   .week-dots{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 5px; }
   .week-dot{ display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
   .week-dot .wd-name{ font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.1; }
@@ -637,11 +643,11 @@
   .mission-card.compact .stamp{ font-size: 18px; }
 
   .home-hint{
-    margin: 2px 4px 0;
+    margin: 4px 4px 0;
     text-align: center;
     font-size: 11.5px;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.65;
     word-break: keep-all;
   }
 
@@ -699,7 +705,7 @@
   .cal-hol{ max-width: 100%; padding: 0 1px; font-size: 9px; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: var(--holiday); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cal-day.holiday .cal-stamp{ width: 18px; height: 18px; font-size: 11px; margin-top: 0; }
   .cal-day.holiday .cal-pct{ font-size: 10px; line-height: 1; }
-  .cal-hol-tag{ display: inline-block; margin-left: 5px; padding: 1px 8px; border-radius: 999px; background: var(--holiday-soft); color: var(--holiday-ink); border: 1px solid var(--holiday-line); font: 700 11.5px var(--f-body); vertical-align: middle; }
+  .cal-hol-tag{ display: inline-flex; align-items: center; gap: 3px; margin-left: 0; padding: 3px 9px; border-radius: 999px; background: var(--holiday-soft); color: var(--holiday-ink); border: 1px solid var(--holiday-line); font: 700 11px var(--f-body); line-height: 1.35; white-space: nowrap; vertical-align: middle; }
   .cal-day.today{ border-color: var(--sky); background: var(--sky-soft); }
   .cal-day.selected{ border-color: var(--yellow-deep); box-shadow: 0 0 0 3px rgba(255, 212, 59, .38); }
   .cal-day.allclear{ background: var(--yellow-soft); }
@@ -742,7 +748,7 @@
   .cal-day.off .cal-num{ color: var(--off); }
   .week-dot.off .wd-name{ color: var(--off); }
   .week-dot.off .wd-mark{ background: var(--off-soft); border-color: var(--off-line); color: var(--off-ink); }
-  .date-events{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 3px 0 0; }
+  .date-events{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; min-width: 0; max-width: 100%; }
   .evt-badge{
     display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
     padding: 3px 10px; border-radius: 999px;
@@ -769,16 +775,16 @@
   .evt-btns{ display: flex; align-items: center; gap: 5px; flex: 0 0 auto; white-space: nowrap; }
   .evt-btns .mini-btn{ min-height: 30px; padding: 0 10px; font-size: 12px; line-height: 1; border-radius: 9px; }
   .evt-sub{ font-size: 12.5px; font-weight: 400; line-height: 1.4; color: var(--ink-soft); word-break: keep-all; }
-  .evt-wo-tag{ display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-deep); border: 1px solid var(--sky); font-size: 10.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; vertical-align: middle; }
+  .evt-wo-tag{ display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-deep); border: 1px solid var(--sky); font-size: 10.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; vertical-align: middle; }
   .cal-evt-row .evt-wo-tag{ margin-left: 0; background: var(--card); }
   .cal-evt-row .evt-mini-tag{ margin-left: 0; background: var(--card); }
   .cal-evt-row.off .evt-wo-tag{ background: var(--card); color: var(--sky-deep); border-color: var(--sky); }
   .offday-note{
-    margin: 0; padding: 11px 12px; border-radius: 13px;
+    margin: 0; padding: 9px 14px; border-radius: 13px;
     background: var(--off-soft); color: var(--off-ink); border: 1.5px dashed var(--off-line);
-    font-family: var(--f-body); font-weight: 700; font-size: 14px; line-height: 1.45; text-align: center; word-break: keep-all;
+    font-family: var(--f-body); font-weight: 700; font-size: 13.5px; line-height: 1.5; text-align: center; word-break: keep-all;
   }
-  .evt-check-list{ display: flex; flex-direction: column; gap: 4px; max-height: 182px; overflow-y: auto; padding: 1px 0; }
+  .evt-check-list{ display: flex; flex-direction: column; gap: 5px; max-height: 186px; overflow-y: auto; padding: 1px 0; }
   .evt-check{
     display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px;
     border-radius: 10px; background: var(--card-soft); border: 1.5px solid var(--line);
@@ -792,10 +798,10 @@
   .evt-wo-check em{ margin-left: 0; font-size: 11.5px; font-weight: 400; line-height: 1.35; color: var(--sky-ink); opacity: .92; word-break: keep-all; }
   .evt-wo-check input{ width: 18px; height: 18px; margin-top: 1px; }
   .evt-wo-check.disabled{ opacity: .5; }
-  .evt-extras{ display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .evt-extras{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .evt-extra-item{ display: inline-flex; align-items: center; gap: 4px; padding: 2px 3px 2px 9px; border-radius: 999px; background: var(--mint-soft); color: var(--mint-ink); font-size: 12px; font-weight: 700; }
   .evt-extra-item button{ width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .06); color: inherit; font: 700 11px var(--f-body); cursor: pointer; line-height: 1; }
-  .evt-extra-add{ display: flex; gap: 5px; align-items: center; }
+  .evt-extra-add{ display: flex; gap: 6px; align-items: center; }
   .evt-extra-add input{
     flex: 1 1 auto; min-width: 0; min-height: 38px; padding: 0 10px; border-radius: 10px;
     border: 1.5px solid var(--line); background: var(--card-soft); color: var(--ink); font: 400 13.5px var(--f-body);
@@ -803,12 +809,12 @@
   .evt-extra-add .btn{ flex: 0 0 auto; }
   .day-quick button.on{ background: var(--sky-btn); border-color: var(--sky-btn); border-style: solid; color: #FFFFFF; }
   .day-quick button:disabled{ opacity: .5; cursor: not-allowed; }
-  .wo-badge{ display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--purple-soft); color: var(--purple-ink); font-size: 10px; font-weight: 700; vertical-align: middle; }
-  .evt-mini-tag{ display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--off-soft); color: var(--off-ink); font-size: 10px; font-weight: 700; vertical-align: middle; }
+  .wo-badge{ display: inline-block; margin-left: 0; padding: 2px 7px; border-radius: 999px; background: var(--purple-soft); color: var(--purple-ink); font-size: 10px; font-weight: 700; line-height: 1.35; vertical-align: middle; }
+  .evt-mini-tag{ display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: var(--off-soft); color: var(--off-ink); font-size: 10px; font-weight: 700; line-height: 1.35; vertical-align: middle; }
   .admin-evt-dot{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sky-deep); margin-right: 5px; vertical-align: middle; }
   .admin-evt-dot.off{ background: var(--off); }
   .lg-evt{ width: 8px; height: 8px; border-radius: 3px; background: var(--sky); display: inline-block; }
-  .cal-legend{ display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 2px 0; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+  .cal-legend{ display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; gap: 5px 14px; margin: 9px 2px 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); word-break: keep-all; }
   .cal-legend span{ display: inline-flex; align-items: center; gap: 4px; }
   .lg-star{ width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(160deg, #FFE27A, #FFC41E); color: #6A4500; font-size: 9px; display: grid; place-items: center; }
   .lg-dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--sky); display: inline-block; }
@@ -829,8 +835,8 @@
   .sum-box strong .star-glyph{ margin-right: 2px; }
 
   .cal-detail{ padding: 11px 12px; }
-  .cal-detail-head{ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .cal-detail-head h3{ margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 16px; color: var(--ink); line-height: 1.3; }
+  .cal-detail-head{ display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; }
+  .cal-detail-head h3{ margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--f-title); font-weight: 400; font-size: 16px; color: var(--ink); line-height: 1.3; }
   .cal-detail .start-banner{ margin-top: 6px; }
   .today-btn{
     min-height: 36px;
@@ -845,22 +851,22 @@
   }
   .today-btn:active{ transform: scale(.97); }
   .cal-detail-list{ display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
-  .cal-day-summary{ margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .cal-day-summary{ margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
 
   /* ---------- Shop ---------- */
   .shop-balance{
-    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px;
-    padding: 12px 12px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+    padding: 10px 12px;
     background: linear-gradient(170deg, var(--yellow-soft), var(--card));
   }
   .shop-balance .sb-label{ font-size: 12px; font-weight: 700; color: var(--ink-soft); }
-  .shop-balance strong{ font-family: var(--f-title); font-weight: 400; font-size: 32px; color: var(--star-ink); line-height: 1.1; }
-  .shop-balance .sb-sub{ margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
-  .reward-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .shop-balance strong{ font-family: var(--f-title); font-weight: 400; font-size: 30px; color: var(--star-ink); line-height: 1.1; }
+  .shop-balance .sb-sub{ margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .reward-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .reward-card{
-    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-    padding: 10px 10px;
-    border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
+    padding: 9px 8px;
+    border-radius: 15px;
     background: var(--card);
     border: 2px solid var(--line);
     box-shadow: var(--shadow);
@@ -868,25 +874,31 @@
   }
   .reward-card.locked{ background: var(--card-soft); }
   .reward-icon{
-    width: 44px; height: 44px;
-    border-radius: 13px;
+    width: 40px; height: 40px;
+    border-radius: 12px;
     background: var(--yellow-soft);
     display: grid; place-items: center;
-    font-size: 24px; line-height: 1;
+    font-size: 22px; line-height: 1;
   }
   .reward-card.locked .reward-icon{ filter: saturate(.55); }
-  .reward-name{ margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
-  .reward-cost{ font-family: var(--f-title); font-weight: 400; font-size: 17px; color: var(--star-ink); line-height: 1.2; }
-  .reward-card.locked .reward-cost{ color: var(--muted); }
-  .redeem-btn{ width: 100%; margin-top: 2px; }
+  .reward-name{ margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .reward-cost{
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--yellow-soft);
+    font-family: var(--f-title); font-weight: 400; font-size: 15px; color: var(--star-ink); line-height: 1.3;
+  }
+  .reward-card.locked .reward-cost{ background: var(--card); color: var(--muted); border: 1px solid var(--line); }
+  .redeem-btn{ width: 100%; margin-top: 2px; min-height: 36px; padding: 4px 6px; font-size: 12px; line-height: 1.3; white-space: normal; border-radius: 10px; }
   .redeem-btn:disabled{ cursor: not-allowed; }
   .history h3, .mom-card h3{
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-family: var(--f-body);
     font-weight: 700;
     font-size: 15px;
     color: var(--ink);
   }
+  .mom-card .muted.small{ margin: 0 0 8px; line-height: 1.6; }
   .redeem-row{
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 7px 0;
@@ -930,7 +942,7 @@
 
   /* ---------- Mom mode ---------- */
   .mom-card{ padding: 10px 12px; }
-  .mom-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .mom-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .mom-head h3{ margin: 0; }
   .admin-list{ display: flex; flex-direction: column; gap: 6px; }
   .admin-row{
@@ -941,9 +953,11 @@
     border: 1px solid var(--line);
     flex-wrap: wrap;
   }
-  .admin-main{ display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 190px; }
-  .admin-main strong{ font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
-  .admin-meta{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.45; word-break: keep-all; }
+  .admin-main{ display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 190px; }
+  .admin-main strong{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .admin-meta{ display: flex; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+  .admin-meta .am-i{ white-space: nowrap; }
+  .admin-meta .am-i .am-sep{ margin: 0 3px; color: var(--muted); }
   .admin-actions{ display: flex; gap: 5px; flex: 0 0 auto; }
   .mini-btn{
     min-height: 36px;
@@ -1094,7 +1108,7 @@
     border-radius: 18px;
     border: 1px solid var(--line);
     box-shadow: var(--shadow-lg);
-    padding: 14px;
+    padding: 14px 14px 13px;
     animation: modalIn .22s cubic-bezier(.2, 1.2, .4, 1);
   }
   @keyframes modalIn{
@@ -1102,20 +1116,20 @@
     to{ opacity: 1; transform: translateY(0) scale(1); }
   }
   .modal-title{
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-family: var(--f-body);
     font-weight: 700;
     font-size: 17px;
     line-height: 1.3;
     word-break: keep-all;
   }
-  .modal-msg{ margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
-  .modal-actions{ display: flex; gap: 6px; margin-top: 10px; }
+  .modal-msg{ margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+  .modal-actions{ display: flex; gap: 8px; margin-top: 12px; }
   .modal-actions .btn{ flex: 1; }
-  .modal-confirm{ width: min(390px, 100%); text-align: center; padding: 14px 14px 12px; }
-  .confirm-icon{ font-size: 28px; line-height: 1; margin-bottom: 4px; }
+  .modal-confirm{ width: min(390px, 100%); text-align: center; padding: 16px 14px 14px; }
+  .confirm-icon{ font-size: 28px; line-height: 1; margin-bottom: 6px; }
 
-  .field{ display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+  .field{ display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
   .field > span{ display: block; }
   .field input[type="text"],
   .field input[type="number"],
@@ -1154,7 +1168,7 @@
     cursor: pointer;
   }
   .stepper strong{ font-family: var(--f-title); font-weight: 400; font-size: 17px; color: var(--star-ink); min-width: 84px; text-align: center; }
-  .day-quick{ display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; }
+  .day-quick{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
   .day-quick button{
     min-height: 36px;
     padding: 0 11px;
@@ -1178,7 +1192,17 @@
     padding: 0;
   }
   .day-pick button.on{ background: var(--yellow); border-color: var(--yellow-deep); color: #4A3000; }
-  .form-error{ margin: -2px 0 8px; font-size: 12px; font-weight: 700; color: var(--danger); }
+  .form-error{ margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--danger); line-height: 1.5; }
+  .evt-date-row{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .evt-rest{
+    display: flex; align-items: flex-start; gap: 8px; margin: 0 0 6px; padding: 7px 10px;
+    border-radius: 10px; background: var(--card-soft); border: 1.5px solid var(--line);
+    font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--ink); cursor: pointer;
+  }
+  .evt-rest input{ width: 18px; height: 18px; accent-color: var(--sky-btn); flex: 0 0 auto; margin-top: 1px; }
+  .evt-rest > span{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .evt-rest strong{ font-size: 13px; font-weight: 700; line-height: 1.35; }
+  .evt-rest em{ font-style: normal; font-size: 11.5px; font-weight: 400; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
 
   /* PIN pad modal */
   .modal-pin{ width: min(320px, 100%); text-align: center; }
@@ -1218,40 +1242,41 @@
   }
   .celebrate-badge{
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--yellow);
     color: #4A3000;
     font-family: var(--f-body);
     font-weight: 700;
     font-size: 11.5px;
+    line-height: 1.35;
     letter-spacing: .01em;
   }
-  .celebrate-star{ font-size: 46px; line-height: 1; margin: 4px 0; animation: bigPop .6s cubic-bezier(.2, 1.7, .4, 1); text-shadow: 0 0 24px rgba(255, 200, 0, .6); }
+  .celebrate-star{ font-size: 46px; line-height: 1; margin: 6px 0 2px; animation: bigPop .6s cubic-bezier(.2, 1.7, .4, 1); text-shadow: 0 0 24px rgba(255, 200, 0, .6); }
   @keyframes bigPop{
     0%{ transform: scale(.2) rotate(-40deg); opacity: 0; }
     70%{ transform: scale(1.2) rotate(8deg); }
     100%{ transform: scale(1) rotate(0); }
   }
-  .modal-celebrate h2{ margin: 2px 0 4px; font-family: var(--f-title); font-weight: 400; font-size: 20px; line-height: 1.25; word-break: keep-all; color: var(--ink); }
-  .celebrate-sub{ margin: 0 0 10px; font-size: 13px; color: var(--ink-soft); }
+  .modal-celebrate h2{ margin: 4px 0 6px; font-family: var(--f-title); font-weight: 400; font-size: 20px; line-height: 1.3; word-break: keep-all; color: var(--ink); }
+  .celebrate-sub{ margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
   .celebrate-rewards{
     list-style: none;
     margin: 0 0 10px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-radius: 14px;
     background: var(--card-soft);
     border: 1.5px solid var(--line);
-    display: flex; flex-direction: column; gap: 6px;
+    display: flex; flex-direction: column; gap: 7px;
     text-align: left;
   }
-  .celebrate-rewards li{ display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; }
+  .celebrate-rewards li{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .celebrate-rewards li.milestone{ color: var(--coral-ink); }
-  .celebrate-rewards li.total{ border-top: 1px dashed var(--line-strong); padding-top: 6px; font-size: 13.5px; }
+  .celebrate-rewards li.total{ border-top: 1px dashed var(--line-strong); padding-top: 7px; font-size: 13px; }
   .celebrate-rewards strong{ color: var(--star-ink); white-space: nowrap; }
-  .celebrate-streak{ margin: 0 0 4px; font-family: var(--f-title); font-weight: 400; font-size: 15px; color: var(--ink); }
-  .celebrate-hint{ margin: 0 0 4px; font-size: 11.5px; color: var(--muted); }
-  .celebrate-ok{ width: 100%; margin-top: 8px; }
+  .celebrate-streak{ margin: 0 0 5px; font-family: var(--f-title); font-weight: 400; font-size: 15px; line-height: 1.4; color: var(--ink); }
+  .celebrate-hint{ margin: 4px 0 4px; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .celebrate-ok{ width: 100%; margin-top: 10px; }
 
   /* Reward ticket */
   .modal-ticket{ width: min(340px, 100%); padding: 0; background: transparent; border: 0; box-shadow: none; overflow: visible; }
@@ -1278,7 +1303,7 @@
   .ticket-icon{ font-size: 40px; line-height: 1; margin: 6px 0 2px; }
   .ticket-name{ margin: 0 0 4px; font-family: var(--f-body); font-weight: 700; font-size: 17px; color: var(--ink); word-break: keep-all; }
   .ticket-msg{ margin: 0; font-size: 13px; font-weight: 700; color: var(--coral-ink); }
-  .ticket-meta{ margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+  .ticket-meta{ margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
   .ticket-cut{ border-top: 2px dashed var(--line-strong); margin: 10px 0 12px; }
 
   /* ---------- Family realtime sync ---------- */
@@ -1309,18 +1334,19 @@
   .sync-pill[data-state="local"] .sync-dot{ background: #9C8C71; }
 
   .sync-banner{
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap;
     margin: 0 0 8px;
-    padding: 6px 9px;
+    padding: 7px 12px;
     border-radius: 12px;
     background: var(--card-soft);
     border: 1px dashed var(--line-strong);
     color: var(--ink-soft);
     font-size: 11.5px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.55;
     word-break: keep-all;
   }
+  .sync-banner span{ flex: 1 1 100%; }
   .sync-banner .btn{ flex: 0 0 auto; }
 
   .family-link-box{
@@ -1450,7 +1476,7 @@
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
-  .web-note{ margin: 12px 4px 0; text-align: center; font-size: 12px; color: var(--muted); word-break: keep-all; }
+  .web-note{ margin: 12px 4px 0; text-align: center; font-size: 12px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
   @media (min-width: 768px){ .web-note{ display: none; } }
 </style>
 </head>
@@ -1526,20 +1552,22 @@
 
   <main>
     <div class="sync-banner" id="syncBanner" hidden>
-      <span>지금은 이 기기에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</span>
+      <span>지금은 이 기기에만 저장돼요.<br>가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</span>
       <button type="button" class="btn btn-primary btn-sm" id="syncBannerBtn">가족 링크로 연결</button>
     </div>
     <!-- ================= HOME ================= -->
     <section id="view-home" class="view" aria-label="오늘의 미션">
       <div class="home-top">
-        <p class="start-banner" id="startBanner" hidden><span aria-hidden="true">🌱</span><span>1월 1일부터 시작해요! 미리 체크해도 기록은 그대로 남아요.</span></p>
+        <p class="start-banner" id="startBanner" hidden><span aria-hidden="true">🌱</span><span>1월 1일부터 시작해요!<br>미리 체크해도 기록은 그대로 남아요.</span></p>
         <div class="date-card card">
           <button type="button" class="day-arrow" id="prevDay" aria-label="이전 날짜">‹</button>
           <div class="date-center">
             <p class="date-main" id="dateMain">날짜</p>
-            <p class="date-holiday" id="dateHoliday" hidden></p>
-            <p class="date-events" id="dateEvents" hidden></p>
-            <p class="date-sub" id="dateSub"></p>
+            <div class="date-meta" id="dateMeta">
+              <p class="date-holiday" id="dateHoliday" hidden></p>
+              <p class="date-events" id="dateEvents" hidden></p>
+              <p class="date-sub" id="dateSub"></p>
+            </div>
           </div>
           <button type="button" class="day-arrow" id="nextDay" aria-label="다음 날짜">›</button>
         </div>
@@ -1562,7 +1590,7 @@
 
       <p class="holiday-note" id="holidayNote" hidden></p>
       <div class="mission-list" id="missionList"></div>
-      <p class="home-hint">🔥 주 5일 + 주말 미션 완료 시 주간 보너스 ★3, 한 달 20일 완료 시 월간 보너스 ★5!</p>
+      <p class="home-hint">🔥 주 5일 + 주말 미션 완료 시 주간 보너스 ★3<br>한 달 20일 완료 시 월간 보너스 ★5!</p>
     </section>
 
     <!-- ================= CALENDAR ================= -->
@@ -1646,13 +1674,13 @@
           <h3>일정과 휴일 관리</h3>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddEvent">＋ 기간 공부 추가</button>
         </div>
-        <p class="muted small">방학, 여행처럼 기간을 정해 그동안 할 공부 목록을 정해요. 평일만 적용을 켜면 토요일, 일요일, 공휴일은 빼고 해요. 완전 휴일로 지정하면 그 날은 미션이 없어요.</p>
+        <p class="muted small">방학, 여행처럼 기간을 정해 그동안 할 공부 목록을 정해요.<br>평일만 적용을 켜면 토요일, 일요일, 공휴일은 빼고 해요.<br>완전 휴일로 지정하면 그 날은 미션이 없어요.</p>
         <div class="admin-list" id="eventAdmin"></div>
       </div>
 
       <div class="mom-card card">
         <h3>칭찬 별 주기</h3>
-        <p class="muted small">미션 말고도 칭찬할 일이 있으면 별을 직접 주거나 뺄 수 있어요.</p>
+        <p class="muted small">미션 말고도 칭찬할 일이 있으면<br>별을 직접 주거나 뺄 수 있어요.</p>
         <div class="praise-grid" id="praiseGrid">
           <button type="button" class="amt-btn" data-amt="1">+1</button>
           <button type="button" class="amt-btn" data-amt="2">+2</button>
@@ -1688,12 +1716,12 @@
         <div class="backup-actions" style="margin-top:8px">
           <button type="button" class="btn btn-ghost btn-sm" id="btnConnectFamily">가족 링크 연결</button>
         </div>
-        <p class="muted small" style="margin:8px 0 0">가족 공유 링크를 아는 사람만 시원이 기록을 볼 수 있어요. 엄마 모드 PIN은 잠금 해시로만 저장되고 평문으로는 어디에도 남지 않아요.</p>
+        <p class="muted small" style="margin:8px 0 0">가족 공유 링크를 아는 사람만 시원이 기록을 볼 수 있어요.<br>엄마 모드 PIN은 잠금 해시로만 저장되고<br>평문으로는 어디에도 남지 않아요.</p>
       </div>
 
       <div class="mom-card card backup">
         <h3>백업과 복원</h3>
-        <p class="muted small">태블릿과 폰의 기록을 옮길 때 써요. 백업 코드를 복사해 두었다가 다른 기기에 붙여넣고 복원해요.</p>
+        <p class="muted small">태블릿과 폰의 기록을 옮길 때 써요.<br>백업 코드를 복사해 두었다가<br>다른 기기에 붙여넣고 복원해요.</p>
         <textarea id="backupArea" placeholder="여기에 백업 코드가 나타나요. 다른 기기의 코드를 붙여넣고 아래 복원 버튼을 눌러도 돼요." aria-label="백업 코드" spellcheck="false"></textarea>
         <div class="backup-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btnExport">백업 코드 만들기</button>
@@ -1703,7 +1731,7 @@
       </div>
     </section>
   </main>
-<p class="web-note" id="webNote">이 화면은 이 기기의 브라우저에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</p>
+<p class="web-note" id="webNote">이 화면은 이 기기의 브라우저에만 저장돼요.<br>가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</p>
 </div>
 
 <nav class="tabbar" aria-label="메뉴">
@@ -2681,7 +2709,7 @@
     var err = $('connectErr');
     var key = parseFamilyInput(inp ? inp.value : '');
     if (!key){
-      if (err){ err.textContent = '가족 링크나 가족 키를 확인해 주세요. 가족 링크는 주소 끝에 ?family= 로 시작해요.'; err.hidden = false; }
+      if (err){ err.innerHTML = '가족 링크나 가족 키를 확인해 주세요.<br>가족 링크는 주소 끝에 ?family= 로 시작해요.'; err.hidden = false; }
       if (inp) inp.focus();
       return;
     }
@@ -2703,7 +2731,7 @@
     if (kind === 'info' && familyKey){
       var link = familyLink();
       var htmlInfo = '<h2 class="modal-title">가족 실시간 공유 중</h2>'
-        + '<p class="modal-msg">' + (syncState === 'online' ? '실시간 연결됨. 폰과 태블릿이 자동으로 같이 맞춰지고 있어요.' : (syncState === 'offline' ? '지금은 오프라인이에요. 이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.' : '가족 공유에 연결하는 중이에요.')) + '</p>'
+        + '<p class="modal-msg">' + (syncState === 'online' ? '실시간 연결됨.<br>폰과 태블릿이 자동으로 같이 맞춰지고 있어요.' : (syncState === 'offline' ? '지금은 오프라인이에요.<br>이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.' : '가족 공유에 연결하는 중이에요.')) + '</p>'
         + '<div class="family-link-box">'
         + '<input type="text" id="infoFamilyLink" readonly aria-label="가족 공유 링크">'
         + '</div>'
@@ -2722,7 +2750,7 @@
       return;
     }
     var html = '<h2 class="modal-title">가족과 실시간으로 함께 쓰기</h2>'
-      + '<p class="modal-msg">가족 전용 링크로 열면 폰과 태블릿이 1~2초 안에 자동으로 똑같이 맞춰져요. 링크마다 기록이 따로 보관돼서 다른 사람은 시원이 기록을 볼 수 없어요.</p>'
+      + '<p class="modal-msg">가족 전용 링크로 열면 폰과 태블릿이<br>1~2초 안에 자동으로 똑같이 맞춰져요.<br>링크마다 기록이 따로 보관돼서<br>다른 사람은 시원이 기록을 볼 수 없어요.</p>'
       + '<label class="field" style="margin:0"><span>가족 링크 또는 가족 키 붙여넣기</span>'
       + '<input type="text" class="connect-input" id="connectInput" placeholder="https://...siwon-mission/?family=..." autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'
       + '<p class="connect-err" id="connectErr" hidden></p>'
@@ -2758,17 +2786,17 @@
     if (txt) txt.textContent = label;
     if (banner) banner.hidden = !!familyKey;
     if (st){
-      st.textContent = !familyKey
-        ? '지금은 이 기기에만 저장돼요. 가족 공유 링크를 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.'
-        : (syncState === 'online' ? '실시간 연결됨. 폰과 태블릿이 자동으로 같이 맞춰지고 있어요.'
-          : (syncState === 'offline' ? '오프라인 상태예요. 이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.'
+      st.innerHTML = !familyKey
+        ? '지금은 이 기기에만 저장돼요.<br>가족 공유 링크를 연결하면<br>폰과 태블릿이 실시간으로 같이 맞춰져요.'
+        : (syncState === 'online' ? '실시간 연결됨.<br>폰과 태블릿이 자동으로 같이 맞춰지고 있어요.'
+          : (syncState === 'offline' ? '오프라인 상태예요.<br>이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.'
             : '가족 공유에 연결하는 중이에요.'));
     }
     if (inp) inp.value = familyLink();
     if (note){
-      note.textContent = !familyKey
-        ? '이 화면은 이 기기의 브라우저에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.'
-        : (syncState === 'online' ? '가족 공유로 실시간 연결돼 있어요. 폰과 태블릿이 자동으로 같이 맞춰져요.' : '가족 공유에 연결돼 있어요. 연결되면 최신 기록을 자동으로 불러와요.');
+      note.innerHTML = !familyKey
+        ? '이 화면은 이 기기의 브라우저에만 저장돼요.<br>가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.'
+        : (syncState === 'online' ? '가족 공유로 실시간 연결돼 있어요.<br>폰과 태블릿이 자동으로 같이 맞춰져요.' : '가족 공유에 연결돼 있어요.<br>연결되면 최신 기록을 자동으로 불러와요.');
     }
   }
   function initFamilySync(){
@@ -3161,12 +3189,12 @@
       banner.hidden = true;
       banner.innerHTML = '';
     }
-    $('progressLegend').textContent = off
-      ? '지정 휴일이에요. 오늘은 미션 없이 푹 쉬어요!'
+    $('progressLegend').innerHTML = off
+      ? '지정 휴일이에요.<br>오늘은 미션 없이 푹 쉬어요!'
       : (req.length
         ? (hol
-          ? '빨간날은 자유 독서만 해요. 다 읽으면 그날 도장이 찍히고 이번 주 완료일수에 들어가요.'
-          : '필수 미션을 모두 하면 올클리어 도장! 한 주에 하루 완료할 때마다 ★1씩, 5일까지 모아요.')
+          ? '빨간날은 자유 독서만 해요.<br>다 읽으면 도장이 찍히고 이번 주 완료일수에 들어가요.'
+          : '필수 미션을 모두 하면 올클리어 도장!<br>한 주에 하루 완료할 때마다 ★1씩, 5일까지 모아요.')
         : '이 날은 예정된 필수 미션이 없어요.');
 
     var hnote = $('holidayNote');
@@ -3183,7 +3211,7 @@
 
     var bonusBadge = '';
     if (wkQualified) bonusBadge = '<span class="week-bonus">주간 보너스 ★' + WEEK_BONUS + ' 달성!</span>';
-    else if (wkNeed > 0 && wkCount >= wkNeed && wkMissing.length) bonusBadge = '<span class="week-bonus pending">주말 미션(' + esc(wkMissing.join(', ')) + ')도 하면 주간 보너스 ★' + WEEK_BONUS + '!</span>';
+    else if (wkNeed > 0 && wkCount >= wkNeed && wkMissing.length) bonusBadge = '<span class="week-bonus pending">주말 미션(' + esc(wkMissing.join(', ')) + ')도 하면<br>주간 보너스 ★' + WEEK_BONUS + '!</span>';
     var wb = '<div class="week-box-head">'
       + '<span class="week-summary" id="weekSummary">' + wkLabel + ' ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</span>'
       + bonusBadge
@@ -3209,9 +3237,9 @@
 
     var html = '';
     if (off){
-      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요. 푹 쉬어요!</p>';
+      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요.<br>오늘은 미션 없이 푹 쉬어요!</p>';
     } else if (!sched.length){
-      html = '<p class="empty">이 날은 예정된 미션이 없어요. 엄마 모드에서 미션을 추가할 수 있어요.</p>';
+      html = '<p class="empty">이 날은 예정된 미션이 없어요.<br>엄마 모드에서 미션을 추가할 수 있어요.</p>';
     } else {
       for (var r = 0; r < normalList.length; r++){
         html += missionCardHTML(normalList[r], date, false);
@@ -3361,7 +3389,7 @@
     var checks = getChecks(ds);
     var html = '';
     if (off){
-      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요. 푹 쉬어요!</p>';
+      html = '<p class="offday-note">🌴 ' + (offEv.title ? esc(offEv.title) + ' ' : '') + '지정 휴일이에요.<br>오늘은 미션 없이 푹 쉬어요!</p>';
     } else if (!sched.length){
       html = '<p class="empty">이 날은 예정된 미션이 없어요.</p>';
     } else {
@@ -3401,7 +3429,7 @@
         + (can ? '교환하기' : ('별 ' + (r.stars - t.balance) + '개 더 필요해요'))
         + '</button></div>';
     }
-    $('rewardGrid').innerHTML = html || '<p class="empty">아직 보상이 없어요. 엄마 모드에서 보상을 추가해 보세요.</p>';
+    $('rewardGrid').innerHTML = html || '<p class="empty">아직 보상이 없어요.<br>엄마 모드에서 보상을 추가해 보세요.</p>';
 
     var log = getRedeemLog().slice().sort(function(a, b){ return (Number(b.ts) || 0) - (Number(a.ts) || 0); });
     var rows = '';
@@ -3422,32 +3450,38 @@
   }
 
   /* ================= render: mom ================= */
+  function metaChunks(items){
+    var list = items.filter(function(x){ return x != null && x !== ''; });
+    return list.map(function(x, i){
+      return '<span class="am-i">' + esc(x) + (i < list.length - 1 ? '<span class="am-sep">/</span>' : '') + '</span>';
+    }).join('');
+  }
   function renderMom(){
     var html = '';
     for (var i = 0; i < defs.length; i++){
       var m = defs[i];
       html += '<div class="admin-row">'
         + '<div class="admin-main"><strong>' + esc(m.title) + (m.weekendOnce ? ' <span class="wo-badge">주말 중 1회</span>' : '') + '</strong>'
-        + '<span class="admin-meta">' + esc(daysLabel(m.days)) + ' / ' + esc(m.cat) + ' / ' + (m.type === 'bonus' ? '보너스' : '필수') + ' / ' + (m.stars > 0 ? '★' + m.stars : '도장만') + (m.weekendOnce ? ' / 주말 중 1회' : '') + (m.sub ? ' / ' + esc(m.sub) : '') + '</span></div>'
+        + '<span class="admin-meta">' + metaChunks([daysLabel(m.days), m.cat, m.type === 'bonus' ? '보너스' : '필수', m.stars > 0 ? '★' + m.stars : '도장만', m.sub || '']) + '</span></div>'
         + '<div class="admin-actions">'
         + '<button type="button" class="mini-btn" data-edit-mission="' + esc(m.id) + '">수정</button>'
         + '<button type="button" class="mini-btn danger" data-del-mission="' + esc(m.id) + '">삭제</button>'
         + '</div></div>';
     }
-    $('missionAdmin').innerHTML = html || '<p class="empty">등록된 미션이 없어요. 미션 추가 버튼으로 만들어 보세요.</p>';
+    $('missionAdmin').innerHTML = html || '<p class="empty">등록된 미션이 없어요.<br>미션 추가 버튼으로 만들어 보세요.</p>';
 
     html = '';
     for (var j = 0; j < rewards.length; j++){
       var r = rewards[j];
       html += '<div class="admin-row">'
         + '<div class="admin-main"><strong>' + esc(r.icon || '🎁') + ' ' + esc(r.name) + '</strong>'
-        + '<span class="admin-meta">★' + r.stars + '개로 교환</span></div>'
+        + '<span class="admin-meta">' + metaChunks(['★' + r.stars + '개로 교환']) + '</span></div>'
         + '<div class="admin-actions">'
         + '<button type="button" class="mini-btn" data-edit-reward="' + esc(r.id) + '">수정</button>'
         + '<button type="button" class="mini-btn danger" data-del-reward="' + esc(r.id) + '">삭제</button>'
         + '</div></div>';
     }
-    $('rewardAdmin').innerHTML = html || '<p class="empty">등록된 보상이 없어요. 보상 추가 버튼으로 만들어 보세요.</p>';
+    $('rewardAdmin').innerHTML = html || '<p class="empty">등록된 보상이 없어요.<br>보상 추가 버튼으로 만들어 보세요.</p>';
 
     html = '';
     var evSorted = events.slice().sort(function(a, b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
@@ -3491,10 +3525,10 @@
     var clr = $('pinClear');
     if (!st) return;
     if (momPinHash){
-      st.textContent = 'PIN이 켜져 있어요. 엄마 모드에 들어갈 때 4자리 숫자를 눌러요.';
+      st.innerHTML = 'PIN이 켜져 있어요.<br>엄마 모드에 들어갈 때 4자리 숫자를 눌러요.';
       clr.hidden = false;
     } else {
-      st.textContent = '지금은 PIN 없이 확인 창만 보고 들어가요. 원하면 숫자 4자리를 정해 두세요.';
+      st.innerHTML = '지금은 PIN 없이 확인 창만 보고 들어가요.<br>원하면 숫자 4자리를 정해 두세요.';
       clr.hidden = true;
     }
   }
@@ -3666,12 +3700,12 @@
     var wkQualified = !!t.weekBonusWeeks[wkKey];
     var wkMissing = t.weekMissing[wkKey] || [];
     var hint = '';
-    if (wkCount < wkNeed) hint = '이번 주 ' + wkShown + '/' + wkNeed + '일 완료. ' + (wkNeed - wkCount) + '일 더 하면 주간 보너스 ★' + WEEK_BONUS + '!';
+    if (wkCount < wkNeed) hint = '이번 주 ' + wkShown + '/' + wkNeed + '일 완료.<br>' + (wkNeed - wkCount) + '일 더 하면 주간 보너스 ★' + WEEK_BONUS + '!';
     else if (wkQualified){
-      if (seq > wkCap) hint = '이번 주 ★' + wkCap + '/' + wkCap + '로 가득 찼어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
-      else hint = '주간 보너스 ★' + WEEK_BONUS + ' 받았어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+      if (seq > wkCap) hint = '이번 주 ★' + wkCap + '/' + wkCap + '로 가득 찼어요!<br>이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+      else hint = '주간 보너스 ★' + WEEK_BONUS + ' 받았어요!<br>이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
     } else if (wkMissing.length){
-      hint = '주말 미션(' + wkMissing.join(', ') + ')도 하면 주간 보너스 ★' + WEEK_BONUS + '! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
+      hint = '주말 미션(' + wkMissing.join(', ') + ')도 하면<br>주간 보너스 ★' + WEEK_BONUS + '! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
     } else {
       hint = '이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!';
     }
@@ -3683,7 +3717,7 @@
       + '<ul class="celebrate-rewards">' + list + '</ul>'
       + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</p>'
       + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + moNeed + '일 완료</p>'
-      + (hint ? '<p class="celebrate-hint">' + esc(hint) + '</p>' : '')
+      + (hint ? '<p class="celebrate-hint">' + esc(hint).replace(/&lt;br&gt;/g, '<br>') + '</p>' : '')
       + '<button type="button" class="btn btn-yellow celebrate-ok" data-close>신나요! 확인</button>'
       + '</div>';
     openModal(html, { className: 'modal-celebrate', closable: true });
@@ -3714,7 +3748,7 @@
       + '<ul class="celebrate-rewards">' + list + '</ul>'
       + '<p class="celebrate-streak">🔥 이번 주 ' + wkShown + '/' + wkNeed + '일 완료 (★' + wkStars + '/' + wkCap + ')</p>'
       + '<p class="celebrate-streak">📅 이번 달 ' + moShown + '/' + moNeed + '일 완료</p>'
-      + '<p class="celebrate-hint">주간 보너스 ★' + WEEK_BONUS + '을 받았어요! 이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!</p>'
+      + '<p class="celebrate-hint">주간 보너스 ★' + WEEK_BONUS + '을 받았어요!<br>이 달 ' + moShown + '/' + moNeed + '일째 모으는 중!</p>'
       + '<button type="button" class="btn btn-yellow celebrate-ok" data-close>신나요! 확인</button>'
       + '</div>';
     openModal(html, { className: 'modal-celebrate', closable: true });
@@ -3736,7 +3770,7 @@
     showConfirm({
       title: '이 보상으로 교환할까요?',
       message: '<span style="font-size:34px;line-height:1.2;display:block" aria-hidden="true">' + esc(r.icon || '🎁') + '</span>'
-        + '<strong>' + esc(r.name) + '</strong><br>별 ' + r.stars + '개를 사용해요. 남는 별은 ' + after + '개예요.',
+        + '<strong>' + esc(r.name) + '</strong><br>별 ' + r.stars + '개를 사용해요.<br>남는 별은 ' + after + '개예요.',
       confirmText: '교환하기',
       cancelText: '취소',
       icon: '🎁'
@@ -3908,7 +3942,7 @@
       + '<strong id="mfStars">' + (stars > 0 ? ('★ ' + stars) : '★ 0 (도장만)') + '</strong>'
       + '<button type="button" data-star="1" aria-label="별 하나 더하기">＋</button>'
       + '</div>'
-      + '<p class="muted small" style="margin:2px 0 0">0이면 별 없이 완료 도장만 찍혀요. 1 이상이면 그 미션마다 별을 줘요.</p>'
+      + '<p class="muted small" style="margin:4px 0 0">0이면 별 없이 완료 도장만 찍혀요.<br>1 이상이면 그 미션마다 별을 줘요.</p>'
       + '</div>'
       + '<div class="field"><span>요일</span>'
       + '<div class="day-quick">'
@@ -3919,8 +3953,8 @@
       + '<div class="day-pick" id="mfDays">'
       + DAY_NAMES.map(function(n, idx){ return '<button type="button" data-day="' + idx + '" class="' + (daySet[idx] ? 'on' : '') + '" aria-pressed="' + (daySet[idx] ? 'true' : 'false') + '">' + n + '</button>'; }).join('')
       + '</div></div>'
-      + '<label class="evt-rest wo-toggle"><input type="checkbox" id="mfWeekendOnce"' + (weekendOnce ? ' checked' : '') + '><span>주말 중 1회 (토요일에 안 해도 됨, 일요일까지 1회)</span></label>'
-      + '<p class="muted small" style="margin:2px 0 8px">체크하면 요일이 주말(토, 일)로 바뀌어요.</p>'
+      + '<label class="evt-rest wo-toggle"><input type="checkbox" id="mfWeekendOnce"' + (weekendOnce ? ' checked' : '') + '><span><strong>주말 중 1회</strong><em>토요일에 안 해도 됨, 일요일까지 1회</em></span></label>'
+      + '<p class="muted small" style="margin:0 0 8px">체크하면 요일이 주말(토, 일)로 바뀌어요.</p>'
       + '<p class="form-error" id="mfError" hidden></p>'
       + '<div class="modal-actions">'
       + '<button type="button" class="btn btn-ghost" data-close>취소</button>'

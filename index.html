@@ -3646,7 +3646,8 @@
       var hm = fmtMinHM(nowM);
       if (cur){
         line.className = 'sch-now-line now';
-        line.innerHTML = '<span class="sch-clock">지금 ' + esc(hm) + '</span><span>지금은 ' + esc(cur.title) + ' 시간!</span>';
+        var tail = cur.title.indexOf('시간') >= 0 ? '!' : ' 시간!';
+        line.innerHTML = '<span class="sch-clock">지금 ' + esc(hm) + '</span><span>지금은 ' + esc(cur.title) + tail + '</span>';
       } else {
         line.className = 'sch-now-line';
         line.innerHTML = '<span class="sch-clock">' + esc(hm) + '</span><span>' + (next ? ('다음은 ' + esc(next.start) + ' ' + esc(next.title)) : '오늘 계획은 다 끝났어요') + '</span>';

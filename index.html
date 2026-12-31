@@ -212,7 +212,7 @@
     font-size: 20px; line-height: 1;
     box-shadow: 0 4px 12px rgba(150, 100, 0, .22);
   }
-  .brand-kicker{ margin: 0 0 1px; font-size: 10.5px; font-weight: 700; opacity: .86; }
+  .brand-kicker{ margin: 0; font-size: 10.5px; font-weight: 700; opacity: .86; }
   .brand h1{
     margin: 0;
     font-family: var(--f-title);
@@ -1080,6 +1080,70 @@
   .ticket-meta{ margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
   .ticket-cut{ border-top: 2px dashed var(--line-strong); margin: 10px 0 12px; }
 
+  /* ---------- Family realtime sync ---------- */
+  .brand-kicker-row{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sync-pill{
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0;
+    padding: 3px 9px 3px 7px;
+    border-radius: 999px;
+    background: var(--hero-pill);
+    color: var(--hero-ink);
+    font: 700 10.5px var(--f-body);
+    white-space: nowrap;
+    line-height: 1.3;
+    border: 0;
+    min-height: 24px;
+    cursor: pointer;
+  }
+  .sync-pill:focus-visible{ outline: 3px solid #FFFDF4; outline-offset: 2px; }
+  .sync-dot{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #B9AE98;
+    flex: 0 0 auto;
+  }
+  .sync-pill[data-state="online"] .sync-dot{ background: #2F9E4B; box-shadow: 0 0 0 2px rgba(47, 158, 75, .25); }
+  .sync-pill[data-state="connecting"] .sync-dot{ background: #F0AE00; }
+  .sync-pill[data-state="offline"] .sync-dot{ background: #9C8C71; }
+  .sync-pill[data-state="local"] .sync-dot{ background: #9C8C71; }
+
+  .sync-banner{
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 10px;
+    padding: 7px 10px;
+    border-radius: 13px;
+    background: var(--card-soft);
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .sync-banner .btn{ flex: 0 0 auto; }
+
+  .family-link-box{
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 0;
+  }
+  .family-link-box input{
+    flex: 1 1 220px; min-width: 0; min-height: 44px;
+    padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--card-soft);
+    color: var(--ink);
+    font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .family-status{ margin: 6px 0 0; }
+  .modal.connect-modal{ width: min(440px, 100%); }
+  .connect-input{
+    width: 100% !important; min-height: 46px; padding: 0 12px; border-radius: 12px;
+    border: 1.5px solid var(--line) !important; background: var(--card-soft) !important; color: var(--ink) !important;
+    font: 500 13px var(--f-body) !important;
+  }
+  .connect-actions{ display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .connect-actions .btn{ width: 100%; }
+  .connect-err{ margin: 6px 0 0; color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+
   /* ---------- Toast ---------- */
   .toast-root{
     position: fixed;
@@ -1186,7 +1250,12 @@
       <div class="brand">
         <div class="brand-star" aria-hidden="true">★</div>
         <div>
-          <p class="brand-kicker">오늘도 별을 모아요</p>
+          <div class="brand-kicker-row">
+            <p class="brand-kicker">오늘도 별을 모아요</p>
+            <button type="button" class="sync-pill" id="syncPill" data-state="local" aria-label="실시간 연결 상태와 가족 공유 설정">
+              <span class="sync-dot" aria-hidden="true"></span><span id="syncText">내 기기에만 저장</span>
+            </button>
+          </div>
           <h1>시원이의 별자리 미션</h1>
         </div>
       </div>
@@ -1241,6 +1310,10 @@
   </header>
 
   <main>
+    <div class="sync-banner" id="syncBanner" hidden>
+      <span>지금은 이 기기에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="syncBannerBtn">가족 링크로 연결</button>
+    </div>
     <!-- ================= HOME ================= -->
     <section id="view-home" class="view" aria-label="오늘의 미션">
       <div class="home-top">
@@ -1368,6 +1441,19 @@
         </div>
       </div>
 
+      <div class="mom-card card" id="familyCard">
+        <h3>가족 실시간 공유</h3>
+        <p class="muted small" id="familyStatus">지금은 이 기기에만 저장돼요. 가족 공유 링크를 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</p>
+        <div class="family-link-box">
+          <input type="text" id="familyLinkInput" readonly aria-label="가족 공유 링크" placeholder="아직 연결된 가족 링크가 없어요">
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyFamily">가족 공유 링크 복사</button>
+        </div>
+        <div class="backup-actions" style="margin-top:8px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnConnectFamily">가족 링크 연결</button>
+        </div>
+        <p class="muted small" style="margin:8px 0 0">가족 공유 링크를 아는 사람만 시원이 기록을 볼 수 있어요. 엄마 모드 PIN은 잠금 해시로만 저장되고 평문으로는 어디에도 남지 않아요.</p>
+      </div>
+
       <div class="mom-card card backup">
         <h3>백업과 복원</h3>
         <p class="muted small">태블릿과 폰의 기록을 옮길 때 써요. 백업 코드를 복사해 두었다가 다른 기기에 붙여넣고 복원해요.</p>
@@ -1380,7 +1466,7 @@
       </div>
     </section>
   </main>
-<p class="web-note">이 화면은 이 기기의 브라우저에만 저장돼요. 태블릿과 폰의 기록을 옮기려면 엄마 모드의 백업과 복원을 써요.</p>
+<p class="web-note" id="webNote">이 화면은 이 기기의 브라우저에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.</p>
 </div>
 
 <nav class="tabbar" aria-label="메뉴">
@@ -1404,6 +1490,49 @@
 
 <div id="modalRoot" class="modal-backdrop" hidden></div>
 
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+  import { getDatabase, ref, onValue, update } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js';
+  var FB_CFG = {
+    apiKey: 'AIzaSyDTznM9jgviECw94E4U48uxSX1v5RKhOaA',
+    authDomain: 'siwon-mission-sync.firebaseapp.com',
+    databaseURL: 'https://siwon-mission-sync-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'siwon-mission-sync',
+    storageBucket: 'siwon-mission-sync.firebasestorage.app',
+    messagingSenderId: '1071320262190',
+    appId: '1:1071320262190:web:04a8e70b7fdfc5f0bea1bf'
+  };
+  try {
+    var app = initializeApp(FB_CFG);
+    var db = getDatabase(app);
+    window.__smFb = {
+      ready: true,
+      start: function(familyKey, handlers){
+        var roomRef = ref(db, 'families/' + familyKey);
+        var connRef = ref(db, '.info/connected');
+        onValue(connRef, function(snap){
+          try { handlers.onStatus(!!snap.val()); } catch(e){}
+        }, function(){
+          try { handlers.onStatus(false); } catch(e){}
+        });
+        onValue(roomRef, function(snap){
+          try { handlers.onRoom(snap.val()); } catch(e){
+            if (window.console && console.error) console.error('room apply error', e);
+          }
+        }, function(err){
+          try { handlers.onError(err); } catch(e){}
+        });
+        return {
+          update: function(payload){ return update(roomRef, payload); }
+        };
+      }
+    };
+  } catch(e){
+    window.__smFb = { ready: false, error: String(e) };
+  }
+  window.dispatchEvent(new Event('sm-fb-ready'));
+</script>
+
 <script>
 (function(){
   'use strict';
@@ -1417,8 +1546,11 @@
     redeem: 'redeem_log',
     streak: 'streak_claimed',
     sound: 'sound_enabled',
-    pin: 'mom_pin'
+    pinHash: 'mom_pin_hash',
+    pinLegacy: 'mom_pin'
   };
+  var FAMILY_LS = 'sm_family_key';
+  var FAMILY_RE = /^[A-Za-z0-9_-]{16,64}$/;
   var CHECK_P = 'checks:';
   var AC_P = 'allclear:';
   var DAY_NAMES = ['일','월','화','수','목','금','토'];
@@ -1472,8 +1604,14 @@
 
   /* ================= storage (read freely, write only on user action) ================= */
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-  function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function lsSet(k, v){
+    try { localStorage.setItem(k, v); } catch(e){}
+    if (!applyingRemote && isSyncKey(k)) queueSync(k, String(v));
+  }
+  function lsDel(k){
+    try { localStorage.removeItem(k); } catch(e){}
+    if (!applyingRemote && isSyncKey(k)) queueSync(k, null);
+  }
   function lsKeys(){
     var out = [];
     try {
@@ -1567,9 +1705,72 @@
     if (raw === '0') return false;
     return true; // default on, not written until user toggles
   }
-  function loadPin(){
-    var raw = lsGet(K.pin);
-    return (typeof raw === 'string' && /^\d{4}$/.test(raw)) ? raw : '';
+  /* PIN is kept only as a salted SHA-256 hash (never plain text, never sent as plain text) */
+  function sha256hex(ascii){
+    var s = unescape(encodeURIComponent(String(ascii)));
+    var K256 = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = [];
+    for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0,0,0,0);
+    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+    for (var off = 0; off < bytes.length; off += 64){
+      var w = new Array(64);
+      for (var j = 0; j < 16; j++){
+        w[j] = (bytes[off + j*4] << 24) | (bytes[off + j*4 + 1] << 16) | (bytes[off + j*4 + 2] << 8) | bytes[off + j*4 + 3];
+      }
+      for (var j2 = 16; j2 < 64; j2++){
+        var s0 = rotr(w[j2-15],7) ^ rotr(w[j2-15],18) ^ (w[j2-15] >>> 3);
+        var s1 = rotr(w[j2-2],17) ^ rotr(w[j2-2],19) ^ (w[j2-2] >>> 10);
+        w[j2] = (w[j2-16] + s0 + w[j2-7] + s1) | 0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for (var j3 = 0; j3 < 64; j3++){
+        var S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        var ch = (e & f) ^ ((~e) & g);
+        var temp1 = (h + S1 + ch + K256[j3] + w[j3]) | 0;
+        var S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (var n = 0; n < 8; n++){
+      var hv = H[n] >>> 0;
+      out += ('00000000' + hv.toString(16)).slice(-8);
+    }
+    return out;
+  }
+  function hashPin(pin){ return sha256hex('siwon-mission-pin-v1:' + String(pin)); }
+  function isPinHash(v){ return typeof v === 'string' && /^[0-9a-f]{64}$/.test(v); }
+  function loadPinHash(){
+    var h = lsGet(K.pinHash);
+    if (isPinHash(h)) return h;
+    var legacy = lsGet(K.pinLegacy);
+    if (typeof legacy === 'string' && /^\d{4}$/.test(legacy)){
+      var nh = hashPin(legacy);
+      try { localStorage.setItem(K.pinHash, nh); } catch(e){}
+      try { localStorage.removeItem(K.pinLegacy); } catch(e){}
+      return nh;
+    }
+    return '';
   }
 
   /* ================= checks / allclear / totals ================= */
@@ -1709,11 +1910,335 @@
     };
   }
 
+  /* ================= family realtime sync (Firebase Realtime Database) ================= */
+  var SYNC_FIXED = [K.defs, K.rewards, K.bonus, K.redeem, K.streak, K.pinHash];
+  function isSyncKey(k){
+    if (!k) return false;
+    if (SYNC_FIXED.indexOf(k) >= 0) return true;
+    return k.indexOf(CHECK_P) === 0 || k.indexOf(AC_P) === 0;
+  }
+
+  var familyKey = '';
+  var syncClient = null;
+  var syncState = 'local'; // local | connecting | online | offline
+  var pendingWrites = {};
+  var flushTimer = null;
+  var applyingRemote = false;
+  var seededRoom = false;
+
+  function queueSync(k, v){
+    if (!syncClient) return;
+    pendingWrites[k] = v;
+    if (flushTimer) return;
+    flushTimer = setTimeout(function(){ flushTimer = null; flushPendingWrites(); }, 30);
+  }
+  function retryFlushLater(){
+    if (flushTimer) clearTimeout(flushTimer);
+    flushTimer = setTimeout(function(){ flushTimer = null; flushPendingWrites(); }, 1500);
+  }
+  function flushPendingWrites(){
+    if (!syncClient) return;
+    var keys = Object.keys(pendingWrites);
+    if (!keys.length) return;
+    var payload = {};
+    for (var i = 0; i < keys.length; i++) payload[keys[i]] = pendingWrites[keys[i]];
+    var sent = clone(payload);
+    try {
+      syncClient.update(payload).then(function(){
+        for (var k in sent){
+          if (has(sent, k) && has(pendingWrites, k) && pendingWrites[k] === sent[k]) delete pendingWrites[k];
+        }
+      }).catch(function(){ retryFlushLater(); });
+    } catch(e){ retryFlushLater(); }
+  }
+  function seedRoom(){
+    var seed = {};
+    var keys = lsKeys();
+    for (var i = 0; i < keys.length; i++){
+      if (isSyncKey(keys[i])) seed[keys[i]] = lsGet(keys[i]);
+    }
+    if (!has(seed, K.defs)) seed[K.defs] = JSON.stringify(defs);
+    if (!has(seed, K.rewards)) seed[K.rewards] = JSON.stringify(rewards);
+    for (var k in seed){ if (has(seed, k)) pendingWrites[k] = seed[k]; }
+    flushPendingWrites();
+  }
+  function applyRoom(room){
+    room = (room && typeof room === 'object') ? room : null;
+    for (var pk in pendingWrites){
+      if (!has(pendingWrites, pk)) continue;
+      var pv = pendingWrites[pk];
+      var exists = !!(room && has(room, pk));
+      if (pv === null ? !exists : (exists && room[pk] === pv)) delete pendingWrites[pk];
+    }
+    if (!room){
+      if (!seededRoom){ seededRoom = true; seedRoom(); }
+      return;
+    }
+    seededRoom = true;
+    // if only this device has a PIN hash (e.g. migrated from old plain pin), publish the hash instead of losing it
+    if (!has(room, K.pinHash) && !has(pendingWrites, K.pinHash)){
+      var localHash = lsGet(K.pinHash);
+      if (isPinHash(localHash)) pendingWrites[K.pinHash] = localHash;
+    }
+    applyingRemote = true;
+    try {
+      var keys = lsKeys();
+      for (var i = 0; i < keys.length; i++){
+        var lk = keys[i];
+        if (!isSyncKey(lk)) continue;
+        if (has(pendingWrites, lk)) continue;
+        if (!has(room, lk)) lsDel(lk);
+      }
+      for (var rk in room){
+        if (!has(room, rk) || !isSyncKey(rk)) continue;
+        if (has(pendingWrites, rk)) continue;
+        var val = room[rk];
+        if (typeof val !== 'string') continue;
+        if (lsGet(rk) !== val) lsSet(rk, val);
+      }
+    } finally {
+      applyingRemote = false;
+    }
+    if (Object.keys(pendingWrites).length) retryFlushLater();
+    reloadStateFromStorage();
+    renderAll();
+    updatePraiseSel();
+    renderPinStatus();
+    updateSyncUI();
+  }
+  function reloadStateFromStorage(){
+    defs = loadDefs();
+    rewards = loadRewards();
+    soundOn = loadSound();
+    momPinHash = loadPinHash();
+  }
+  function handleSyncStatus(connected){
+    if (!familyKey){ syncState = 'local'; }
+    else syncState = connected ? 'online' : 'offline';
+    updateSyncUI();
+  }
+  function handleSyncError(){
+    if (!familyKey) return;
+    syncState = 'offline';
+    updateSyncUI();
+  }
+  function startFamilySync(key){
+    if (!key) return;
+    familyKey = key;
+    if (syncClient) return;
+    var fb = window.__smFb;
+    if (!fb || !fb.ready){ syncState = 'connecting'; updateSyncUI(); return; }
+    try {
+      syncState = 'connecting';
+      syncClient = fb.start(key, {
+        onRoom: applyRoom,
+        onStatus: handleSyncStatus,
+        onError: handleSyncError
+      });
+    } catch(e){
+      syncState = 'offline';
+    }
+    updateSyncUI();
+  }
+  function familyLink(){
+    if (!familyKey) return '';
+    return location.origin + location.pathname + '?family=' + encodeURIComponent(familyKey);
+  }
+  function readUrlFamily(){
+    try {
+      var v = new URLSearchParams(location.search).get('family');
+      if (v && FAMILY_RE.test(v)) return v;
+    } catch(e){}
+    return '';
+  }
+  function storedFamily(){
+    var v = lsGet(FAMILY_LS);
+    return (v && FAMILY_RE.test(v)) ? v : '';
+  }
+  function writeFamilyToUrl(key){
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('family', key);
+      history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString() + (u.hash || ''));
+    } catch(e){}
+  }
+  function parseFamilyInput(raw){
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    try {
+      if (s.indexOf('family=') >= 0 || s.indexOf('?') >= 0){
+        var u = new URL(s, location.href);
+        var f = u.searchParams.get('family');
+        if (f && FAMILY_RE.test(f)) return f;
+      }
+    } catch(e){}
+    return FAMILY_RE.test(s) ? s : '';
+  }
+  function copyPlainText(text){
+    return new Promise(function(resolve){
+      function fallback(){
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+          try { ok = document.execCommand('copy'); } catch(e){}
+          document.body.removeChild(ta);
+        } catch(e){ ok = false; }
+        resolve(ok);
+      }
+      try {
+        if (navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(text).then(function(){ resolve(true); }, fallback);
+        } else fallback();
+      } catch(e){ fallback(); }
+    });
+  }
+  function copyFamilyLink(){
+    if (!familyKey){
+      showToast('아직 가족 공유가 연결돼 있지 않아요');
+      openConnectModal('guide');
+      return;
+    }
+    copyPlainText(familyLink()).then(function(ok){
+      if (ok) showToast('가족 공유 링크를 복사했어요! 태블릿이나 남편 폰에 열어 주세요', 'star');
+      else {
+        var inp = $('familyLinkInput');
+        if (inp){ inp.focus(); inp.select(); }
+        showToast('복사가 안 되면 링크를 길게 눌러 직접 복사해 주세요');
+      }
+    });
+  }
+  function connectFamilyFromInput(){
+    var inp = $('connectInput');
+    var err = $('connectErr');
+    var key = parseFamilyInput(inp ? inp.value : '');
+    if (!key){
+      if (err){ err.textContent = '가족 링크나 가족 키를 확인해 주세요. 가족 링크는 주소 끝에 ?family= 로 시작해요.'; err.hidden = false; }
+      if (inp) inp.focus();
+      return;
+    }
+    if (err) err.hidden = true;
+    if (familyKey && familyKey !== key){
+      location.href = location.origin + location.pathname + '?family=' + encodeURIComponent(key);
+      return;
+    }
+    if (familyKey === key){ closeModal(); return; }
+    lsSet(FAMILY_LS, key);
+    familyKey = key;
+    writeFamilyToUrl(key);
+    closeModal();
+    startFamilySync(key);
+    updateSyncUI();
+    showToast('가족 공유에 연결했어요. 폰과 태블릿이 실시간으로 맞춰져요', 'star');
+  }
+  function openConnectModal(kind){
+    if (kind === 'info' && familyKey){
+      var link = familyLink();
+      var htmlInfo = '<h2 class="modal-title">가족 실시간 공유 중</h2>'
+        + '<p class="modal-msg">' + (syncState === 'online' ? '실시간 연결됨. 폰과 태블릿이 자동으로 같이 맞춰지고 있어요.' : (syncState === 'offline' ? '지금은 오프라인이에요. 이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.' : '가족 공유에 연결하는 중이에요.')) + '</p>'
+        + '<div class="family-link-box">'
+        + '<input type="text" id="infoFamilyLink" readonly aria-label="가족 공유 링크">'
+        + '</div>'
+        + '<div class="connect-actions">'
+        + '<button type="button" class="btn btn-primary" id="infoCopyLink">가족 공유 링크 복사</button>'
+        + '<button type="button" class="btn btn-ghost" data-close>닫기</button>'
+        + '</div>';
+      var mInfo = openModal(htmlInfo, { className: 'connect-modal', closable: true });
+      var infoInp = mInfo.querySelector('#infoFamilyLink');
+      if (infoInp) infoInp.value = link;
+      mInfo.querySelector('#infoCopyLink').addEventListener('click', function(){
+        copyPlainText(link).then(function(ok){
+          showToast(ok ? '가족 공유 링크를 복사했어요!' : '복사가 안 되면 링크를 길게 눌러 직접 복사해 주세요', ok ? 'star' : '');
+        });
+      });
+      return;
+    }
+    var html = '<h2 class="modal-title">가족과 실시간으로 함께 쓰기</h2>'
+      + '<p class="modal-msg">가족 전용 링크로 열면 폰과 태블릿이 1~2초 안에 자동으로 똑같이 맞춰져요. 링크마다 기록이 따로 보관돼서 다른 사람은 시원이 기록을 볼 수 없어요.</p>'
+      + '<label class="field" style="margin:0"><span>가족 링크 또는 가족 키 붙여넣기</span>'
+      + '<input type="text" class="connect-input" id="connectInput" placeholder="https://...siwon-mission/?family=..." autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'
+      + '<p class="connect-err" id="connectErr" hidden></p>'
+      + '<div class="connect-actions">'
+      + '<button type="button" class="btn btn-primary" id="connectGo">가족 링크로 연결</button>'
+      + '<button type="button" class="btn btn-ghost" id="connectLocal">내 기기에만 쓰기</button>'
+      + '</div>';
+    var m = openModal(html, { className: 'connect-modal', closable: true });
+    var input = m.querySelector('#connectInput');
+    var goBtn = m.querySelector('#connectGo');
+    var localBtn = m.querySelector('#connectLocal');
+    goBtn.addEventListener('click', connectFamilyFromInput);
+    localBtn.addEventListener('click', function(){ closeModal(); });
+    if (input){
+      input.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); connectFamilyFromInput(); } });
+      setTimeout(function(){ if (modalRoot.contains(input)) input.focus({ preventScroll: true }); }, 60);
+    }
+  }
+  function updateSyncUI(){
+    var pill = $('syncPill');
+    var txt = $('syncText');
+    var banner = $('syncBanner');
+    var st = $('familyStatus');
+    var inp = $('familyLinkInput');
+    var note = $('webNote');
+    var state = 'local', label = '내 기기에만 저장';
+    if (familyKey){
+      if (syncState === 'online'){ state = 'online'; label = '실시간 연결됨'; }
+      else if (syncState === 'offline'){ state = 'offline'; label = '오프라인'; }
+      else { state = 'connecting'; label = '연결 중'; }
+    }
+    if (pill) pill.setAttribute('data-state', state);
+    if (txt) txt.textContent = label;
+    if (banner) banner.hidden = !!familyKey;
+    if (st){
+      st.textContent = !familyKey
+        ? '지금은 이 기기에만 저장돼요. 가족 공유 링크를 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.'
+        : (syncState === 'online' ? '실시간 연결됨. 폰과 태블릿이 자동으로 같이 맞춰지고 있어요.'
+          : (syncState === 'offline' ? '오프라인 상태예요. 이 기기에 저장해 두고 연결되면 자동으로 맞춰져요.'
+            : '가족 공유에 연결하는 중이에요.'));
+    }
+    if (inp) inp.value = familyLink();
+    if (note){
+      note.textContent = !familyKey
+        ? '이 화면은 이 기기의 브라우저에만 저장돼요. 가족 링크로 연결하면 폰과 태블릿이 실시간으로 같이 맞춰져요.'
+        : (syncState === 'online' ? '가족 공유로 실시간 연결돼 있어요. 폰과 태블릿이 자동으로 같이 맞춰져요.' : '가족 공유에 연결돼 있어요. 연결되면 최신 기록을 자동으로 불러와요.');
+    }
+  }
+  function initFamilySync(){
+    var rawParam = '';
+    try { rawParam = new URLSearchParams(location.search).get('family') || ''; } catch(e){}
+    var urlKey = readUrlFamily();
+    if (rawParam && !urlKey) showToast('가족 링크 형식이 올바르지 않아요', 'muted');
+    var stored = storedFamily();
+    var key = urlKey || stored;
+    if (key){
+      if (urlKey && stored !== urlKey) lsSet(FAMILY_LS, urlKey);
+      if (!urlKey) writeFamilyToUrl(key);
+      startFamilySync(key);
+    } else {
+      syncState = 'local';
+      updateSyncUI();
+      setTimeout(function(){ if (!familyKey && !syncClient) openConnectModal('guide'); }, 450);
+    }
+    if (!window.__smFb && key) setTimeout(function(){
+      if (familyKey && !syncClient && (!window.__smFb || !window.__smFb.ready)){
+        syncState = 'offline';
+        updateSyncUI();
+      }
+    }, 8000);
+  }
+  window.addEventListener('sm-fb-ready', function(){
+    if (familyKey && !syncClient) startFamilySync(familyKey);
+  });
+
   /* ================= app state ================= */
   var defs = loadDefs();
   var rewards = loadRewards();
   var soundOn = loadSound();
-  var momPin = loadPin();
+  var momPinHash = loadPinHash();
 
   var selectedDate = anchorToday();
   var viewMonth = startOfMonth(parseDate(anchorToday()));
@@ -2191,7 +2716,7 @@
     var st = $('pinStatus');
     var clr = $('pinClear');
     if (!st) return;
-    if (momPin){
+    if (momPinHash){
       st.textContent = 'PIN이 켜져 있어요. 엄마 모드에 들어갈 때 4자리 숫자를 눌러요.';
       clr.hidden = false;
     } else {
@@ -2431,7 +2956,7 @@
   /* ================= mom mode entry / PIN ================= */
   function requestMomEntry(){
     if (momUnlocked){ setTab('mom'); return; }
-    if (momPin){ openPinPad(); return; }
+    if (momPinHash){ openPinPad(); return; }
     showConfirm({
       title: '엄마 모드로 들어갈까요?',
       message: '미션과 보상을 고치고, 별을 직접 주거나 뺄 수 있어요.<br>시원이는 살짝 비켜 주세요!',
@@ -2475,7 +3000,7 @@
         if (buf.length === 4){
           setTimeout(function(){
             if (!modalRoot.contains(modal)) return;
-            if (buf === momPin){
+            if (hashPin(buf) === momPinHash){
               closeModal();
               momUnlocked = true;
               setTab('mom');
@@ -2776,8 +3301,9 @@
       input.focus();
       return;
     }
-    momPin = v;
-    lsSet(K.pin, momPin);
+    momPinHash = hashPin(v);
+    lsSet(K.pinHash, momPinHash);
+    lsDel(K.pinLegacy);
     input.value = '';
     renderPinStatus();
     showToast('PIN을 정했어요. 이제 엄마 모드에 들어갈 때 PIN을 물어요', 'star');
@@ -2791,15 +3317,16 @@
       icon: '🔓'
     }).then(function(ok){
       if (!ok) return;
-      momPin = '';
-      lsDel(K.pin);
+      momPinHash = '';
+      lsDel(K.pinHash);
+      lsDel(K.pinLegacy);
       renderPinStatus();
       showToast('PIN 잠금을 껐어요');
     });
   }
 
   /* ================= backup / restore ================= */
-  var FIXED_KEYS = [K.defs, K.rewards, K.bonus, K.redeem, K.streak, K.sound, K.pin];
+  var FIXED_KEYS = [K.defs, K.rewards, K.bonus, K.redeem, K.streak, K.sound, K.pinHash];
   function isAppKey(k){
     return FIXED_KEYS.indexOf(k) >= 0 || k.indexOf(CHECK_P) === 0 || k.indexOf(AC_P) === 0;
   }
@@ -2882,7 +3409,7 @@
       defs = loadDefs();
       rewards = loadRewards();
       soundOn = loadSound();
-      momPin = loadPin();
+      momPinHash = loadPinHash();
       saveStreakClaims(computeStreakClaims(getAllclearSet()));
       renderAll();
       updatePraiseSel();
@@ -3025,6 +3552,11 @@
     $('btnExport').addEventListener('click', exportBackup);
     $('btnCopy').addEventListener('click', copyBackup);
     $('btnImport').addEventListener('click', importBackup);
+    // family realtime sync
+    $('syncPill').addEventListener('click', function(){ openConnectModal(familyKey ? 'info' : 'guide'); });
+    $('syncBannerBtn').addEventListener('click', function(){ openConnectModal('guide'); });
+    $('btnCopyFamily').addEventListener('click', copyFamilyLink);
+    $('btnConnectFamily').addEventListener('click', function(){ openConnectModal('guide'); });
   }
 
   /* ================= init (no writes to storage) ================= */
@@ -3033,6 +3565,7 @@
   updatePraiseSel();
   renderPinStatus();
   renderAll();
+  initFamilySync();
 })();
 </script>
 </body>
